@@ -12,65 +12,92 @@ export function initProjectConstellation(enabled) {
   tools.innerHTML=`<div class="project-view-switch" role="group" aria-label="Project view"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="map" aria-pressed="false">Map <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 5 11-2-5 12L4 5l12 7"/><circle cx="4" cy="5" r="2"/><circle cx="15" cy="3" r="2"/><circle cx="10" cy="15" r="2"/></svg></button></div><div class="project-skill-filters" role="group" aria-label="Highlight projects by skill">${['All',...categories].map(skill=>`<button type="button" data-skill="${skill}" aria-pressed="${skill==='All'}">${skill}</button>`).join('')}</div><span class="project-filter-status" role="status"></span>`;
   rail.before(tools);
   const map = document.createElement('div'); map.className='project-map';map.hidden=true;
-  map.innerHTML='<p class="project-map-help">Shared skills connect the projects. Select a node to inspect it; use arrow keys to move between nodes.</p><div class="project-map-scroll" tabindex="0" role="region" aria-label="Project constellation. On small screens, scroll horizontally to explore the map."><div class="project-map-stage"><svg class="project-map-wires" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true"></svg></div></div><div class="project-map-preview" aria-live="polite"></div>';
+  map.innerHTML='<p class="project-map-help">Select a project to trace its closest matches by shared tools. Use the arrow keys to explore.</p><div class="project-map-scroll" tabindex="0" role="region" aria-label="Project constellation. On small screens, scroll horizontally to explore the map."><div class="project-map-stage"><svg class="project-map-wires" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true"></svg></div></div><div class="project-map-preview" role="region" aria-label="Selected project and shared tools"></div>';
   rail.after(map);
   const stage=map.querySelector('.project-map-stage'), wires=map.querySelector('svg');
   const preview=map.querySelector('.project-map-preview');
   let skill='All', view='cards', selected=projects[0].id;
   const nodes=new Map(), cards=[...rail.querySelectorAll('.project-card')];
-  const edges=[];
-  // Keep the diagram sparse: each project links to at most two later neighbours.
-  projects.forEach((project,index)=>{
-    let count=0;
-    for(let next=index+1;next<projects.length&&count<2;next++) {
-      const shared=categories.filter(category=>uses(project,category)&&uses(projects[next],category));
-      if(shared.length){edges.push({from:project.id,to:projects[next].id,shared});count++;}
-    }
+  // Rank neighbours by their actual tools. Treat SQLite as part of the SQL group.
+  const skillKey = name => /^(sql|sqlite)$/i.test(name) ? 'sql' : name.toLowerCase();
+  const connections = new Map(projects.map(project => {
+    const neighbours = projects.filter(other => other !== project).map(other => {
+      const skills = new Set(other.skills.map(skillKey));
+      const shared = project.skills.filter(name => skills.has(skillKey(name)));
+      return { project: other, shared };
+    }).filter(edge => edge.shared.length)
+      .sort((a, b) => b.shared.length - a.shared.length);
+    return [project.id, neighbours];
+  }));
+  const artwork = new Map(cards.map(card => [card.pathname, card.querySelector('.project-image img').src]));
+  let ordered = projects;
+
+  function select(project) {
+    if (selected === project.id) return;
+    selected = project.id;
+    showPreview(project);
+    draw(false, true);
+  }
+  projects.forEach(project => {
     const button=document.createElement('button');button.type='button';button.className='project-map-node';
     button.dataset.mapProject=project.id;
     button.innerHTML=`<span class="map-node-pin" aria-hidden="true"></span><strong>${project.name}</strong><small>${project.skills.slice(0,2).join(' / ')}</small>`;
     button.setAttribute('aria-pressed',String(selected===project.id));
     stage.append(button);nodes.set(project.id,button);
-    button.addEventListener('click',()=>{selected=project.id;showPreview(project);draw(false,true);});
-    button.addEventListener('focus',()=>showPreview(project));
-    button.addEventListener('pointerenter',()=>showPreview(project));
-    button.addEventListener('keydown',event=>{
-      const steps={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3,Home:-index,End:projects.length-1-index};
-      if(!(event.key in steps))return;
-      event.preventDefault();const target=Math.max(0,Math.min(projects.length-1,index+steps[event.key]));
-      nodes.get(projects[target].id).focus();
+    button.addEventListener('click', () => select(project));
+    button.addEventListener('focus', () => select(project));
+    button.addEventListener('keydown', event => {
+      const index = ordered.indexOf(project);
+      const steps = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3, Home: -index, End: ordered.length - 1 - index };
+      if (!(event.key in steps)) return;
+      event.preventDefault();
+      const target = Math.max(0, Math.min(ordered.length - 1, index + steps[event.key]));
+      nodes.get(ordered[target].id).focus();
     });
   });
   function showPreview(project) {
-    preview.innerHTML=`<div><p class="interaction-label">Project details</p><h3>${project.name}</h3><p>${project.summary}</p></div><div class="map-preview-links"><span>${project.skills.slice(0,5).join(' · ')}</span><a href="${project.url}" class="text-link">Read documentation <span aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a></div>`;
+    const related = connections.get(project.id).slice(0, 3);
+    preview.innerHTML = `<img class="map-print" src="${artwork.get(project.url)}" loading="lazy" alt="">
+      <div class="map-description"><h3>${project.name}</h3><p>${project.summary}</p>
+      <a class="text-link" href="${project.url}">Read case study &#8599;</a></div>
+      <div class="map-relations"><h4>Shared tools</h4>${related.map(({ project: other, shared }) =>
+        `<button type="button" data-related="${other.id}"><strong>${other.name}</strong><small>${shared.slice(0,3).join(' / ')}</small></button>`
+      ).join('')}</div>`;
   }
+  preview.addEventListener('click', event => {
+    const button = event.target.closest('[data-related]');
+    if (button) nodes.get(button.dataset.related).focus();
+  });
+
   function draw(rearrange=false,pulse=false) {
     const old=new Map();
     if(rearrange&&enabled()&&!map.hidden) nodes.forEach((node,id)=>{
       const current=node.getBoundingClientRect();
       node.getAnimations().forEach(animation=>animation.cancel());old.set(id,current);
     });
-    const ordered=[...projects].sort((a,b)=>Number(uses(b,skill))-Number(uses(a,skill)));
+    ordered=[...projects].sort((a,b)=>Number(uses(b,skill))-Number(uses(a,skill)));
     const coords=new Map();
     ordered.forEach((project,index)=>{
       const [x,y]=positions[index],node=nodes.get(project.id);coords.set(project.id,[x*10,y*4.4]);
       node.style.left=`calc(${x}% - 90px)`;node.style.top=`calc(${y}% - 31px)`;
       node.classList.toggle('is-skill-muted',!uses(project,skill));
       node.setAttribute('aria-pressed',String(selected===project.id));
+      node.tabIndex = selected === project.id ? 0 : -1;
     });
     // Read layout once after all nodes have moved, then run compositor-only FLIP.
     const moves=[];
     old.forEach((before,id)=>{const node=nodes.get(id),after=node.getBoundingClientRect();moves.push([node,before.left-after.left,before.top-after.top]);});
     moves.forEach(([node,x,y])=>{if(x||y)node.animate([{transform:`translate(${x}px,${y}px)`},{transform:'translate(0,0)'}],{duration:550,easing:'cubic-bezier(.16,1,.3,1)'});});
-    wires.innerHTML=edges.map(edge=>{
-      const a=coords.get(edge.from),b=coords.get(edge.to);
-      const active=edge.from===selected||edge.to===selected;
-      const dim=skill!=='All'&&!edge.shared.includes(skill);
-      return `<path d="M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+30} ${(a[1]+b[1])/2-25} ${b[0]} ${b[1]}" class="${active?'is-related ':''}${dim?'is-muted':''}"/>`;
+    const origin = coords.get(selected);
+    wires.innerHTML = connections.get(selected).slice(0,3).map(({ project }) => {
+      const dest = coords.get(project.id);
+      const mid = (origin[0] + dest[0]) / 2;
+      const path = `M${origin[0]},${origin[1]} C${mid},${origin[1]} ${mid},${dest[1]} ${dest[0]},${dest[1]}`;
+      return `<path d="${path}" class="is-related"/>`;
     }).join('');
     if(pulse&&enabled())wires.querySelectorAll('.is-related').forEach(path=>path.animate([{strokeDasharray:'4 8',strokeDashoffset:100,opacity:1},{strokeDasharray:'4 8',strokeDashoffset:0,opacity:.7}],{duration:800,easing:'ease-out'}));
   }
-  function setSkill(next) {
+  function setSkill(next, scroll = true) {
     skill=next;
     tools.querySelectorAll('[data-skill]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.skill===skill)));
     cards.forEach(card=>{
@@ -81,18 +108,37 @@ export function initProjectConstellation(enabled) {
     tools.querySelector('.project-filter-status').textContent=skill==='All'?'':`${matching.length} projects use ${skill}`;
     if(!matching.some(project=>project.id===selected))selected=matching[0].id;
     showPreview(projects.find(project=>project.id===selected));draw(true);
-    if(view==='cards'&&skill!=='All') {
+    if(scroll && view==='cards'&&skill!=='All') {
       const first=cards.find(card=>!card.classList.contains('is-skill-muted'));
       if(first)rail.scrollTo({left:first.offsetLeft-rail.offsetLeft,behavior:enabled()?'smooth':'instant'});
     }
   }
   tools.querySelectorAll('[data-skill]').forEach(button=>button.addEventListener('click',()=>setSkill(button.dataset.skill)));
-  tools.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
-    view=button.dataset.view;
-    tools.querySelectorAll('[data-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    rail.hidden=view!=='cards';map.hidden=view!=='map';
-    const scrubber=section.querySelector('.gallery-scrubber');if(scrubber)scrubber.hidden=view!=='cards';
-    if(view==='map')draw();
-  }));
-  showPreview(projects[0]);draw();
+  function setView(next) {
+    view = next;
+    const cardsVisible = view === 'cards';
+    tools.querySelectorAll('[data-view]').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    rail.hidden = !cardsVisible;
+    map.hidden = cardsVisible;
+    const scrubber = section.querySelector('.gallery-scrubber');
+    if (scrubber) scrubber.hidden = !cardsVisible;
+    if (!cardsVisible) draw();
+  }
+  tools.querySelectorAll('[data-view]').forEach(button =>
+    button.addEventListener('click', () => setView(button.dataset.view)));
+
+  const scroller = map.querySelector('.project-map-scroll');
+  const saved = history.state?.projectExplorer;
+  if (saved && ['All', ...categories].includes(saved.skill) && nodes.has(saved.selected)) {
+    setSkill(saved.skill, false);
+    selected = saved.selected;
+    setView(saved.view === 'map' ? 'map' : 'cards');
+    scroller.scrollLeft = saved.mapOffset || 0;
+  }
+  showPreview(projects.find(project => project.id === selected));
+  draw();
+  addEventListener('pagehide', () => {
+    history.replaceState({ ...history.state, projectExplorer: { view, skill, selected, mapOffset: scroller.scrollLeft } }, '');
+  });
 }

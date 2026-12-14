@@ -21,7 +21,7 @@
   const cvBack = document.querySelector('.cv-preview .back-link');
   if (cvBack) cvBack.textContent = '← Back to portfolio';
   document.querySelectorAll('.case-kicker span:first-child').forEach(label => { label.textContent = 'Project'; });
-  document.querySelectorAll('.back-link').forEach(link => { link.textContent = '← Back to Projects'; });
+  document.querySelectorAll('.compact-case > .back-link').forEach(link => { link.textContent = '← Back to Projects'; });
 
   // Keep the page personal and direct while the editable placeholders remain easy to replace.
   if (cvBack) cvBack.textContent = '← Back to portfolio';
@@ -91,7 +91,7 @@
       await themeTransition.finished.catch(() => {});
     }
     if (request !== themeRequest) return;
-    if (!document.startViewTransition) { setThemeState(theme); return; }
+    if (reducedMotion.matches || !document.startViewTransition) { setThemeState(theme); return; }
     root.dataset.themeWaving = 'true';
     const transition = document.startViewTransition(() => setThemeState(theme));
     themeTransition = transition;
@@ -101,7 +101,7 @@
       await root.animate([
         { clipPath: `circle(0px at ${origin.x}px ${origin.y}px)` },
         { clipPath: `circle(${radius}px at ${origin.x}px ${origin.y}px)` }
-      ], { duration: reducedMotion.matches ? 380 : 850, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' }).finished;
+      ], { duration: 520, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' }).finished;
     } catch { transition.skipTransition(); }
     await transition.finished.catch(() => {});
     if (themeTransition === transition) { themeTransition = undefined; delete root.dataset.themeWaving; }
@@ -164,27 +164,51 @@
     history.replaceState(null, '', targetId);
   }));
 
-  const routeLayer = document.createElement('div');
-  routeLayer.className = 'route-layer'; routeLayer.setAttribute('aria-hidden', 'true');
-  routeLayer.innerHTML = '<i></i><b></b>'; document.body.append(routeLayer);
-  requestAnimationFrame(() => routeLayer.classList.add('route-enter'));
-  // Browsers can restore this page from the back/forward cache while the exit
-  // animation is still covering it. Hide the transition layer immediately.
-  addEventListener('pageshow', event => {
-    if (!event.persisted) return;
-    routeLayer.classList.remove('route-enter', 'route-exit');
-    routeLayer.style.transform = 'translateY(-100%)';
+  // Only the two matching pieces of artwork participate in a document transition.
+  const projectRail = document.querySelector('[data-project-rail]');
+  function matchCover(transition, from, to) {
+    if (!transition || reducedMotion.matches || !from || !to) return;
+    const isCase = path => /^\/projects\/[a-z0-9-]+\/?$/.test(path);
+    const here = location.pathname;
+    const other = from.pathname === here ? to.pathname : from.pathname;
+    let cover;
+    if (here === '/' && isCase(other) && projectRail) {
+      if (projectRail.hidden) {
+        const preview = document.querySelector('.project-map-preview');
+        if (preview?.querySelector('a')?.pathname === other) cover = preview.querySelector('.map-print');
+      } else {
+        cover = [...projectRail.querySelectorAll('a.project-card')].find(card => card.pathname === other)?.querySelector('.project-image img');
+      }
+    } else if (isCase(here) && (other === '/' || isCase(other))) {
+      const next = document.querySelector('.next-project');
+      cover = next?.pathname === other ? next.querySelector('.next-cover') : null;
+      cover ||= document.querySelector('.compact-preview img');
+    }
+    if (!cover) return;
+    const bounds = cover.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > innerHeight || bounds.right < 0 || bounds.left > innerWidth) return;
+    cover.style.viewTransitionName = 'selected-project-cover';
+    const clearName = () => cover.style.removeProperty('view-transition-name');
+    transition.finished.then(clearName, clearName);
+  }
+  addEventListener('pageswap', event => {
+    const next = event.activation?.entry;
+    if (next) matchCover(event.viewTransition, new URL(location.href), new URL(next.url));
   });
-  document.querySelectorAll('a[href]').forEach(link => link.addEventListener('click', event => {
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
-    const rawHref = link.getAttribute('href');
-    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
-    const destination = new URL(link.href, window.location.href);
-    if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname && destination.hash) return;
-    event.preventDefault();
-    routeLayer.classList.remove('route-enter'); routeLayer.classList.add('route-exit');
-    setTimeout(() => { window.location.assign(destination.href); }, reducedMotion.matches || root.dataset.motion === 'paused' ? 0 : 320);
-  }));
+  addEventListener('pagereveal', event => {
+    const previous = window.navigation?.activation?.from;
+    if (previous) matchCover(event.viewTransition, new URL(previous.url), new URL(location.href));
+  });
+  if (projectRail) {
+    addEventListener('pagehide', () => {
+      history.replaceState({ ...history.state, projectOffset: projectRail.scrollLeft }, '');
+    });
+    addEventListener('pageshow', event => {
+      if (!event.persisted && Number.isFinite(history.state?.projectOffset)) {
+        projectRail.scrollLeft = history.state.projectOffset;
+      }
+    });
+  }
 
   document.querySelectorAll('.profile-image').forEach(image => {
     if (image.complete && image.naturalWidth === 0) image.classList.add('missing');
@@ -209,31 +233,68 @@
       tile.dataset.bias = String(((row * 19 + column * 11) % 10) / 24);
       mosaic.append(tile); tiles.push(tile);
     }
+    const portrait = profileWrap.closest('.hero-portrait');
+    const mixer = portrait?.querySelector('.portrait-mixer');
+    const range = mixer?.querySelector('input');
+    const print = profileWrap.querySelector('.portrait-print');
+    if (range && print) {
+      const updatePrint = () => {
+        profileWrap.style.setProperty('--print-coverage', range.value + '%');
+        range.setAttribute('aria-valuetext', range.value + '% line print');
+      };
+      const showPrint = () => {
+        portrait.classList.add('print-ready');
+        mixer.hidden = false;
+        updatePrint();
+      };
+      if (print.complete && print.naturalWidth) showPrint();
+      else print.addEventListener('load', showPrint, { once: true });
+      range.addEventListener('input', updatePrint);
+    }
+
+    const lens = document.createElement('span');
+    lens.className = 'print-lens';
+    lens.setAttribute('aria-hidden', 'true');
+    profileWrap.append(lens);
     let mosaicFrame = 0;
-    let mosaicActive = false;
-    const updateProfileMosaic = event => {
-      if (!profileWrap.contains(event.target)) {
-        if (mosaicActive) tiles.forEach(tile => { tile.style.setProperty('--tile-opacity','0'); tile.style.setProperty('--tile-scale','.72'); });
-        mosaicActive = false; return;
-      }
-      mosaicActive = true;
+    let pointerX, pointerY;
+    function clearMosaic() {
+      cancelAnimationFrame(mosaicFrame);
+      mosaicFrame = 0;
+      lens.classList.remove('visible');
+      for (const tile of tiles) tile.classList.remove('lit');
+    }
+    function paintMosaic() {
+      mosaicFrame = 0;
       const rect = profileWrap.getBoundingClientRect();
-      const pointerX = (event.clientX - rect.left) / rect.width, pointerY = (event.clientY - rect.top) / rect.height;
-      tiles.forEach(tile => {
-        const distance = Math.hypot(pointerX - Number(tile.dataset.x), pointerY - Number(tile.dataset.y));
-        const withinPortrait = pointerX >= 0 && pointerX <= 1 && pointerY >= 0 && pointerY <= 1;
-        const strength = withinPortrait ? Math.max(0, 1 - distance / .42 - Number(tile.dataset.bias)) : 0;
-        const visible = strength > .12;
-        if (tile.dataset.visible === String(visible)) return;
-        tile.dataset.visible = String(visible);
-        tile.style.setProperty('--tile-opacity', visible ? '1' : '0');
-        tile.style.setProperty('--tile-scale', visible ? '1' : '.72');
-      });
-    };
-    document.addEventListener('pointermove', event => {
-      if (mosaicFrame) return;
-      mosaicFrame = requestAnimationFrame(() => { mosaicFrame = 0; updateProfileMosaic(event); });
+      const x = (pointerX - rect.left) / rect.width;
+      const y = (pointerY - rect.top) / rect.height;
+      const onPrint = portrait?.classList.contains('print-ready') && x * 100 < Number(range?.value);
+      lens.classList.toggle('visible', onPrint);
+      if (onPrint) {
+        const diameter = Math.min(rect.width * .36, 128);
+        const zoom = 2.15;
+        const localX = x * rect.width;
+        const localY = y * rect.height;
+        lens.style.width = lens.style.height = diameter + 'px';
+        lens.style.transform = `translate3d(${localX - diameter / 2}px,${localY - diameter / 2}px,0)`;
+        lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+        lens.style.backgroundPosition = `${diameter / 2 - localX * zoom}px ${diameter / 2 - localY * zoom}px`;
+      }
+      for (const tile of tiles) {
+        const distance = Math.hypot(x - Number(tile.dataset.x), y - Number(tile.dataset.y));
+        tile.classList.toggle('lit', 1 - distance / .42 - Number(tile.dataset.bias) > .12);
+      }
+    }
+    profileWrap.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || reducedMotion.matches) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!mosaicFrame) mosaicFrame = requestAnimationFrame(paintMosaic);
     }, { passive: true });
+    profileWrap.addEventListener('pointerleave', clearMosaic);
+    profileWrap.addEventListener('pointercancel', clearMosaic);
+    reducedMotion.addEventListener('change', clearMosaic);
   }
 
   if (matchMedia('(any-pointer: fine)').matches) {
@@ -257,17 +318,18 @@
     document.addEventListener('pointerdown', () => cursor.classList.add('is-pressed'), { passive: true });
     document.addEventListener('pointerup', () => cursor.classList.remove('is-pressed'), { passive: true });
     addEventListener('blur', () => { cursor.classList.remove('is-clickable', 'is-pressed'); cursor.style.opacity = '0'; });
-    root.classList.add('custom-cursor-ready');
+    const cursorDevice = matchMedia('(hover:hover) and (pointer:fine)');
+    function syncCursor() {
+      const active = cursorDevice.matches && !reducedMotion.matches;
+      root.classList.toggle('custom-cursor-ready', active);
+      cursor.hidden = !active;
+    }
+    syncCursor();
+    reducedMotion.addEventListener('change', syncCursor);
+    cursorDevice.addEventListener('change', syncCursor);
     document.addEventListener('mousemove', event => { cursor.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`; cursor.style.opacity = '1'; }, { passive: true });
     document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
   }
-
-  document.addEventListener('pointerdown', event => {
-    const ripple = document.createElement('span');
-    ripple.style.cssText = `position:fixed;left:${event.clientX}px;top:${event.clientY}px;width:20px;height:20px;margin:-10px 0 0 -10px;border:2px solid currentColor;border-radius:50%;color:${root.dataset.theme === 'dark' ? '#f6f5f1' : '#111110'};z-index:2147483646;pointer-events:none;mix-blend-mode:difference`;
-    document.body.append(ripple);
-    ripple.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(6)', opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.16,.8,.2,1)', fill: 'forwards' }).finished.finally(() => ripple.remove());
-  }, { passive: true });
 
   document.querySelectorAll('[data-year]').forEach(element => { element.textContent = String(new Date().getFullYear()); });
 })();

@@ -1,10 +1,11 @@
 import { readFile, stat } from 'node:fs/promises';
-import { resolve, dirname } from 'node:path';
+import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const pages = [
   'index.html', '404.html', 'cv/index.html', 'thanks/index.html', 'projects/index.html',
   'projects/codex-pulse/index.html',
+  'projects/codex-pulse/screenshots/index.html',
   'projects/secure-me-pls/index.html',
   'projects/canvas-copy-pasta/index.html',
   'projects/phishhook/index.html',
@@ -43,7 +44,7 @@ for (const relative of pages) {
   for (const match of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
     if (!/rel="[^"]*noopener[^"]*"/i.test(match[0])) errors.push(`${relative}: external link missing noopener`);
   }
-  for (const match of html.matchAll(/(?:src|href)="(\/[^"#?]+)"/g)) {
+  for (const match of html.matchAll(/(?:src|href)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
     const link = match[1];
     if (link === '/' || link.startsWith('/#') || optionalAssets.has(link)) continue;
     const target = link.endsWith('/') ? resolve(root, `.${link}`, 'index.html') : resolve(root, `.${link}`);

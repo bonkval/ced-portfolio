@@ -43,16 +43,6 @@ export function initInteractions(enabled) {
     link.replaceChildren(wrapper);
   });
 
-  if (enabled()) {
-    const hero = document.querySelector('.hero');
-    if (hero) {
-      const targets = hero.querySelectorAll('.hero-status,.hero-lower>p,.hero-actions>a,.hero-portrait .profile-wrap,.hero-email,.profile-links>a,.profile-links>button');
-      animate(targets, { opacity: [0, 1], y: [22, 0] }, {
-        duration: .95, delay: index => .12 + index * .065, ease
-      });
-    }
-  }
-
   // Compact documentation gains a deliberate reading sequence instead of a wall of text.
   document.querySelectorAll('.compact-facts article,.compact-preview,.resume-pages figure,.screenshot-card').forEach((element, index) => {
     inView(element, () => {
@@ -67,26 +57,13 @@ export function initInteractions(enabled) {
   });
 
   const certificates = [...document.querySelectorAll('.cert')];
-  const certificateAnimations = new Map();
-  function revealCertificate(card, fullMotion, delay = 0) {
-    certificateAnimations.get(card)?.forEach(control => control.stop());
-    const badge = card.querySelector('.cert-image');
-    const copy = card.querySelector(':scope > div');
-    const date = card.querySelector(':scope > span:last-child');
-    const controls = [];
-    if (badge) controls.push(animate(badge,
-      fullMotion ? { opacity: [.1, 1], scale: [.55, 1], rotate: [-14, 0] } : { opacity: [.15, 1] },
-      { duration: fullMotion ? 1 : .65, delay, ease }));
-    if (copy) controls.push(animate(copy,
-      fullMotion ? { opacity: [0, 1], x: [24, 0] } : { opacity: [.15, 1] },
-      { duration: .75, delay: delay + .12, ease }));
-    if (date) controls.push(animate(date,
-      fullMotion ? { opacity: [0, 1], y: [10, 0] } : { opacity: [.15, 1] },
-      { duration: .65, delay: delay + .25, ease }));
-    certificateAnimations.set(card, controls);
-  }
   certificates.forEach((card, index) => {
-    inView(card, () => { revealCertificate(card, enabled(), index % 2 * .12); }, { amount: .4 });
+    inView(card, () => {
+      if (!enabled()) return;
+      const badge = card.querySelector('.cert-image');
+      if (badge) animate(badge, { opacity: [.3, 1], scale: [.88, 1], rotate: [-6, 0] },
+        { duration: .48, delay: index % 2 * .06, ease });
+    }, { amount: .35 });
   });
   const footer = document.querySelector('.footer');
   if (footer) inView(footer, () => {

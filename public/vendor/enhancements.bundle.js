@@ -63,20 +63,20 @@ function b(e, t, n, r) {
 }
 //#endregion
 //#region node_modules/motion-utils/dist/es/easing/modifiers/mirror.mjs
-var x = /* @__NO_SIDE_EFFECTS__ */ (e) => (t) => t <= .5 ? e(2 * t) / 2 : (2 - e(2 * (1 - t))) / 2, S = /* @__NO_SIDE_EFFECTS__ */ (e) => (t) => 1 - e(1 - t), C = /*@__PURE__*/ b(.33, 1.53, .69, .99), w = /*@__PURE__*/ S(C), T = /*@__PURE__*/ x(w), E = (e) => e >= 1 ? 1 : (e *= 2) < 1 ? .5 * w(e) : .5 * (2 - 2 ** (-10 * (e - 1))), D = (e) => 1 - Math.sin(Math.acos(e)), ee = /* @__PURE__ */ S(D), te = /* @__PURE__ */ x(D), O = /*@__PURE__*/ b(.42, 0, 1, 1), k = /*@__PURE__*/ b(0, 0, .58, 1), A = /*@__PURE__*/ b(.42, 0, .58, 1), ne = /* @__NO_SIDE_EFFECTS__ */ (e) => Array.isArray(e) && typeof e[0] != "number";
+var x = /* @__NO_SIDE_EFFECTS__ */ (e) => (t) => t <= .5 ? e(2 * t) / 2 : (2 - e(2 * (1 - t))) / 2, S = /* @__NO_SIDE_EFFECTS__ */ (e) => (t) => 1 - e(1 - t), C = /*@__PURE__*/ b(.33, 1.53, .69, .99), w = /*@__PURE__*/ S(C), T = /*@__PURE__*/ x(w), E = (e) => e >= 1 ? 1 : (e *= 2) < 1 ? .5 * w(e) : .5 * (2 - 2 ** (-10 * (e - 1))), D = (e) => 1 - Math.sin(Math.acos(e)), ee = /* @__PURE__ */ S(D), te = /* @__PURE__ */ x(D), ne = /*@__PURE__*/ b(.42, 0, 1, 1), re = /*@__PURE__*/ b(0, 0, .58, 1), ie = /*@__PURE__*/ b(.42, 0, .58, 1), ae = /* @__NO_SIDE_EFFECTS__ */ (e) => Array.isArray(e) && typeof e[0] != "number";
 //#endregion
 //#region node_modules/motion-utils/dist/es/easing/utils/get-easing-for-segment.mjs
 /*#__NO_SIDE_EFFECTS__*/
-function j(e, t) {
-	return /* @__PURE__ */ ne(e) ? e[h(0, e.length, t)] : e;
+function oe(e, t) {
+	return /* @__PURE__ */ ae(e) ? e[h(0, e.length, t)] : e;
 }
 //#endregion
 //#region node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs
-var M = /* @__NO_SIDE_EFFECTS__ */ (e) => Array.isArray(e) && typeof e[0] == "number", N = {
+var se = /* @__NO_SIDE_EFFECTS__ */ (e) => Array.isArray(e) && typeof e[0] == "number", ce = {
 	linear: c,
-	easeIn: O,
-	easeInOut: A,
-	easeOut: k,
+	easeIn: ne,
+	easeInOut: ie,
+	easeOut: re,
 	circIn: D,
 	circInOut: te,
 	circOut: ee,
@@ -84,14 +84,14 @@ var M = /* @__NO_SIDE_EFFECTS__ */ (e) => Array.isArray(e) && typeof e[0] == "nu
 	backInOut: T,
 	backOut: C,
 	anticipate: E
-}, P = (e) => typeof e == "string", F = (e) => {
-	if (/* @__PURE__ */ M(e)) {
+}, le = (e) => typeof e == "string", ue = (e) => {
+	if (/* @__PURE__ */ se(e)) {
 		e.length;
 		let [t, n, r, i] = e;
 		return /* @__PURE__ */ b(t, n, r, i);
 	}
-	return P(e) ? (N[e], `${e}`, N[e]) : e;
-}, re = [
+	return le(e) ? (ce[e], `${e}`, ce[e]) : e;
+}, de = [
 	"setup",
 	"read",
 	"resolveKeyframes",
@@ -103,7 +103,7 @@ var M = /* @__NO_SIDE_EFFECTS__ */ (e) => Array.isArray(e) && typeof e[0] == "nu
 ];
 //#endregion
 //#region node_modules/motion-dom/dist/es/frameloop/render-step.mjs
-function ie(e) {
+function fe(e) {
 	let t = /* @__PURE__ */ new Set(), n = /* @__PURE__ */ new Set(), r = !1, i = !1, a = /* @__PURE__ */ new WeakSet(), o = {
 		delta: 0,
 		timestamp: 0,
@@ -134,25 +134,25 @@ function ie(e) {
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/frameloop/batcher.mjs
-var ae = 40;
-function oe(e, t) {
+var pe = 40;
+function me(e, t) {
 	let n = !1, i = !0, a = {
 		delta: 0,
 		timestamp: 0,
 		isProcessing: !1
-	}, o = () => n = !0, s = re.reduce((e, t) => (e[t] = ie(o), e), {}), { setup: c, read: l, resolveKeyframes: u, preUpdate: d, update: f, preRender: p, render: m, postRender: h } = s, g = () => {
+	}, o = () => n = !0, s = de.reduce((e, t) => (e[t] = fe(o), e), {}), { setup: c, read: l, resolveKeyframes: u, preUpdate: d, update: f, preRender: p, render: m, postRender: h } = s, g = () => {
 		let o = r.useManualTiming, s = o ? a.timestamp : performance.now();
-		n = !1, o || (a.delta = i ? 1e3 / 60 : Math.max(Math.min(s - a.timestamp, ae), 1)), a.timestamp = s, a.isProcessing = !0, c.process(a), l.process(a), u.process(a), d.process(a), f.process(a), p.process(a), m.process(a), h.process(a), a.isProcessing = !1, n && t && (i = !1, e(g));
+		n = !1, o || (a.delta = i ? 1e3 / 60 : Math.max(Math.min(s - a.timestamp, pe), 1)), a.timestamp = s, a.isProcessing = !0, c.process(a), l.process(a), u.process(a), d.process(a), f.process(a), p.process(a), m.process(a), h.process(a), a.isProcessing = !1, n && t && (i = !1, e(g));
 	}, _ = () => {
 		n = !0, i = !0, a.isProcessing || e(g);
 	};
 	return {
-		schedule: re.reduce((e, t) => {
+		schedule: de.reduce((e, t) => {
 			let r = s[t];
 			return e[t] = (e, t = !1, i = !1) => (n || _(), r.schedule(e, t, i)), e;
 		}, {}),
 		cancel: (e) => {
-			for (let t = 0; t < re.length; t++) s[re[t]].cancel(e);
+			for (let t = 0; t < de.length; t++) s[de[t]].cancel(e);
 		},
 		state: a,
 		steps: s
@@ -160,59 +160,59 @@ function oe(e, t) {
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/frameloop/frame.mjs
-var { schedule: I, cancel: L, state: R, steps: se } = /* @__PURE__ */ oe(typeof requestAnimationFrame < "u" ? requestAnimationFrame : c, !0), ce;
-function le() {
-	ce = void 0;
+var { schedule: O, cancel: he, state: ge, steps: _e } = /* @__PURE__ */ me(typeof requestAnimationFrame < "u" ? requestAnimationFrame : c, !0), ve;
+function ye() {
+	ve = void 0;
 }
-var z = {
-	now: () => (ce === void 0 && z.set(R.isProcessing || r.useManualTiming ? R.timestamp : performance.now()), ce),
+var k = {
+	now: () => (ve === void 0 && k.set(ge.isProcessing || r.useManualTiming ? ge.timestamp : performance.now()), ve),
 	set: (e) => {
-		ce = e, queueMicrotask(le);
+		ve = e, queueMicrotask(ye);
 	}
-}, ue = (e) => (t) => typeof t == "string" && t.startsWith(e), B = /*@__PURE__*/ ue("--"), de = /*@__PURE__*/ ue("var(--"), fe = (e) => de(e) ? pe.test(e.split("/*")[0].trim()) : !1, pe = /var\(--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)$/iu;
-function me(e) {
+}, be = (e) => (t) => typeof t == "string" && t.startsWith(e), xe = /*@__PURE__*/ be("--"), Se = /*@__PURE__*/ be("var(--"), Ce = (e) => Se(e) ? we.test(e.split("/*")[0].trim()) : !1, we = /var\(--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)$/iu;
+function Te(e) {
 	return typeof e == "string" && e.split("/*")[0].includes("var(--");
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/value/types/numbers/index.mjs
-var he = {
+var A = {
 	test: (e) => typeof e == "number",
 	parse: parseFloat,
 	transform: (e) => e
-}, ge = {
-	...he,
+}, Ee = {
+	...A,
 	transform: (e) => n(0, 1, e)
-}, _e = {
-	...he,
+}, De = {
+	...A,
 	default: 1
-}, ve = (e) => Math.round(e * 1e5) / 1e5, ye = /-?(?:\d+(?:\.\d+)?|\.\d+)/gu;
+}, j = (e) => Math.round(e * 1e5) / 1e5, Oe = /-?(?:\d+(?:\.\d+)?|\.\d+)/gu;
 //#endregion
 //#region node_modules/motion-dom/dist/es/value/types/utils/is-nullish.mjs
-function be(e) {
+function ke(e) {
 	return e == null;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/value/types/utils/single-color-regex.mjs
-var xe = /^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))$/iu, Se = (e, t) => (n) => !!(typeof n == "string" && xe.test(n) && n.startsWith(e) || t && !be(n) && Object.prototype.hasOwnProperty.call(n, t)), Ce = (e, t, n) => (r) => {
+var Ae = /^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))$/iu, je = (e, t) => (n) => !!(typeof n == "string" && Ae.test(n) && n.startsWith(e) || t && !ke(n) && Object.prototype.hasOwnProperty.call(n, t)), Me = (e, t, n) => (r) => {
 	if (typeof r != "string") return r;
-	let [i, a, o, s] = r.match(ye);
+	let [i, a, o, s] = r.match(Oe);
 	return {
 		[e]: parseFloat(i),
 		[t]: parseFloat(a),
 		[n]: parseFloat(o),
 		alpha: s === void 0 ? 1 : parseFloat(s)
 	};
-}, we = (e) => n(0, 255, e), Te = {
-	...he,
-	transform: (e) => Math.round(we(e))
-}, Ee = {
-	test: /*@__PURE__*/ Se("rgb", "red"),
-	parse: /*@__PURE__*/ Ce("red", "green", "blue"),
-	transform: ({ red: e, green: t, blue: n, alpha: r = 1 }) => "rgba(" + Te.transform(e) + ", " + Te.transform(t) + ", " + Te.transform(n) + ", " + ve(ge.transform(r)) + ")"
+}, Ne = (e) => n(0, 255, e), Pe = {
+	...A,
+	transform: (e) => Math.round(Ne(e))
+}, M = {
+	test: /*@__PURE__*/ je("rgb", "red"),
+	parse: /*@__PURE__*/ Me("red", "green", "blue"),
+	transform: ({ red: e, green: t, blue: n, alpha: r = 1 }) => "rgba(" + Pe.transform(e) + ", " + Pe.transform(t) + ", " + Pe.transform(n) + ", " + j(Ee.transform(r)) + ")"
 };
 //#endregion
 //#region node_modules/motion-dom/dist/es/value/types/color/hex.mjs
-function De(e) {
+function Fe(e) {
 	let t = "", n = "", r = "", i = "";
 	return e.length > 5 ? (t = e.substring(1, 3), n = e.substring(3, 5), r = e.substring(5, 7), i = e.substring(7, 9)) : (t = e.substring(1, 2), n = e.substring(2, 3), r = e.substring(3, 4), i = e.substring(4, 5), t += t, n += n, r += r, i += i), {
 		red: parseInt(t, 16),
@@ -221,38 +221,38 @@ function De(e) {
 		alpha: i ? parseInt(i, 16) / 255 : 1
 	};
 }
-var Oe = {
-	test: /*@__PURE__*/ Se("#"),
-	parse: De,
-	transform: Ee.transform
-}, ke = /* @__NO_SIDE_EFFECTS__ */ (e) => ({
+var Ie = {
+	test: /*@__PURE__*/ je("#"),
+	parse: Fe,
+	transform: M.transform
+}, N = /* @__NO_SIDE_EFFECTS__ */ (e) => ({
 	test: (t) => typeof t == "string" && t.endsWith(e) && t.split(" ").length === 1,
 	parse: parseFloat,
 	transform: (t) => `${t}${e}`
-}), V = /*@__PURE__*/ ke("deg"), Ae = /*@__PURE__*/ ke("%"), H = /*@__PURE__*/ ke("px"), je = /*@__PURE__*/ ke("vh"), Me = /*@__PURE__*/ ke("vw"), Ne = {
-	...Ae,
-	parse: (e) => Ae.parse(e) / 100,
-	transform: (e) => Ae.transform(e * 100)
-}, Pe = {
-	test: /*@__PURE__*/ Se("hsl", "hue"),
-	parse: /*@__PURE__*/ Ce("hue", "saturation", "lightness"),
-	transform: ({ hue: e, saturation: t, lightness: n, alpha: r = 1 }) => "hsla(" + Math.round(e) + ", " + Ae.transform(ve(t)) + ", " + Ae.transform(ve(n)) + ", " + ve(ge.transform(r)) + ")"
-}, U = {
-	test: (e) => Ee.test(e) || Oe.test(e) || Pe.test(e),
-	parse: (e) => Ee.test(e) ? Ee.parse(e) : Pe.test(e) ? Pe.parse(e) : Oe.parse(e),
-	transform: (e) => typeof e == "string" ? e : e.hasOwnProperty("red") ? Ee.transform(e) : Pe.transform(e),
+}), P = /*@__PURE__*/ N("deg"), F = /*@__PURE__*/ N("%"), I = /*@__PURE__*/ N("px"), Le = /*@__PURE__*/ N("vh"), Re = /*@__PURE__*/ N("vw"), ze = {
+	...F,
+	parse: (e) => F.parse(e) / 100,
+	transform: (e) => F.transform(e * 100)
+}, L = {
+	test: /*@__PURE__*/ je("hsl", "hue"),
+	parse: /*@__PURE__*/ Me("hue", "saturation", "lightness"),
+	transform: ({ hue: e, saturation: t, lightness: n, alpha: r = 1 }) => "hsla(" + Math.round(e) + ", " + F.transform(j(t)) + ", " + F.transform(j(n)) + ", " + j(Ee.transform(r)) + ")"
+}, R = {
+	test: (e) => M.test(e) || Ie.test(e) || L.test(e),
+	parse: (e) => M.test(e) ? M.parse(e) : L.test(e) ? L.parse(e) : Ie.parse(e),
+	transform: (e) => typeof e == "string" ? e : e.hasOwnProperty("red") ? M.transform(e) : L.transform(e),
 	getAnimatableNone: (e) => {
-		let t = U.parse(e);
-		return t.alpha = 0, U.transform(t);
+		let t = R.parse(e);
+		return t.alpha = 0, R.transform(t);
 	}
-}, Fe = /(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))/giu;
+}, Be = /(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))/giu;
 //#endregion
 //#region node_modules/motion-dom/dist/es/value/types/complex/index.mjs
-function Ie(e) {
-	return isNaN(e) && typeof e == "string" && (e.match(ye)?.length || 0) + (e.match(Fe)?.length || 0) > 0;
+function Ve(e) {
+	return isNaN(e) && typeof e == "string" && (e.match(Oe)?.length || 0) + (e.match(Be)?.length || 0) > 0;
 }
-var Le = "number", Re = "color", ze = "var", Be = "var(", Ve = "${}", He = /var\s*\(\s*--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)|#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\)|-?(?:\d+(?:\.\d+)?|\.\d+)/giu;
-function Ue(e) {
+var He = "number", Ue = "color", We = "var", Ge = "var(", Ke = "${}", qe = /var\s*\(\s*--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)|#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\)|-?(?:\d+(?:\.\d+)?|\.\d+)/giu;
+function z(e) {
 	let t = e.toString(), n = [], r = {
 		color: [],
 		number: [],
@@ -260,51 +260,51 @@ function Ue(e) {
 	}, i = [], a = 0;
 	return {
 		values: n,
-		split: t.replace(He, (e) => (U.test(e) ? (r.color.push(a), i.push(Re), n.push(U.parse(e))) : e.startsWith(Be) ? (r.var.push(a), i.push(ze), n.push(e)) : (r.number.push(a), i.push(Le), n.push(parseFloat(e))), ++a, Ve)).split(Ve),
+		split: t.replace(qe, (e) => (R.test(e) ? (r.color.push(a), i.push(Ue), n.push(R.parse(e))) : e.startsWith(Ge) ? (r.var.push(a), i.push(We), n.push(e)) : (r.number.push(a), i.push(He), n.push(parseFloat(e))), ++a, Ke)).split(Ke),
 		indexes: r,
 		types: i
 	};
 }
-function We(e) {
-	return Ue(e).values;
+function Je(e) {
+	return z(e).values;
 }
-function Ge({ split: e, types: t }) {
+function Ye({ split: e, types: t }) {
 	let n = e.length;
 	return (r) => {
 		let i = "";
 		for (let a = 0; a < n; a++) if (i += e[a], r[a] !== void 0) {
 			let e = t[a];
-			i += e === Le ? ve(r[a]) : e === Re ? U.transform(r[a]) : r[a];
+			i += e === He ? j(r[a]) : e === Ue ? R.transform(r[a]) : r[a];
 		}
 		return i;
 	};
 }
-function Ke(e) {
-	return Ge(Ue(e));
+function Xe(e) {
+	return Ye(z(e));
 }
-var qe = (e) => typeof e == "number" ? 0 : U.test(e) ? U.getAnimatableNone(e) : e, Je = (e, t) => typeof e == "number" ? t?.trim().endsWith("/") ? e : 0 : qe(e);
-function Ye(e) {
-	let t = Ue(e);
-	return Ge(t)(t.values.map((e, n) => Je(e, t.split[n])));
+var Ze = (e) => typeof e == "number" ? 0 : R.test(e) ? R.getAnimatableNone(e) : e, Qe = (e, t) => typeof e == "number" ? t?.trim().endsWith("/") ? e : 0 : Ze(e);
+function $e(e) {
+	let t = z(e);
+	return Ye(t)(t.values.map((e, n) => Qe(e, t.split[n])));
 }
-var W = {
-	test: Ie,
-	parse: We,
-	createTransformer: Ke,
-	getAnimatableNone: Ye
+var B = {
+	test: Ve,
+	parse: Je,
+	createTransformer: Xe,
+	getAnimatableNone: $e
 };
 //#endregion
 //#region node_modules/motion-dom/dist/es/value/types/color/hsla-to-rgba.mjs
-function Xe(e, t, n) {
+function et(e, t, n) {
 	return n < 0 && (n += 1), n > 1 && --n, n < 1 / 6 ? e + (t - e) * 6 * n : n < 1 / 2 ? t : n < 2 / 3 ? e + (t - e) * (2 / 3 - n) * 6 : e;
 }
-function Ze({ hue: e, saturation: t, lightness: n, alpha: r }) {
+function tt({ hue: e, saturation: t, lightness: n, alpha: r }) {
 	e /= 360, t /= 100, n /= 100;
 	let i = 0, a = 0, o = 0;
 	if (!t) i = a = o = n;
 	else {
 		let r = n < .5 ? n * (1 + t) : n + t - n * t, s = 2 * n - r;
-		i = Xe(s, r, e + 1 / 3), a = Xe(s, r, e), o = Xe(s, r, e - 1 / 3);
+		i = et(s, r, e + 1 / 3), a = et(s, r, e), o = et(s, r, e - 1 / 3);
 	}
 	return {
 		red: Math.round(i * 255),
@@ -315,61 +315,61 @@ function Ze({ hue: e, saturation: t, lightness: n, alpha: r }) {
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/mix/immediate.mjs
-function Qe(e, t) {
+function nt(e, t) {
 	return (n) => n > 0 ? t : e;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/mix/number.mjs
-var $e = (e, t, n) => e + (t - e) * n, et = (e, t, n) => {
+var V = (e, t, n) => e + (t - e) * n, rt = (e, t, n) => {
 	let r = e * e, i = n * (t * t - r) + r;
 	return i < 0 ? 0 : Math.sqrt(i);
-}, tt = [
-	Oe,
-	Ee,
-	Pe
-], nt = (e) => tt.find((t) => t.test(e));
-function rt(e) {
-	let t = nt(e);
+}, it = [
+	Ie,
+	M,
+	L
+], at = (e) => it.find((t) => t.test(e));
+function ot(e) {
+	let t = at(e);
 	if (`${e}`, !t) return !1;
 	let n = t.parse(e);
-	return t === Pe && (n = Ze(n)), n;
+	return t === L && (n = tt(n)), n;
 }
-var it = (e, t) => {
-	let n = rt(e), r = rt(t);
-	if (!n || !r) return Qe(e, t);
+var st = (e, t) => {
+	let n = ot(e), r = ot(t);
+	if (!n || !r) return nt(e, t);
 	let i = { ...n };
-	return (e) => (i.red = et(n.red, r.red, e), i.green = et(n.green, r.green, e), i.blue = et(n.blue, r.blue, e), i.alpha = $e(n.alpha, r.alpha, e), Ee.transform(i));
-}, at = /* @__PURE__ */ new Set(["none", "hidden"]);
-function ot(e, t) {
-	return at.has(e) ? (n) => n <= 0 ? e : t : (n) => n >= 1 ? t : e;
+	return (e) => (i.red = rt(n.red, r.red, e), i.green = rt(n.green, r.green, e), i.blue = rt(n.blue, r.blue, e), i.alpha = V(n.alpha, r.alpha, e), M.transform(i));
+}, ct = /* @__PURE__ */ new Set(["none", "hidden"]);
+function lt(e, t) {
+	return ct.has(e) ? (n) => n <= 0 ? e : t : (n) => n >= 1 ? t : e;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/mix/complex.mjs
-function st(e, t) {
-	return (n) => $e(e, t, n);
+function ut(e, t) {
+	return (n) => V(e, t, n);
 }
-function ct(e) {
-	return typeof e == "number" ? st : typeof e == "string" ? fe(e) ? Qe : U.test(e) ? it : ft : Array.isArray(e) ? lt : typeof e == "object" ? U.test(e) ? it : ut : Qe;
+function dt(e) {
+	return typeof e == "number" ? ut : typeof e == "string" ? Ce(e) ? nt : R.test(e) ? st : ht : Array.isArray(e) ? ft : typeof e == "object" ? R.test(e) ? st : pt : nt;
 }
-function lt(e, t) {
-	let n = [...e], r = n.length, i = e.map((e, n) => ct(e)(e, t[n]));
+function ft(e, t) {
+	let n = [...e], r = n.length, i = e.map((e, n) => dt(e)(e, t[n]));
 	return (e) => {
 		for (let t = 0; t < r; t++) n[t] = i[t](e);
 		return n;
 	};
 }
-function ut(e, t) {
+function pt(e, t) {
 	let n = {
 		...e,
 		...t
 	}, r = {};
-	for (let i in n) e[i] !== void 0 && t[i] !== void 0 && (r[i] = ct(e[i])(e[i], t[i]));
+	for (let i in n) e[i] !== void 0 && t[i] !== void 0 && (r[i] = dt(e[i])(e[i], t[i]));
 	return (e) => {
 		for (let t in r) n[t] = r[t](e);
 		return n;
 	};
 }
-function dt(e, t) {
+function mt(e, t) {
 	let n = [], r = {
 		color: 0,
 		var: 0,
@@ -381,41 +381,41 @@ function dt(e, t) {
 	}
 	return n;
 }
-var ft = (e, t) => {
-	let n = W.createTransformer(t), r = Ue(e), i = Ue(t);
-	return r.indexes.var.length === i.indexes.var.length && r.indexes.color.length === i.indexes.color.length && r.indexes.number.length >= i.indexes.number.length ? at.has(e) && !i.values.length || at.has(t) && !r.values.length ? ot(e, t) : l(lt(dt(r, i), i.values), n) : (`${e}${t}`, Qe(e, t));
+var ht = (e, t) => {
+	let n = B.createTransformer(t), r = z(e), i = z(t);
+	return r.indexes.var.length === i.indexes.var.length && r.indexes.color.length === i.indexes.color.length && r.indexes.number.length >= i.indexes.number.length ? ct.has(e) && !i.values.length || ct.has(t) && !r.values.length ? lt(e, t) : l(ft(mt(r, i), i.values), n) : (`${e}${t}`, nt(e, t));
 };
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/mix/index.mjs
-function pt(e, t, n) {
-	return typeof e == "number" && typeof t == "number" && typeof n == "number" ? $e(e, t, n) : ct(e)(e, t);
+function gt(e, t, n) {
+	return typeof e == "number" && typeof t == "number" && typeof n == "number" ? V(e, t, n) : dt(e)(e, t);
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/drivers/frame.mjs
-var mt = (e) => {
+var _t = (e) => {
 	let t = ({ timestamp: t }) => e(t);
 	return {
-		start: (e = !0) => I.update(t, e),
-		stop: () => L(t),
-		now: () => R.isProcessing ? R.timestamp : z.now()
+		start: (e = !0) => O.update(t, e),
+		stop: () => he(t),
+		now: () => ge.isProcessing ? ge.timestamp : k.now()
 	};
-}, ht = (e, t, n = 10) => {
+}, vt = (e, t, n = 10) => {
 	let r = "", i = Math.max(Math.round(t / n), 2);
 	for (let t = 0; t < i; t++) r += Math.round(e(t / (i - 1)) * 1e4) / 1e4 + ", ";
 	return `linear(${r.substring(0, r.length - 2)})`;
-}, gt = 2e4;
-function _t(e) {
+}, yt = 2e4;
+function bt(e) {
 	let t = 0, n = e.next(t);
 	for (; !n.done && t < 2e4;) t += 50, n = e.next(t);
 	return t >= 2e4 ? Infinity : t;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/generators/utils/create-generator-easing.mjs
-function vt(e, t = 100, n) {
+function xt(e, t = 100, n) {
 	let r = n({
 		...e,
 		keyframes: [0, t]
-	}), i = Math.min(_t(r), gt);
+	}), i = Math.min(bt(r), yt);
 	return {
 		type: "keyframes",
 		ease: (e) => r.next(i * e).value / t,
@@ -424,7 +424,7 @@ function vt(e, t = 100, n) {
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/generators/spring.mjs
-var G = {
+var H = {
 	stiffness: 100,
 	damping: 10,
 	mass: 1,
@@ -445,31 +445,31 @@ var G = {
 	minDamping: .05,
 	maxDamping: 1
 };
-function yt(e, t) {
+function St(e, t) {
 	return e * Math.sqrt(1 - t * t);
 }
-var bt = 12;
-function xt(e, t, n) {
+var Ct = 12;
+function wt(e, t, n) {
 	let r = n;
-	for (let n = 1; n < bt; n++) r -= e(r) / t(r);
+	for (let n = 1; n < Ct; n++) r -= e(r) / t(r);
 	return r;
 }
-var St = .001;
-function Ct({ duration: e = G.duration, bounce: t = G.bounce, velocity: r = G.velocity, mass: i = G.mass }) {
+var Tt = .001;
+function Et({ duration: e = H.duration, bounce: t = H.bounce, velocity: r = H.velocity, mass: i = H.mass }) {
 	let a, o;
-	G.maxDuration;
+	H.maxDuration;
 	let s = 1 - t;
-	s = n(G.minDamping, G.maxDamping, s), e = n(G.minDuration, G.maxDuration, /* @__PURE__ */ p(e)), s < 1 ? (a = (t) => {
-		let n = t * s, i = n * e, a = n - r, o = yt(t, s), c = Math.exp(-i);
-		return St - a / o * c;
+	s = n(H.minDamping, H.maxDamping, s), e = n(H.minDuration, H.maxDuration, /* @__PURE__ */ p(e)), s < 1 ? (a = (t) => {
+		let n = t * s, i = n * e, a = n - r, o = St(t, s), c = Math.exp(-i);
+		return Tt - a / o * c;
 	}, o = (t) => {
-		let n = t * s * e, i = n * r + r, o = s ** 2 * t ** 2 * e, c = Math.exp(-n), l = yt(t ** 2, s);
-		return (-a(t) + St > 0 ? -1 : 1) * ((i - o) * c) / l;
+		let n = t * s * e, i = n * r + r, o = s ** 2 * t ** 2 * e, c = Math.exp(-n), l = St(t ** 2, s);
+		return (-a(t) + Tt > 0 ? -1 : 1) * ((i - o) * c) / l;
 	}) : (a = (t) => -.001 + Math.exp(-t * e) * ((t - r) * e + 1), o = (t) => Math.exp(-t * e) * ((r - t) * (e * e)));
-	let c = 5 / e, l = xt(a, o, c);
+	let c = 5 / e, l = wt(a, o, c);
 	if (e = /* @__PURE__ */ f(e), isNaN(l)) return {
-		stiffness: G.stiffness,
-		damping: G.damping,
+		stiffness: H.stiffness,
+		damping: H.damping,
 		duration: e
 	};
 	{
@@ -481,47 +481,47 @@ function Ct({ duration: e = G.duration, bounce: t = G.bounce, velocity: r = G.ve
 		};
 	}
 }
-var wt = ["duration", "bounce"], Tt = [
+var Dt = ["duration", "bounce"], Ot = [
 	"stiffness",
 	"damping",
 	"mass"
 ];
-function Et(e, t) {
+function kt(e, t) {
 	return t.some((t) => e[t] !== void 0);
 }
-function Dt(e) {
+function At(e) {
 	let t = {
-		velocity: G.velocity,
-		stiffness: G.stiffness,
-		damping: G.damping,
-		mass: G.mass,
+		velocity: H.velocity,
+		stiffness: H.stiffness,
+		damping: H.damping,
+		mass: H.mass,
 		isResolvedFromDuration: !1,
 		...e
 	};
-	if (!Et(e, Tt) && Et(e, wt)) {
+	if (!kt(e, Ot) && kt(e, Dt)) {
 		if (t.velocity = 0, e.visualDuration) {
 			let r = e.visualDuration, i = 2 * Math.PI / (r * 1.2), a = i * i, o = 2 * n(.05, 1, 1 - (e.bounce || 0)) * Math.sqrt(a);
 			t = {
 				...t,
-				mass: G.mass,
+				mass: H.mass,
 				stiffness: a,
 				damping: o
 			};
 		} else {
-			let n = Ct({
+			let n = Et({
 				...e,
 				velocity: 0
 			});
 			t = {
 				...t,
 				...n,
-				mass: G.mass
+				mass: H.mass
 			}, t.isResolvedFromDuration = !0;
 		}
 	}
 	return t;
 }
-function Ot(e = G.visualDuration, t = G.bounce) {
+function jt(e = H.visualDuration, t = H.bounce) {
 	let n = typeof e == "object" ? e : {
 		visualDuration: e,
 		keyframes: [0, 1],
@@ -529,13 +529,13 @@ function Ot(e = G.visualDuration, t = G.bounce) {
 	}, { restSpeed: r, restDelta: i } = n, a = n.keyframes[0], o = n.keyframes[n.keyframes.length - 1], s = {
 		done: !1,
 		value: a
-	}, { stiffness: c, damping: l, mass: u, duration: d, velocity: m, isResolvedFromDuration: h } = Dt({
+	}, { stiffness: c, damping: l, mass: u, duration: d, velocity: m, isResolvedFromDuration: h } = At({
 		...n,
 		velocity: -/* @__PURE__ */ p(n.velocity || 0)
 	}), g = m || 0, _ = l / (2 * Math.sqrt(c * u)), v = o - a, y = /* @__PURE__ */ p(Math.sqrt(c / u)), b = Math.abs(v) < 5;
-	r ||= b ? G.restSpeed.granular : G.restSpeed.default, i ||= b ? G.restDelta.granular : G.restDelta.default;
+	r ||= b ? H.restSpeed.granular : H.restSpeed.default, i ||= b ? H.restDelta.granular : H.restDelta.default;
 	let x, S, C, w, T, E;
-	if (_ < 1) C = yt(y, _), w = (g + _ * y * v) / C, x = (e) => {
+	if (_ < 1) C = St(y, _), w = (g + _ * y * v) / C, x = (e) => {
 		let t = Math.exp(-_ * y * e);
 		return o - t * (w * Math.sin(C * e) + v * Math.cos(C * e));
 	}, T = _ * y * w + v * C, E = _ * y * v - w * C, S = (e) => Math.exp(-_ * y * e) * (T * Math.sin(C * e) + E * Math.cos(C * e));
@@ -572,27 +572,27 @@ function Ot(e = G.visualDuration, t = G.bounce) {
 			return s.value = s.done ? o : t, s;
 		},
 		toString: () => {
-			let e = Math.min(_t(D), gt), t = ht((t) => D.next(e * t).value, e, 30);
+			let e = Math.min(bt(D), yt), t = vt((t) => D.next(e * t).value, e, 30);
 			return e + "ms " + t;
 		},
 		toTransition: () => {}
 	};
 	return D;
 }
-Ot.applyToOptions = (e) => {
-	let t = vt(e, 100, Ot);
+jt.applyToOptions = (e) => {
+	let t = xt(e, 100, jt);
 	return e.ease = t.ease, e.duration = /* @__PURE__ */ f(t.duration), e.type = "keyframes", e;
 };
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/generators/utils/velocity.mjs
-var kt = 5;
-function At(e, t, n) {
-	let r = Math.max(t - kt, 0);
+var Mt = 5;
+function Nt(e, t, n) {
+	let r = Math.max(t - Mt, 0);
 	return /* @__PURE__ */ m(n - e(r), t - r);
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/generators/inertia.mjs
-function jt({ keyframes: e, velocity: t = 0, power: n = .8, timeConstant: r = 325, bounceDamping: i = 10, bounceStiffness: a = 500, modifyTarget: o, min: s, max: c, restDelta: l = .5, restSpeed: u }) {
+function Pt({ keyframes: e, velocity: t = 0, power: n = .8, timeConstant: r = 325, bounceDamping: i = 10, bounceStiffness: a = 500, modifyTarget: o, min: s, max: c, restDelta: l = .5, restSpeed: u }) {
 	let d = e[0], f = {
 		done: !1,
 		value: d
@@ -602,9 +602,9 @@ function jt({ keyframes: e, velocity: t = 0, power: n = .8, timeConstant: r = 32
 		let t = v(e), n = y(e);
 		f.done = Math.abs(t) <= l, f.value = f.done ? _ : n;
 	}, x, S, C = (e) => {
-		p(f.value) && (x = e, S = Ot({
+		p(f.value) && (x = e, S = jt({
 			keyframes: [f.value, m(f.value)],
-			velocity: At(y, e, f.value),
+			velocity: Nt(y, e, f.value),
 			damping: i,
 			stiffness: a,
 			restDelta: l,
@@ -621,21 +621,21 @@ function jt({ keyframes: e, velocity: t = 0, power: n = .8, timeConstant: r = 32
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/interpolate.mjs
-function Mt(e, t, n) {
-	let i = [], a = n || r.mix || pt, o = e.length - 1;
+function Ft(e, t, n) {
+	let i = [], a = n || r.mix || gt, o = e.length - 1;
 	for (let n = 0; n < o; n++) {
 		let r = a(e[n], e[n + 1]);
 		t && (r = l(Array.isArray(t) ? t[n] || c : t, r)), i.push(r);
 	}
 	return i;
 }
-function Nt(e, t, { clamp: r = !0, ease: i, mixer: a } = {}) {
+function It(e, t, { clamp: r = !0, ease: i, mixer: a } = {}) {
 	let o = e.length;
 	if (t.length, o === 1) return () => t[0];
 	if (o === 2 && t[0] === t[1]) return () => t[1];
 	let s = e[0] === e[1];
 	e[0] > e[o - 1] && (e = [...e].reverse(), t = [...t].reverse());
-	let c = Mt(t, i, a), l = c.length, d = (n) => {
+	let c = Ft(t, i, a), l = c.length, d = (n) => {
 		if (s && n < e[0]) return t[0];
 		let r = 0;
 		if (l > 1) for (; r < e.length - 2 && !(n < e[r + 1]); r++);
@@ -646,34 +646,34 @@ function Nt(e, t, { clamp: r = !0, ease: i, mixer: a } = {}) {
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/keyframes/offsets/fill.mjs
-function Pt(e, t) {
+function Lt(e, t) {
 	let n = e[e.length - 1];
 	for (let r = 1; r <= t; r++) {
 		let i = /* @__PURE__ */ u(0, t, r);
-		e.push($e(n, 1, i));
+		e.push(V(n, 1, i));
 	}
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs
-function Ft(e) {
+function Rt(e) {
 	let t = [0];
-	return Pt(t, e.length - 1), t;
+	return Lt(t, e.length - 1), t;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/keyframes/offsets/time.mjs
-function It(e, t) {
+function zt(e, t) {
 	return e.map((e) => e * t);
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/generators/keyframes.mjs
-function Lt(e, t) {
-	return e.map(() => t || A).splice(0, e.length - 1);
+function Bt(e, t) {
+	return e.map(() => t || ie).splice(0, e.length - 1);
 }
-function Rt({ duration: e = 300, keyframes: t, times: n, ease: r = "easeInOut" }) {
-	let i = /* @__PURE__ */ ne(r) ? r.map(F) : F(r), a = {
+function Vt({ duration: e = 300, keyframes: t, times: n, ease: r = "easeInOut" }) {
+	let i = /* @__PURE__ */ ae(r) ? r.map(ue) : ue(r), a = {
 		done: !1,
 		value: t[0]
-	}, o = Nt(It(n && n.length === t.length ? n : Ft(t), e), t, { ease: Array.isArray(i) ? i : Lt(t, i) });
+	}, o = It(zt(n && n.length === t.length ? n : Rt(t), e), t, { ease: Array.isArray(i) ? i : Bt(t, i) });
 	return {
 		calculatedDuration: e,
 		next: (t) => (a.value = o(t), a.done = t >= e, a)
@@ -681,26 +681,26 @@ function Rt({ duration: e = 300, keyframes: t, times: n, ease: r = "easeInOut" }
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs
-var zt = (e) => e !== null;
-function Bt(e, { repeat: t, repeatType: n = "loop" }, r, i = 1) {
-	let a = e.filter(zt), o = i < 0 || t && n !== "loop" && t % 2 == 1 ? 0 : a.length - 1;
+var Ht = (e) => e !== null;
+function Ut(e, { repeat: t, repeatType: n = "loop" }, r, i = 1) {
+	let a = e.filter(Ht), o = i < 0 || t && n !== "loop" && t % 2 == 1 ? 0 : a.length - 1;
 	return !o || r === void 0 ? a[o] : r;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/utils/replace-transition-type.mjs
-var Vt = {
-	decay: jt,
-	inertia: jt,
-	tween: Rt,
-	keyframes: Rt,
-	spring: Ot
+var Wt = {
+	decay: Pt,
+	inertia: Pt,
+	tween: Vt,
+	keyframes: Vt,
+	spring: jt
 };
-function Ht(e) {
-	typeof e.type == "string" && (e.type = Vt[e.type]);
+function Gt(e) {
+	typeof e.type == "string" && (e.type = Wt[e.type]);
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs
-var Ut = class {
+var Kt = class {
 	constructor() {
 		this.updateFinished();
 	}
@@ -718,21 +718,21 @@ var Ut = class {
 	then(e, t) {
 		return this.finished.then(e, t);
 	}
-}, Wt = (e) => e / 100, Gt = class extends Ut {
+}, qt = (e) => e / 100, Jt = class extends Kt {
 	constructor(e) {
 		super(), this.state = "idle", this.startTime = null, this.isStopped = !1, this.currentTime = 0, this.holdTime = null, this.playbackSpeed = 1, this.delayState = {
 			done: !1,
 			value: void 0
 		}, this.stop = () => {
 			let { motionValue: e } = this.options;
-			e && e.updatedAt !== z.now() && this.tick(z.now()), this.isStopped = !0, this.state !== "idle" && (this.teardown(), this.options.onStop?.());
+			e && e.updatedAt !== k.now() && this.tick(k.now()), this.isStopped = !0, this.state !== "idle" && (this.teardown(), this.options.onStop?.());
 		}, this.options = e, this.initAnimation(), this.play(), e.autoplay === !1 && this.pause();
 	}
 	initAnimation() {
 		let { options: e } = this;
-		Ht(e);
-		let { type: t = Rt, repeat: n = 0, repeatDelay: r = 0, repeatType: i, velocity: a = 0 } = e, { keyframes: o } = e, s = t || Rt;
-		s !== Rt && typeof o[0] != "number" && (this.mixKeyframes = l(Wt, pt(o[0], o[1])), o = [0, 100]);
+		Gt(e);
+		let { type: t = Vt, repeat: n = 0, repeatDelay: r = 0, repeatType: i, velocity: a = 0 } = e, { keyframes: o } = e, s = t || Vt;
+		s !== Vt && typeof o[0] != "number" && (this.mixKeyframes = l(qt, gt(o[0], o[1])), o = [0, 100]);
 		let c = s({
 			...e,
 			keyframes: o
@@ -741,7 +741,7 @@ var Ut = class {
 			...e,
 			keyframes: [...o].reverse(),
 			velocity: -a
-		})), c.calculatedDuration === null && (c.calculatedDuration = _t(c));
+		})), c.calculatedDuration === null && (c.calculatedDuration = bt(c));
 		let { calculatedDuration: u } = c;
 		this.calculatedDuration = u, this.resolvedDuration = u + r, this.totalDuration = this.resolvedDuration * (n + 1) - r, this.generator = c;
 	}
@@ -766,7 +766,7 @@ var Ut = class {
 		let { done: S } = x;
 		!v && c !== null && (S = this.playbackSpeed >= 0 ? this.currentTime >= i : this.currentTime <= 0);
 		let C = this.holdTime === null && (this.state === "finished" || this.state === "running" && S);
-		return C && m !== jt && (x.value = Bt(u, this.options, g, this.speed)), h && h(x.value), C && this.finish(), x;
+		return C && m !== Pt && (x.value = Ut(u, this.options, g, this.speed)), h && h(x.value), C && this.finish(), x;
 	}
 	then(e, t) {
 		return this.finished.then(e, t);
@@ -789,24 +789,24 @@ var Ut = class {
 		if (e <= 0) return this.options.velocity || 0;
 		if (this.generator.velocity) return this.generator.velocity(e);
 		let t = this.generator.next(e).value;
-		return At((e) => this.generator.next(e).value, e, t);
+		return Nt((e) => this.generator.next(e).value, e, t);
 	}
 	get speed() {
 		return this.playbackSpeed;
 	}
 	set speed(e) {
 		let t = this.playbackSpeed !== e;
-		t && this.driver && this.updateTime(z.now()), this.playbackSpeed = e, t && this.driver && (this.time = /* @__PURE__ */ p(this.currentTime));
+		t && this.driver && this.updateTime(k.now()), this.playbackSpeed = e, t && this.driver && (this.time = /* @__PURE__ */ p(this.currentTime));
 	}
 	play() {
 		if (this.isStopped) return;
-		let { driver: e = mt, startTime: t } = this.options;
+		let { driver: e = _t, startTime: t } = this.options;
 		this.driver ||= e((e) => this.tick(e)), this.options.onPlay?.();
 		let n = this.driver.now();
 		this.state === "finished" ? (this.updateFinished(), this.startTime = n) : this.holdTime === null ? this.startTime ||= t ?? n : this.startTime = n - this.holdTime, this.state === "finished" && this.speed < 0 && (this.startTime += this.calculatedDuration), this.holdTime = null, this.state = "running", this.driver.start();
 	}
 	pause() {
-		this.state = "paused", this.updateTime(z.now()), this.holdTime = this.currentTime;
+		this.state = "paused", this.updateTime(k.now()), this.holdTime = this.currentTime;
 	}
 	complete() {
 		this.state !== "running" && this.play(), this.state = "finished", this.holdTime = null;
@@ -832,12 +832,12 @@ var Ut = class {
 };
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs
-function Kt(e) {
+function Yt(e) {
 	for (let t = 1; t < e.length; t++) e[t] ?? (e[t] = e[t - 1]);
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/render/dom/parse-transform.mjs
-var K = (e) => e * 180 / Math.PI, qt = (e) => Yt(K(Math.atan2(e[1], e[0]))), Jt = {
+var U = (e) => e * 180 / Math.PI, Xt = (e) => Qt(U(Math.atan2(e[1], e[0]))), Zt = {
 	x: 4,
 	y: 5,
 	translateX: 4,
@@ -845,54 +845,54 @@ var K = (e) => e * 180 / Math.PI, qt = (e) => Yt(K(Math.atan2(e[1], e[0]))), Jt 
 	scaleX: 0,
 	scaleY: 3,
 	scale: (e) => (Math.abs(e[0]) + Math.abs(e[3])) / 2,
-	rotate: qt,
-	rotateZ: qt,
-	skewX: (e) => K(Math.atan(e[1])),
-	skewY: (e) => K(Math.atan(e[2])),
+	rotate: Xt,
+	rotateZ: Xt,
+	skewX: (e) => U(Math.atan(e[1])),
+	skewY: (e) => U(Math.atan(e[2])),
 	skew: (e) => (Math.abs(e[1]) + Math.abs(e[2])) / 2
-}, Yt = (e) => (e %= 360, e < 0 && (e += 360), e), Xt = qt, Zt = (e) => Math.sqrt(e[0] * e[0] + e[1] * e[1]), Qt = (e) => Math.sqrt(e[4] * e[4] + e[5] * e[5]), $t = {
+}, Qt = (e) => (e %= 360, e < 0 && (e += 360), e), $t = Xt, en = (e) => Math.sqrt(e[0] * e[0] + e[1] * e[1]), tn = (e) => Math.sqrt(e[4] * e[4] + e[5] * e[5]), nn = {
 	x: 12,
 	y: 13,
 	z: 14,
 	translateX: 12,
 	translateY: 13,
 	translateZ: 14,
-	scaleX: Zt,
-	scaleY: Qt,
-	scale: (e) => (Zt(e) + Qt(e)) / 2,
-	rotateX: (e) => Yt(K(Math.atan2(e[6], e[5]))),
-	rotateY: (e) => Yt(K(Math.atan2(-e[2], e[0]))),
-	rotateZ: Xt,
-	rotate: Xt,
-	skewX: (e) => K(Math.atan(e[4])),
-	skewY: (e) => K(Math.atan(e[1])),
+	scaleX: en,
+	scaleY: tn,
+	scale: (e) => (en(e) + tn(e)) / 2,
+	rotateX: (e) => Qt(U(Math.atan2(e[6], e[5]))),
+	rotateY: (e) => Qt(U(Math.atan2(-e[2], e[0]))),
+	rotateZ: $t,
+	rotate: $t,
+	skewX: (e) => U(Math.atan(e[4])),
+	skewY: (e) => U(Math.atan(e[1])),
 	skew: (e) => (Math.abs(e[1]) + Math.abs(e[4])) / 2
 };
-function en(e) {
+function rn(e) {
 	return +!!e.includes("scale");
 }
-function tn(e, t) {
-	if (!e || e === "none") return en(t);
+function an(e, t) {
+	if (!e || e === "none") return rn(t);
 	let n = e.match(/^matrix3d\(([-\d.e\s,]+)\)$/u), r, i;
-	if (n) r = $t, i = n;
+	if (n) r = nn, i = n;
 	else {
 		let t = e.match(/^matrix\(([-\d.e\s,]+)\)$/u);
-		r = Jt, i = t;
+		r = Zt, i = t;
 	}
-	if (!i) return en(t);
-	let a = r[t], o = i[1].split(",").map(rn);
+	if (!i) return rn(t);
+	let a = r[t], o = i[1].split(",").map(sn);
 	return typeof a == "function" ? a(o) : o[a];
 }
-var nn = (e, t) => {
+var on = (e, t) => {
 	let { transform: n = "none" } = getComputedStyle(e);
-	return tn(n, t);
+	return an(n, t);
 };
-function rn(e) {
+function sn(e) {
 	return parseFloat(e.trim());
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs
-var an = [
+var W = [
 	"transformPerspective",
 	"x",
 	"y",
@@ -910,19 +910,19 @@ var an = [
 	"skew",
 	"skewX",
 	"skewY"
-], on = /* @__PURE__ */ new Set([...an, "pathRotation"]), sn = (e) => e === he || e === H, cn = /* @__PURE__ */ new Set([
+], G = /* @__PURE__ */ new Set([...W, "pathRotation"]), cn = (e) => e === A || e === I, ln = /* @__PURE__ */ new Set([
 	"x",
 	"y",
 	"z"
-]), ln = an.filter((e) => !cn.has(e));
-function un(e) {
+]), un = W.filter((e) => !ln.has(e));
+function dn(e) {
 	let t = [];
-	return ln.forEach((n) => {
+	return un.forEach((n) => {
 		let r = e.getValue(n);
 		r !== void 0 && (t.push([n, r.get()]), r.set(+!!n.startsWith("scale")));
 	}), t;
 }
-var q = {
+var K = {
 	width: ({ x: e }, { paddingLeft: t = "0", paddingRight: n = "0", boxSizing: r }) => {
 		let i = e.max - e.min;
 		return r === "border-box" ? i : i - parseFloat(t) - parseFloat(n);
@@ -935,18 +935,18 @@ var q = {
 	left: (e, { left: t }) => parseFloat(t),
 	bottom: ({ y: e }, { top: t }) => parseFloat(t) + (e.max - e.min),
 	right: ({ x: e }, { left: t }) => parseFloat(t) + (e.max - e.min),
-	x: (e, { transform: t }) => tn(t, "x"),
-	y: (e, { transform: t }) => tn(t, "y")
+	x: (e, { transform: t }) => an(t, "x"),
+	y: (e, { transform: t }) => an(t, "y")
 };
-q.translateX = q.x, q.translateY = q.y;
+K.translateX = K.x, K.translateY = K.y;
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/keyframes/KeyframesResolver.mjs
-var J = /* @__PURE__ */ new Set(), dn = !1, fn = !1, pn = !1;
-function mn() {
-	if (fn) {
-		let e = Array.from(J).filter((e) => e.needsMeasurement), t = new Set(e.map((e) => e.element)), n = /* @__PURE__ */ new Map();
+var q = /* @__PURE__ */ new Set(), fn = !1, pn = !1, mn = !1;
+function hn() {
+	if (pn) {
+		let e = Array.from(q).filter((e) => e.needsMeasurement), t = new Set(e.map((e) => e.element)), n = /* @__PURE__ */ new Map();
 		t.forEach((e) => {
-			let t = un(e);
+			let t = dn(e);
 			t.length && (n.set(e, t), e.render());
 		}), e.forEach((e) => e.measureInitialState()), t.forEach((e) => {
 			e.render();
@@ -958,22 +958,22 @@ function mn() {
 			e.suspendedScrollY !== void 0 && window.scrollTo(0, e.suspendedScrollY);
 		});
 	}
-	fn = !1, dn = !1, J.forEach((e) => e.complete(pn)), J.clear();
-}
-function hn() {
-	J.forEach((e) => {
-		e.readKeyframes(), e.needsMeasurement && (fn = !0);
-	});
+	pn = !1, fn = !1, q.forEach((e) => e.complete(mn)), q.clear();
 }
 function gn() {
-	pn = !0, hn(), mn(), pn = !1;
+	q.forEach((e) => {
+		e.readKeyframes(), e.needsMeasurement && (pn = !0);
+	});
 }
-var _n = class {
+function _n() {
+	mn = !0, gn(), hn(), mn = !1;
+}
+var vn = class {
 	constructor(e, t, n, r, i, a = !1) {
 		this.state = "pending", this.isAsync = !1, this.needsMeasurement = !1, this.unresolvedKeyframes = [...e], this.onComplete = t, this.name = n, this.motionValue = r, this.element = i, this.isAsync = a;
 	}
 	scheduleResolve() {
-		this.state = "scheduled", this.isAsync ? (J.add(this), dn || (dn = !0, I.read(hn), I.resolveKeyframes(mn))) : (this.readKeyframes(), this.complete());
+		this.state = "scheduled", this.isAsync ? (q.add(this), fn || (fn = !0, O.read(gn), O.resolveKeyframes(hn))) : (this.readKeyframes(), this.complete());
 	}
 	readKeyframes() {
 		let { unresolvedKeyframes: e, name: t, element: n, motionValue: r } = this;
@@ -986,70 +986,70 @@ var _n = class {
 			}
 			e[0] === void 0 && (e[0] = a), r && i === void 0 && r.set(e[0]);
 		}
-		Kt(e);
+		Yt(e);
 	}
 	setFinalKeyframe() {}
 	measureInitialState() {}
 	renderEndStyles() {}
 	measureEndState() {}
 	complete(e = !1) {
-		this.state = "complete", this.onComplete(this.unresolvedKeyframes, this.finalKeyframe, e), J.delete(this);
+		this.state = "complete", this.onComplete(this.unresolvedKeyframes, this.finalKeyframe, e), q.delete(this);
 	}
 	cancel() {
-		this.state === "scheduled" && (J.delete(this), this.state = "pending");
+		this.state === "scheduled" && (q.delete(this), this.state = "pending");
 	}
 	resume() {
 		this.state === "pending" && this.scheduleResolve();
 	}
-}, vn = (e) => e.startsWith("--");
+}, yn = (e) => e.startsWith("--");
 //#endregion
 //#region node_modules/motion-dom/dist/es/render/dom/style-set.mjs
-function yn(e, t, n) {
-	vn(t) ? e.style.setProperty(t, n) : e.style[t] = n;
+function bn(e, t, n) {
+	yn(t) ? e.style.setProperty(t, n) : e.style[t] = n;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/supports/flags.mjs
-var bn = {};
+var xn = {};
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/supports/memo.mjs
-function xn(e, t) {
+function Sn(e, t) {
 	let n = /* @__PURE__ */ s(e);
-	return () => bn[t] ?? n();
+	return () => xn[t] ?? n();
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs
-var Sn = /* @__PURE__ */ xn(() => window.ScrollTimeline !== void 0, "scrollTimeline"), Cn = /*@__PURE__*/ xn(() => {
+var Cn = /* @__PURE__ */ Sn(() => window.ScrollTimeline !== void 0, "scrollTimeline"), wn = /*@__PURE__*/ Sn(() => {
 	try {
 		document.createElement("div").animate({ opacity: 0 }, { easing: "linear(0, 1)" });
 	} catch {
 		return !1;
 	}
 	return !0;
-}, "linearEasing"), wn = ([e, t, n, r]) => `cubic-bezier(${e}, ${t}, ${n}, ${r})`, Tn = {
+}, "linearEasing"), J = ([e, t, n, r]) => `cubic-bezier(${e}, ${t}, ${n}, ${r})`, Tn = {
 	linear: "linear",
 	ease: "ease",
 	easeIn: "ease-in",
 	easeOut: "ease-out",
 	easeInOut: "ease-in-out",
-	circIn: /*@__PURE__*/ wn([
+	circIn: /*@__PURE__*/ J([
 		0,
 		.65,
 		.55,
 		1
 	]),
-	circOut: /*@__PURE__*/ wn([
+	circOut: /*@__PURE__*/ J([
 		.55,
 		0,
 		1,
 		.45
 	]),
-	backIn: /*@__PURE__*/ wn([
+	backIn: /*@__PURE__*/ J([
 		.31,
 		.01,
 		.66,
 		-.59
 	]),
-	backOut: /*@__PURE__*/ wn([
+	backOut: /*@__PURE__*/ J([
 		.33,
 		1.53,
 		.69,
@@ -1059,7 +1059,7 @@ var Sn = /* @__PURE__ */ xn(() => window.ScrollTimeline !== void 0, "scrollTimel
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs
 function En(e, t) {
-	if (e) return typeof e == "function" ? Cn() ? ht(e, t) : "ease-out" : /* @__PURE__ */ M(e) ? wn(e) : Array.isArray(e) ? e.map((e) => En(e, t) || Tn.easeOut) : Tn[e];
+	if (e) return typeof e == "function" ? wn() ? vt(e, t) : "ease-out" : /* @__PURE__ */ se(e) ? J(e) : Array.isArray(e) ? e.map((e) => En(e, t) || Tn.easeOut) : Tn[e];
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs
@@ -1086,11 +1086,11 @@ function On(e) {
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs
 function kn({ type: e, ...t }) {
-	return On(e) && Cn() ? e.applyToOptions(t) : (t.duration ??= 300, t.ease ??= "easeOut", t);
+	return On(e) && wn() ? e.applyToOptions(t) : (t.duration ??= 300, t.ease ??= "easeOut", t);
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs
-var An = class extends Ut {
+var An = class extends Kt {
 	constructor(e) {
 		if (super(), this.finishedTime = null, this.isStopped = !1, this.manualStartTime = null, !e) return;
 		let { element: t, name: n, keyframes: r, pseudoElement: i, allowFlatten: a = !1, finalKeyframe: o, onComplete: s } = e;
@@ -1098,8 +1098,8 @@ var An = class extends Ut {
 		let c = kn(e);
 		this.animation = Dn(t, n, r, c, i), c.autoplay === !1 && this.animation.pause(), this.animation.onfinish = () => {
 			if (this.finishedTime = this.time, !i) {
-				let e = Bt(r, this.options, o, this.speed);
-				this.updateMotionValue && this.updateMotionValue(e), yn(t, n, e), this.animation.cancel();
+				let e = Ut(r, this.options, o, this.speed);
+				this.updateMotionValue && this.updateMotionValue(e), bn(t, n, e), this.animation.cancel();
 			}
 			s?.(), this.notifyFinished();
 		};
@@ -1159,7 +1159,7 @@ var An = class extends Ut {
 		this.manualStartTime = this.animation.startTime = e;
 	}
 	attachTimeline({ timeline: e, rangeStart: t, rangeEnd: n, observe: r }) {
-		return this.allowFlatten && this.animation.effect?.updateTiming({ easing: "linear" }), this.animation.onfinish = null, e && Sn() ? (this.animation.timeline = e, t && (this.animation.rangeStart = t), n && (this.animation.rangeEnd = n), c) : r(this);
+		return this.allowFlatten && this.animation.effect?.updateTiming({ easing: "linear" }), this.animation.onfinish = null, e && Cn() ? (this.animation.timeline = e, t && (this.animation.rangeStart = t), n && (this.animation.rangeEnd = n), c) : r(this);
 	}
 }, jn = {
 	anticipate: E,
@@ -1176,7 +1176,7 @@ function Nn(e) {
 //#region node_modules/motion-dom/dist/es/animation/NativeAnimationExtended.mjs
 var Pn = 10, Fn = class extends An {
 	constructor(e) {
-		Nn(e), Ht(e), super(e), e.startTime !== void 0 && e.autoplay !== !1 && (this.startTime = e.startTime), this.options = e;
+		Nn(e), Gt(e), super(e), e.startTime !== void 0 && e.autoplay !== !1 && (this.startTime = e.startTime), this.options = e;
 	}
 	updateMotionValue(e) {
 		let { motionValue: t, onUpdate: r, onComplete: i, element: a, ...o } = this.options;
@@ -1185,13 +1185,13 @@ var Pn = 10, Fn = class extends An {
 			t.set(e);
 			return;
 		}
-		let s = new Gt({
+		let s = new Jt({
 			...o,
 			autoplay: !1
-		}), c = Math.max(Pn, z.now() - this.startTime), l = n(0, Pn, c - Pn), u = s.sample(c).value, { name: d } = this.options;
-		a && d && yn(a, d, u), t.setWithVelocity(s.sample(Math.max(0, c - l)).value, u, l), s.stop();
+		}), c = Math.max(Pn, k.now() - this.startTime), l = n(0, Pn, c - Pn), u = s.sample(c).value, { name: d } = this.options;
+		a && d && bn(a, d, u), t.setWithVelocity(s.sample(Math.max(0, c - l)).value, u, l), s.stop();
 	}
-}, In = (e, t) => t !== "zIndex" && !!(typeof e == "number" || Array.isArray(e) || typeof e == "string" && (W.test(e) || e === "0") && !e.startsWith("url("));
+}, In = (e, t) => t !== "zIndex" && !!(typeof e == "number" || Array.isArray(e) || typeof e == "string" && (B.test(e) || e === "0") && !e.startsWith("url("));
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/utils/can-animate.mjs
 function Ln(e) {
@@ -1246,11 +1246,11 @@ function Gn(e) {
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/AsyncMotionValueAnimation.mjs
-var Kn = 40, qn = class extends Ut {
+var Kn = 40, qn = class extends Kt {
 	constructor({ autoplay: e = !0, delay: t = 0, type: n = "keyframes", repeat: r = 0, repeatDelay: i = 0, repeatType: a = "loop", keyframes: o, name: s, motionValue: c, element: l, ...u }) {
 		super(), this.stop = () => {
 			this._animation && (this._animation.stop(), this.stopTimeline?.()), this.keyframeResolver?.cancel();
-		}, this.createdAt = z.now();
+		}, this.createdAt = k.now();
 		let d = {
 			autoplay: e,
 			delay: t,
@@ -1262,15 +1262,15 @@ var Kn = 40, qn = class extends Ut {
 			motionValue: c,
 			element: l,
 			...u
-		}, f = l?.KeyframeResolver || _n;
+		}, f = l?.KeyframeResolver || vn;
 		this.keyframeResolver = new f(o, (e, t, n) => this.onKeyframesResolved(e, t, d, !n), s, c, l), this.keyframeResolver?.scheduleResolve();
 	}
 	onKeyframesResolved(e, t, n, i) {
 		this.keyframeResolver = void 0;
 		let { name: a, type: o, velocity: s, delay: l, isHandoff: u, onUpdate: d } = n;
-		this.resolvedAt = z.now();
+		this.resolvedAt = k.now();
 		let f = !0;
-		Rn(e, a, o, s) || (f = !1, (r.instantAnimations || !l) && d?.(Bt(e, n, t)), e[0] = e[e.length - 1], zn(n), n.repeat = 0);
+		Rn(e, a, o, s) || (f = !1, (r.instantAnimations || !l) && d?.(Ut(e, n, t)), e[0] = e[e.length - 1], zn(n), n.repeat = 0);
 		let p = {
 			startTime: i ? this.resolvedAt && this.resolvedAt - this.createdAt > Kn ? this.resolvedAt : this.createdAt : void 0,
 			finalKeyframe: t,
@@ -1283,9 +1283,9 @@ var Kn = 40, qn = class extends Ut {
 				element: h
 			});
 		} catch {
-			g = new Gt(p);
+			g = new Jt(p);
 		}
-		else g = new Gt(p);
+		else g = new Jt(p);
 		g.finished.then(() => {
 			this.notifyFinished();
 		}).catch(c), this.pendingTimeline &&= (this.stopTimeline = g.attachTimeline(this.pendingTimeline), void 0), this._animation = g;
@@ -1297,7 +1297,7 @@ var Kn = 40, qn = class extends Ut {
 		return this.finished.finally(e).then(() => {});
 	}
 	get animation() {
-		return this._animation || (this.keyframeResolver?.resume(), gn()), this._animation;
+		return this._animation || (this.keyframeResolver?.resume(), _n()), this._animation;
 	}
 	get duration() {
 		return this.animation.duration;
@@ -1416,12 +1416,12 @@ var Xn = class extends Jn {
 }, Zn = 30, Qn = (e) => !isNaN(parseFloat(e)), $n = { current: void 0 }, er = class {
 	constructor(e, t = {}) {
 		this.canTrackVelocity = null, this.events = {}, this.updateAndNotify = (e) => {
-			let t = z.now();
+			let t = k.now();
 			if (this.updatedAt !== t && this.setPrevFrameValue(), this.prev = this.current, this.setCurrent(e), this.current !== this.prev && (this.events.change?.notify(this.current), this.dependents)) for (let e of this.dependents) e.dirty();
 		}, this.hasAnimated = !1, this.setCurrent(e), this.owner = t.owner;
 	}
 	setCurrent(e) {
-		this.current = e, this.updatedAt = z.now(), this.canTrackVelocity === null && e !== void 0 && (this.canTrackVelocity = Qn(this.current));
+		this.current = e, this.updatedAt = k.now(), this.canTrackVelocity === null && e !== void 0 && (this.canTrackVelocity = Qn(this.current));
 	}
 	setPrevFrameValue(e = this.current) {
 		this.prevFrameValue = e, this.prevUpdatedAt = this.updatedAt;
@@ -1433,7 +1433,7 @@ var Xn = class extends Jn {
 		this.events[e] || (this.events[e] = new d());
 		let n = this.events[e].add(t);
 		return e === "change" ? () => {
-			n(), I.read(() => {
+			n(), O.read(() => {
 				this.events.change.getSize() || this.stop();
 			});
 		} : n;
@@ -1469,7 +1469,7 @@ var Xn = class extends Jn {
 		return this.prev;
 	}
 	getVelocity() {
-		let e = z.now();
+		let e = k.now();
 		if (!this.canTrackVelocity || this.prevFrameValue === void 0 || e - this.updatedAt > Zn) return 0;
 		let t = Math.min(this.updatedAt - this.prevUpdatedAt, Zn);
 		return /* @__PURE__ */ m(parseFloat(this.current) - parseFloat(this.prevFrameValue), t);
@@ -1539,7 +1539,7 @@ var rr = {
 		1
 	],
 	duration: .3
-}, sr = (e, { keyframes: t }) => t.length > 2 ? ar : on.has(e) ? e.startsWith("scale") ? ir(t[1]) : rr : or, cr = /* @__PURE__ */ new Set([
+}, sr = (e, { keyframes: t }) => t.length > 2 ? ar : G.has(e) ? e.startsWith("scale") ? ir(t[1]) : rr : or, cr = /* @__PURE__ */ new Set([
 	"when",
 	"delay",
 	"delayChildren",
@@ -1579,15 +1579,15 @@ var ur = (e, t, n, i = {}, a, o) => (s) => {
 	lr(c) || Object.assign(d, sr(e, d)), d.duration &&= /* @__PURE__ */ f(d.duration), d.repeatDelay &&= /* @__PURE__ */ f(d.repeatDelay), d.from !== void 0 && (d.keyframes[0] = d.from);
 	let p = !1;
 	if ((d.type === !1 || d.duration === 0 && !d.repeatDelay) && (zn(d), d.delay === 0 && (p = !0)), (r.instantAnimations || r.skipAnimations || a?.shouldSkipAnimations || c.skipAnimations) && (p = !0, zn(d), d.delay = 0), d.allowFlatten = !c.type && !c.ease, p && !o && t.get() !== void 0) {
-		let e = Bt(d.keyframes, c);
+		let e = Ut(d.keyframes, c);
 		if (e !== void 0) {
-			I.update(() => {
+			O.update(() => {
 				d.onUpdate(e), d.onComplete();
 			});
 			return;
 		}
 	}
-	return c.isSync ? new Gt(d) : new qn(d);
+	return c.isSync ? new Jt(d) : new qn(d);
 }, dr = /^var\(--(?:([\w-]+)|([\w-]+), ?([a-zA-Z\d ()%#.,-]+))\)/u;
 function fr(e) {
 	let t = dr.exec(e);
@@ -1604,7 +1604,7 @@ function pr(e, t, n = 1) {
 		let e = o.trim();
 		return i(e) ? parseFloat(e) : e;
 	}
-	return fe(a) ? pr(a, t, n + 1) : a;
+	return Ce(a) ? pr(a, t, n + 1) : a;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/render/utils/resolve-variants.mjs
@@ -1640,7 +1640,7 @@ var _r = /* @__PURE__ */ new Set([
 	"left",
 	"right",
 	"bottom",
-	...an
+	...W
 ]), vr = (e) => Array.isArray(e);
 //#endregion
 //#region node_modules/motion-dom/dist/es/render/utils/setters.mjs
@@ -1710,14 +1710,14 @@ function Or(e, t, { delay: n = 0, transitionOverride: r, type: i } = {}) {
 		u && (o.skipAnimations = !0);
 		let c = r.get();
 		if (c !== void 0 && !r.isAnimating() && !Array.isArray(i) && i === c && !o.velocity) {
-			I.update(() => r.set(i));
+			O.update(() => r.set(i));
 			continue;
 		}
 		let p = !1;
 		if (window.MotionHandoffAnimation) {
 			let n = Er(e);
 			if (n) {
-				let e = window.MotionHandoffAnimation(n, t, I);
+				let e = window.MotionHandoffAnimation(n, t, O);
 				e !== null && (o.startTime = e, p = !0);
 			}
 		}
@@ -1728,7 +1728,7 @@ function Or(e, t, { delay: n = 0, transitionOverride: r, type: i } = {}) {
 		h && d.push(h);
 	}
 	if (o) {
-		let t = () => I.update(() => {
+		let t = () => O.update(() => {
 			o && xr(e, o);
 		});
 		d.length ? Promise.all(d).then(t) : t();
@@ -1741,12 +1741,12 @@ var kr = {
 	test: (e) => e === "auto",
 	parse: (e) => e
 }, Ar = (e) => (t) => t.test(e), jr = [
-	he,
-	H,
-	Ae,
-	V,
-	Me,
-	je,
+	A,
+	I,
+	F,
+	P,
+	Re,
+	Le,
 	kr
 ], Mr = (e) => jr.find(Ar(e));
 //#endregion
@@ -1765,121 +1765,121 @@ var Pr = /* @__PURE__ */ new Set([
 function Fr(e) {
 	let [t, n] = e.slice(0, -1).split("(");
 	if (t === "drop-shadow") return e;
-	let [r] = n.match(ye) || [];
+	let [r] = n.match(Oe) || [];
 	if (!r) return e;
 	let i = n.replace(r, ""), a = +!!Pr.has(t);
 	return r !== n && (a *= 100), t + "(" + a + i + ")";
 }
 var Ir = /\b([a-z-]*)\(.*?\)/gu, Lr = {
-	...W,
+	...B,
 	getAnimatableNone: (e) => {
 		let t = e.match(Ir);
 		return t ? t.map(Fr).join(" ") : e;
 	}
 }, Rr = {
-	...W,
+	...B,
 	getAnimatableNone: (e) => {
-		let t = W.parse(e);
-		return W.createTransformer(e)(t.map((e) => typeof e == "number" ? 0 : typeof e == "object" ? {
+		let t = B.parse(e);
+		return B.createTransformer(e)(t.map((e) => typeof e == "number" ? 0 : typeof e == "object" ? {
 			...e,
 			alpha: 1
 		} : e));
 	}
 }, zr = {
-	...he,
+	...A,
 	transform: Math.round
 }, Br = {
-	borderWidth: H,
-	borderTopWidth: H,
-	borderRightWidth: H,
-	borderBottomWidth: H,
-	borderLeftWidth: H,
-	borderRadius: H,
-	borderTopLeftRadius: H,
-	borderTopRightRadius: H,
-	borderBottomRightRadius: H,
-	borderBottomLeftRadius: H,
-	width: H,
-	maxWidth: H,
-	height: H,
-	maxHeight: H,
-	top: H,
-	right: H,
-	bottom: H,
-	left: H,
-	inset: H,
-	insetBlock: H,
-	insetBlockStart: H,
-	insetBlockEnd: H,
-	insetInline: H,
-	insetInlineStart: H,
-	insetInlineEnd: H,
-	padding: H,
-	paddingTop: H,
-	paddingRight: H,
-	paddingBottom: H,
-	paddingLeft: H,
-	paddingBlock: H,
-	paddingBlockStart: H,
-	paddingBlockEnd: H,
-	paddingInline: H,
-	paddingInlineStart: H,
-	paddingInlineEnd: H,
-	margin: H,
-	marginTop: H,
-	marginRight: H,
-	marginBottom: H,
-	marginLeft: H,
-	marginBlock: H,
-	marginBlockStart: H,
-	marginBlockEnd: H,
-	marginInline: H,
-	marginInlineStart: H,
-	marginInlineEnd: H,
-	fontSize: H,
-	backgroundPositionX: H,
-	backgroundPositionY: H,
-	rotate: V,
-	pathRotation: V,
-	rotateX: V,
-	rotateY: V,
-	rotateZ: V,
-	scale: _e,
-	scaleX: _e,
-	scaleY: _e,
-	scaleZ: _e,
-	skew: V,
-	skewX: V,
-	skewY: V,
-	distance: H,
-	translateX: H,
-	translateY: H,
-	translateZ: H,
-	x: H,
-	y: H,
-	z: H,
-	perspective: H,
-	transformPerspective: H,
-	opacity: ge,
-	originX: Ne,
-	originY: Ne,
-	originZ: H,
+	borderWidth: I,
+	borderTopWidth: I,
+	borderRightWidth: I,
+	borderBottomWidth: I,
+	borderLeftWidth: I,
+	borderRadius: I,
+	borderTopLeftRadius: I,
+	borderTopRightRadius: I,
+	borderBottomRightRadius: I,
+	borderBottomLeftRadius: I,
+	width: I,
+	maxWidth: I,
+	height: I,
+	maxHeight: I,
+	top: I,
+	right: I,
+	bottom: I,
+	left: I,
+	inset: I,
+	insetBlock: I,
+	insetBlockStart: I,
+	insetBlockEnd: I,
+	insetInline: I,
+	insetInlineStart: I,
+	insetInlineEnd: I,
+	padding: I,
+	paddingTop: I,
+	paddingRight: I,
+	paddingBottom: I,
+	paddingLeft: I,
+	paddingBlock: I,
+	paddingBlockStart: I,
+	paddingBlockEnd: I,
+	paddingInline: I,
+	paddingInlineStart: I,
+	paddingInlineEnd: I,
+	margin: I,
+	marginTop: I,
+	marginRight: I,
+	marginBottom: I,
+	marginLeft: I,
+	marginBlock: I,
+	marginBlockStart: I,
+	marginBlockEnd: I,
+	marginInline: I,
+	marginInlineStart: I,
+	marginInlineEnd: I,
+	fontSize: I,
+	backgroundPositionX: I,
+	backgroundPositionY: I,
+	rotate: P,
+	pathRotation: P,
+	rotateX: P,
+	rotateY: P,
+	rotateZ: P,
+	scale: De,
+	scaleX: De,
+	scaleY: De,
+	scaleZ: De,
+	skew: P,
+	skewX: P,
+	skewY: P,
+	distance: I,
+	translateX: I,
+	translateY: I,
+	translateZ: I,
+	x: I,
+	y: I,
+	z: I,
+	perspective: I,
+	transformPerspective: I,
+	opacity: Ee,
+	originX: ze,
+	originY: ze,
+	originZ: I,
 	zIndex: zr,
-	fillOpacity: ge,
-	strokeOpacity: ge,
+	fillOpacity: Ee,
+	strokeOpacity: Ee,
 	numOctaves: zr
 }, Vr = {
 	...Br,
-	color: U,
-	backgroundColor: U,
-	outlineColor: U,
-	fill: U,
-	stroke: U,
-	borderColor: U,
-	borderTopColor: U,
-	borderRightColor: U,
-	borderBottomColor: U,
-	borderLeftColor: U,
+	color: R,
+	backgroundColor: R,
+	outlineColor: R,
+	fill: R,
+	stroke: R,
+	borderColor: R,
+	borderTopColor: R,
+	borderRightColor: R,
+	borderBottomColor: R,
+	borderLeftColor: R,
 	filter: Lr,
 	WebkitFilter: Lr,
 	mask: Rr,
@@ -1887,7 +1887,7 @@ var Ir = /\b([a-z-]*)\(.*?\)/gu, Lr = {
 }, Hr = (e) => Vr[e], Ur = /*@__PURE__*/ new Set([Lr, Rr]);
 function Wr(e, t) {
 	let n = Hr(e);
-	return Ur.has(n) || (n = W), n.getAnimatableNone ? n.getAnimatableNone(t) : void 0;
+	return Ur.has(n) || (n = B), n.getAnimatableNone ? n.getAnimatableNone(t) : void 0;
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/keyframes/utils/make-none-animatable.mjs
@@ -1900,13 +1900,13 @@ function Kr(e, t, n) {
 	let r = 0, i;
 	for (; r < e.length && !i;) {
 		let t = e[r];
-		typeof t == "string" && !Gr.has(t) && Ue(t).values.length && (i = e[r]), r++;
+		typeof t == "string" && !Gr.has(t) && z(t).values.length && (i = e[r]), r++;
 	}
 	if (i && n) for (let r of t) e[r] = Wr(n, i);
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/animation/keyframes/DOMKeyframesResolver.mjs
-var qr = class extends _n {
+var qr = class extends vn {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i, !0);
 	}
@@ -1916,23 +1916,23 @@ var qr = class extends _n {
 		super.readKeyframes();
 		for (let n = 0; n < e.length; n++) {
 			let r = e[n];
-			if (typeof r == "string" && (r = r.trim(), fe(r))) {
+			if (typeof r == "string" && (r = r.trim(), Ce(r))) {
 				let i = pr(r, t.current);
 				i !== void 0 && (e[n] = i), n === e.length - 1 && (this.finalKeyframe = r);
 			}
 		}
 		if (this.resolveNoneKeyframes(), !_r.has(n) || e.length !== 2) return;
 		let [r, i] = e, a = Mr(r), o = Mr(i);
-		if (me(r) !== me(i) && q[n]) {
+		if (Te(r) !== Te(i) && K[n]) {
 			this.needsMeasurement = !0;
 			return;
 		}
 		if (a !== o) {
-			if (sn(a) && sn(o)) for (let t = 0; t < e.length; t++) {
+			if (cn(a) && cn(o)) for (let t = 0; t < e.length; t++) {
 				let n = e[t];
 				typeof n == "string" && (e[t] = parseFloat(n));
 			}
-			else q[n] && (this.needsMeasurement = !0);
+			else K[n] && (this.needsMeasurement = !0);
 		}
 	}
 	resolveNoneKeyframes() {
@@ -1943,7 +1943,7 @@ var qr = class extends _n {
 	measureInitialState() {
 		let { element: e, unresolvedKeyframes: t, name: n } = this;
 		if (!e || !e.current) return;
-		n === "height" && (this.suspendedScrollY = window.pageYOffset), this.measuredOrigin = q[n](e.measureViewportBox(), window.getComputedStyle(e.current)), t[0] = this.measuredOrigin;
+		n === "height" && (this.suspendedScrollY = window.pageYOffset), this.measuredOrigin = K[n](e.measureViewportBox(), window.getComputedStyle(e.current)), t[0] = this.measuredOrigin;
 		let r = t[t.length - 1];
 		r !== void 0 && e.getValue(n, r).jump(r, !1);
 	}
@@ -1953,7 +1953,7 @@ var qr = class extends _n {
 		let r = e.getValue(t);
 		r && r.jump(this.measuredOrigin, !1);
 		let i = n.length - 1, a = n[i];
-		n[i] = q[t](e.measureViewportBox(), window.getComputedStyle(e.current)), a !== null && this.finalKeyframe === void 0 && (this.finalKeyframe = a), this.removedTransforms?.length && this.removedTransforms.forEach(([t, n]) => {
+		n[i] = K[t](e.measureViewportBox(), window.getComputedStyle(e.current)), a !== null && this.finalKeyframe === void 0 && (this.finalKeyframe = a), this.removedTransforms?.length && this.removedTransforms.forEach(([t, n]) => {
 			e.getValue(t).set(n);
 		}), this.resolveNoneKeyframes();
 	}
@@ -1978,7 +1978,7 @@ function Yr(e, t, n) {
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/value/types/utils/get-as-type.mjs
-var Xr = (e, t) => t && typeof e == "number" ? t.transform(e) : e, { schedule: Zr, cancel: Qr } = /* @__PURE__ */ oe(queueMicrotask, !1);
+var Xr = (e, t) => t && typeof e == "number" ? t.transform(e) : e, { schedule: Zr, cancel: Qr } = /* @__PURE__ */ me(queueMicrotask, !1);
 //#endregion
 //#region node_modules/motion-dom/dist/es/utils/is-svg-element.mjs
 function $r(e) {
@@ -2005,7 +2005,7 @@ function ni(e, t, n = {}) {
 			return;
 		}
 		let s = i ? i.getGeneratorVelocity() : e.getVelocity();
-		c(), i = new Gt({
+		c(), i = new Jt({
 			keyframes: [t, r],
 			velocity: s,
 			type: "spring",
@@ -2020,7 +2020,7 @@ function ni(e, t, n = {}) {
 		});
 	};
 	if (e.attach((e, t) => {
-		a = e, o = (e) => t(ri(e, s)), I.postRender(u);
+		a = e, o = (e) => t(ri(e, s)), O.postRender(u);
 	}, c), X(t)) {
 		let r = n.skipInitialAnimation === !0, i = t.on("change", (t) => {
 			r ? (r = !1, e.jump(ri(t, s), !1)) : e.set(ri(t, s));
@@ -2049,8 +2049,8 @@ function ai(e, t) {
 //#region node_modules/motion-dom/dist/es/value/types/utils/find.mjs
 var oi = [
 	...jr,
-	U,
-	W
+	R,
+	B
 ], si = (e) => oi.find(Ar(e)), ci = () => ({
 	min: 0,
 	max: 0
@@ -2132,11 +2132,11 @@ var xi = [
 		return {};
 	}
 	constructor({ parent: e, props: t, presenceContext: n, reducedMotionConfig: r, skipAnimations: i, blockInitialAnimation: a, visualState: o }, s = {}) {
-		this.current = null, this.children = /* @__PURE__ */ new Set(), this.isVariantNode = !1, this.isControllingVariants = !1, this.shouldReduceMotion = null, this.shouldSkipAnimations = !1, this.values = /* @__PURE__ */ new Map(), this.KeyframeResolver = _n, this.features = {}, this.valueSubscriptions = /* @__PURE__ */ new Map(), this.prevMotionValues = {}, this.hasBeenMounted = !1, this.events = {}, this.propEventSubscriptions = {}, this.notifyUpdate = () => this.notify("Update", this.latestValues), this.render = () => {
+		this.current = null, this.children = /* @__PURE__ */ new Set(), this.isVariantNode = !1, this.isControllingVariants = !1, this.shouldReduceMotion = null, this.shouldSkipAnimations = !1, this.values = /* @__PURE__ */ new Map(), this.KeyframeResolver = vn, this.features = {}, this.valueSubscriptions = /* @__PURE__ */ new Map(), this.prevMotionValues = {}, this.hasBeenMounted = !1, this.events = {}, this.propEventSubscriptions = {}, this.notifyUpdate = () => this.notify("Update", this.latestValues), this.render = () => {
 			this.current && (this.triggerBuild(), this.renderInstance(this.current, this.renderState, this.props.style, this.projection));
 		}, this.renderScheduledAt = 0, this.scheduleRender = () => {
-			let e = z.now();
-			this.renderScheduledAt < e && (this.renderScheduledAt = e, I.render(this.render, !1, !0));
+			let e = k.now();
+			this.renderScheduledAt < e && (this.renderScheduledAt = e, O.render(this.render, !1, !0));
 		};
 		let { latestValues: c, renderState: l } = o;
 		this.latestValues = c, this.baseTarget = { ...c }, this.initialValues = t.initial ? { ...c } : {}, this.renderState = l, this.parent = e, this.props = t, this.presenceContext = n, this.depth = e ? e.depth + 1 : 0, this.reducedMotionConfig = r, this.skipAnimationsConfig = i, this.options = s, this.blockInitialAnimation = !!a, this.isControllingVariants = mi(t), this.isVariantNode = hi(t), this.isVariantNode && (this.variantChildren = /* @__PURE__ */ new Set()), this.manuallyAnimateOnMount = !!(e && e.current);
@@ -2151,7 +2151,7 @@ var xi = [
 		this.current = e, ui.set(e, this), this.projection && !this.projection.instance && this.projection.mount(e), this.parent && this.isVariantNode && !this.isControllingVariants && (this.removeFromVariantTree = this.parent.addVariantChild(this)), this.values.forEach((e, t) => this.bindToMotionValue(t, e)), this.reducedMotionConfig === "never" ? this.shouldReduceMotion = !1 : this.reducedMotionConfig === "always" ? this.shouldReduceMotion = !0 : (vi.current || bi(), this.shouldReduceMotion = _i.current), this.shouldSkipAnimations = this.skipAnimationsConfig ?? !1, this.parent?.addChild(this), this.update(this.props, this.presenceContext), this.hasBeenMounted = !0;
 	}
 	unmount() {
-		this.projection && this.projection.unmount(), L(this.notifyUpdate), L(this.render), this.valueSubscriptions.forEach((e) => e()), this.valueSubscriptions.clear(), this.removeFromVariantTree && this.removeFromVariantTree(), this.parent?.removeChild(this);
+		this.projection && this.projection.unmount(), he(this.notifyUpdate), he(this.render), this.valueSubscriptions.forEach((e) => e()), this.valueSubscriptions.clear(), this.removeFromVariantTree && this.removeFromVariantTree(), this.parent?.removeChild(this);
 		for (let e in this.events) this.events[e].clear();
 		for (let e in this.features) {
 			let t = this.features[e];
@@ -2180,10 +2180,10 @@ var xi = [
 			});
 			return;
 		}
-		let n = on.has(e);
+		let n = G.has(e);
 		n && this.onBindTransform && this.onBindTransform();
 		let r = t.on("change", (t) => {
-			this.latestValues[e] = t, this.props.onUpdate && I.preRender(this.notifyUpdate), n && this.projection && (this.projection.isTransformDirty = !0), this.scheduleRender();
+			this.latestValues[e] = t, this.props.onUpdate && O.preRender(this.notifyUpdate), n && this.projection && (this.projection.isTransformDirty = !0), this.scheduleRender();
 		}), i;
 		typeof window < "u" && window.MotionCheckAppearSync && (i = window.MotionCheckAppearSync(this, e, t)), this.valueSubscriptions.set(e, () => {
 			r(), i && i();
@@ -2264,7 +2264,7 @@ var xi = [
 	}
 	readValue(e, t) {
 		let n = this.latestValues[e] !== void 0 || !this.current ? this.latestValues[e] : this.getBaseTargetFromProps(this.props, e) ?? this.readValueFromInstance(this.current, e, this.options);
-		return n != null && (typeof n == "string" && (i(n) || o(n)) ? n = parseFloat(n) : !si(n) && W.test(t) && (n = Wr(e, t)), this.setBaseTarget(e, X(n) ? n.get() : n)), X(n) ? n.get() : n;
+		return n != null && (typeof n == "string" && (i(n) || o(n)) ? n = parseFloat(n) : !si(n) && B.test(t) && (n = Wr(e, t)), this.setBaseTarget(e, X(n) ? n.get() : n)), X(n) ? n.get() : n;
 	}
 	setBaseTarget(e, t) {
 		this.baseTarget[e] = t;
@@ -2352,11 +2352,11 @@ var Oi = {
 	y: "translateY",
 	z: "translateZ",
 	transformPerspective: "perspective"
-}, ki = an.length;
+}, ki = W.length;
 function Ai(e, t, n) {
 	let r = "", i = !0;
 	for (let a = 0; a < ki; a++) {
-		let o = an[a], s = e[o];
+		let o = W[a], s = e[o];
 		if (s === void 0) continue;
 		let c = !0;
 		if (typeof s == "number") c = s === +!!o.startsWith("scale");
@@ -2383,11 +2383,11 @@ function ji(e, t, n) {
 	let { style: r, vars: i, transformOrigin: a } = e, o = !1, s = !1;
 	for (let e in t) {
 		let n = t[e];
-		if (on.has(e)) {
+		if (G.has(e)) {
 			o = !0;
 			continue;
 		}
-		if (B(e)) {
+		if (xe(e)) {
 			i[e] = n;
 			continue;
 		}
@@ -2416,16 +2416,16 @@ function Ni(e, t) {
 var Pi = { correct: (e, t) => {
 	if (!t.target) return e;
 	if (typeof e == "string") {
-		if (H.test(e)) e = parseFloat(e);
+		if (I.test(e)) e = parseFloat(e);
 		else return e;
 	}
 	return `${Ni(e, t.target.x)}% ${Ni(e, t.target.y)}%`;
 } }, Fi = { correct: (e, { treeScale: t, projectionDelta: n }) => {
-	let r = e, i = W.parse(e);
+	let r = e, i = B.parse(e);
 	if (i.length > 5) return r;
-	let a = W.createTransformer(e), o = typeof i[0] == "number" ? 0 : 1, s = n.x.scale * t.x, c = n.y.scale * t.y;
+	let a = B.createTransformer(e), o = typeof i[0] == "number" ? 0 : 1, s = n.x.scale * t.x, c = n.y.scale * t.y;
 	i[0 + o] /= s, i[1 + o] /= c;
-	let l = $e(s, c, .5);
+	let l = V(s, c, .5);
 	return typeof i[2 + o] == "number" && (i[2 + o] /= l), typeof i[3 + o] == "number" && (i[3 + o] /= l), a(i);
 } }, Ii = {
 	borderRadius: {
@@ -2441,7 +2441,7 @@ var Pi = { correct: (e, t) => {
 //#endregion
 //#region node_modules/motion-dom/dist/es/render/utils/is-forced-motion-value.mjs
 function Li(e, { layout: t, layoutId: n }) {
-	return on.has(e) || e.startsWith("origin") || (t || n !== void 0) && (!!Ii[e] || e === "opacity");
+	return G.has(e) || e.startsWith("origin") || (t || n !== void 0) && (!!Ii[e] || e === "opacity");
 }
 //#endregion
 //#region node_modules/motion-dom/dist/es/render/html/utils/scrape-motion-values.mjs
@@ -2464,9 +2464,9 @@ var Bi = class extends wi {
 		e.style, super.mount(e);
 	}
 	readValueFromInstance(e, t) {
-		if (on.has(t)) return this.projection?.isProjecting ? en(t) : nn(e, t);
+		if (G.has(t)) return this.projection?.isProjecting ? rn(t) : on(e, t);
 		{
-			let n = zi(e), r = (B(t) ? n.getPropertyValue(t) : n[t]) || 0;
+			let n = zi(e), r = (xe(t) ? n.getPropertyValue(t) : n[t]) || 0;
 			return typeof r == "string" ? r.trim() : r;
 		}
 	}
@@ -2581,7 +2581,7 @@ function Xi(e, t, n, r) {
 function Zi(e, t, n) {
 	let r = Ri(e, t, n);
 	for (let n in e) if (X(e[n]) || X(t[n])) {
-		let t = an.indexOf(n) === -1 ? n : "attr" + n.charAt(0).toUpperCase() + n.substring(1);
+		let t = W.indexOf(n) === -1 ? n : "attr" + n.charAt(0).toUpperCase() + n.substring(1);
 		r[t] = e[n];
 	}
 	return r;
@@ -2596,7 +2596,7 @@ var Qi = class extends wi {
 		return e[t];
 	}
 	readValueFromInstance(e, t) {
-		if (on.has(t)) {
+		if (G.has(t)) {
 			let e = Hr(t);
 			return e && e.default || 0;
 		}
@@ -2657,8 +2657,8 @@ function aa(e, t, n, r, i, a) {
 	ia(e, i, a);
 	for (let o = 0; o < t.length; o++) e.push({
 		value: t[o],
-		at: $e(i, a, r[o]),
-		easing: /* @__PURE__ */ j(n, o)
+		at: V(i, a, r[o]),
+		easing: /* @__PURE__ */ oe(n, o)
 	});
 }
 //#endregion
@@ -2690,7 +2690,7 @@ function ua(e, { defaultTransition: t = {}, ...n } = {}, r, i) {
 		let [u, h, g = {}] = o;
 		g.at !== void 0 && (p = ra(p, g.at, d, l));
 		let _ = 0, v = (e, n, r, o = 0, s = 0) => {
-			let c = pa(e), { delay: l = 0, times: u = Ft(c), type: d = t.type || "keyframes", repeat: h, repeatType: g, repeatDelay: v = 0, ...y } = n, { ease: b = t.ease || "easeOut", duration: x } = n, C = typeof l == "function" ? l(o, s) : l, w = c.length, T = On(d) ? d : i?.[d || "keyframes"];
+			let c = pa(e), { delay: l = 0, times: u = Rt(c), type: d = t.type || "keyframes", repeat: h, repeatType: g, repeatDelay: v = 0, ...y } = n, { ease: b = t.ease || "easeOut", duration: x } = n, C = typeof l == "function" ? l(o, s) : l, w = c.length, T = On(d) ? d : i?.[d || "keyframes"];
 			if (w <= 2 && T) {
 				let e = 100;
 				if (w === 2 && ga(c)) {
@@ -2702,14 +2702,14 @@ function ua(e, { defaultTransition: t = {}, ...n } = {}, r, i) {
 					...y
 				};
 				x !== void 0 && (n.duration = /* @__PURE__ */ f(x));
-				let r = vt(n, e, T);
+				let r = xt(n, e, T);
 				b = r.ease, x = r.duration;
 			}
 			x ??= a;
 			let E = p + C;
 			u.length === 1 && u[0] === 0 && (u[1] = 1);
 			let D = u.length - c.length;
-			if (D > 0 && Pt(u, D), c.length === 1 && c.unshift(null), h && `${h}${la}`, h && h < la) {
+			if (D > 0 && Lt(u, D), c.length === 1 && c.unshift(null), h && `${h}${la}`, h && h < la) {
 				let e = x > 0 ? v / x : 0;
 				x = na(x, h, v);
 				let t = [...c], n = [...u];
@@ -2719,7 +2719,7 @@ function ua(e, { defaultTransition: t = {}, ...n } = {}, r, i) {
 				for (let s = 0; s < h; s++) {
 					let l = i && s % 2 == 0, d = l ? a : t, f = l ? o : r, p = (s + 1) * (1 + e);
 					e > 0 && (c.push(c[c.length - 1]), u.push(p), b.push("linear")), c.push(...d);
-					for (let e = 0; e < d.length; e++) u.push(n[e] + p), b.push(e === 0 ? "linear" : /* @__PURE__ */ j(f, e - 1));
+					for (let e = 0; e < d.length; e++) u.push(n[e] + p), b.push(e === 0 ? "linear" : /* @__PURE__ */ oe(f, e - 1));
 				}
 				oa(u, h, e);
 			}
@@ -2852,7 +2852,7 @@ function xa(e, t, n) {
 			];
 		}
 		return e;
-	}), t, n, { spring: Ot }).forEach(({ keyframes: e, transition: t }, n) => {
+	}), t, n, { spring: jt }).forEach(({ keyframes: e, transition: t }, n) => {
 		r.push(...ba(n, e, t));
 	}), r;
 }
@@ -2889,7 +2889,7 @@ var Z = Ca(), wa = {
 	some: 0,
 	all: 1
 };
-function Ta(e, t, { root: n, margin: r, amount: i = "some" } = {}) {
+function Q(e, t, { root: n, margin: r, amount: i = "some" } = {}) {
 	let a = Yr(e), o = /* @__PURE__ */ new WeakMap(), s = new IntersectionObserver((e) => {
 		e.forEach((e) => {
 			let n = o.get(e.target);
@@ -2909,7 +2909,7 @@ function Ta(e, t, { root: n, margin: r, amount: i = "some" } = {}) {
 }
 //#endregion
 //#region ascii.js
-function Ea(e) {
+function Ta(e) {
 	let t = document.documentElement, n = document.createElement("div");
 	n.className = "ascii-backdrop", n.setAttribute("aria-hidden", "true");
 	let r = document.createElement("pre");
@@ -2981,60 +2981,20 @@ function Ea(e) {
 }
 //#endregion
 //#region cinematic.js
-function Da(e) {
+function Ea(e) {
 	let t = matchMedia("(pointer:fine)").matches;
-	if (document.querySelectorAll(".section-header h2,.resume-heading h1,.compact-case-heading h1").forEach((t) => {
-		let n = t.textContent;
-		t.setAttribute("aria-label", n), t.replaceChildren(...[...n].map((e, t) => {
-			let n = document.createElement("span");
-			return n.className = "kinetic-letter", n.textContent = e === " " ? "\xA0" : e, n.setAttribute("aria-hidden", "true"), n.style.setProperty("--letter", t), n;
-		})), Ta(t, () => {
-			e() && Z(t.children, {
-				opacity: [0, 1],
-				y: [28, 0],
-				rotateX: [-65, 0]
-			}, {
-				duration: .8,
-				delay: (e) => e * .025,
-				ease: [
-					.16,
-					1,
-					.3,
-					1
-				]
-			});
-		}, { amount: .6 });
-	}), document.querySelectorAll(".skill-group").forEach((t, n) => {
-		Ta(t, () => {
-			if (!e()) return;
-			Z(t, {
-				opacity: [0, 1],
-				y: [35, 0],
-				rotateX: [7, 0]
-			}, {
-				duration: .85,
-				delay: n % 3 * .07,
-				ease: [
-					.16,
-					1,
-					.3,
-					1
-				]
-			});
-			let r = t.querySelectorAll("li");
-			r.length && Z(r, {
-				opacity: [0, 1],
-				y: [12, 0]
-			}, {
-				duration: .5,
-				delay: (e) => .15 + e * .035,
-				ease: [
-					.16,
-					1,
-					.3,
-					1
-				]
-			});
+	if (document.querySelectorAll(".section-header h2,.resume-heading h1,.compact-case-heading h1").forEach((e) => {
+		let t = e.textContent.trim().split(/\s+/), n = document.createDocumentFragment();
+		t.forEach((e, t) => {
+			t && n.append(" ");
+			let r = document.createElement("span");
+			r.className = "kinetic-word", r.textContent = e, r.style.setProperty("--word-delay", t * 55 + "ms"), n.append(r);
+		}), e.replaceChildren(n), Q(e, () => {
+			e.classList.add("words-visible");
+		}, { amount: .35 });
+	}), document.querySelectorAll(".skill-group").forEach((e) => {
+		e.querySelectorAll("li").forEach((e, t) => e.style.setProperty("--chip-delay", t * 38 + "ms")), Q(e, () => {
+			e.classList.add("skills-visible");
 		}, { amount: .2 });
 	}), t && (document.querySelectorAll(".project-card").forEach((t) => {
 		let n = 0, r = ai(0, {
@@ -3074,45 +3034,46 @@ function Da(e) {
 	n.className = "ascii-wake", n.setAttribute("aria-hidden", "true"), document.body.prepend(n);
 	let r = n.getContext("2d");
 	if (!r) return;
-	let i, a, o = -1e3, s = -1e3, c = 0, l, u = () => {
-		i = n.width = innerWidth, a = n.height = innerHeight;
-	};
-	u(), addEventListener("resize", u, { passive: !0 });
-	let d = () => {
-		n.style.opacity = "0";
-	};
-	function f() {
-		if (c = 0, document.hidden || !e()) {
-			d();
-			return;
+	n.width = n.height = 320, n.style.width = n.style.height = "320px";
+	let i = 0, a = 0, o = 0, s;
+	function c() {
+		cancelAnimationFrame(o), o = 0, clearTimeout(s), n.style.opacity = "0";
+	}
+	function l() {
+		o = 0;
+		let e = Math.floor(i - 160), t = Math.floor(a - 160);
+		n.style.transform = `translate3d(${e}px,${t}px,0)`, r.clearRect(0, 0, 320, 320), r.font = "11px Consolas,monospace";
+		let l = document.documentElement.dataset.theme === "dark" ? "255,255,255" : "0,0,0";
+		for (let n = Math.ceil(e / 30) * 30; n < e + 320; n += 30) if (!(n > innerWidth * .14 && n < innerWidth * .86)) for (let o = Math.ceil(t / 32) * 32; o < t + 320; o += 32) {
+			let s = (1 - Math.hypot(n - i, o - a) / 160) * .35;
+			s <= .02 || (r.fillStyle = `rgba(${l},${s})`, r.fillText(".:+01"[Math.abs(n + o) % 5], n - e, o - t));
 		}
-		r.clearRect(0, 0, i, a);
-		let t = document.documentElement.dataset.theme === "dark" ? "255,255,255" : "0,0,0";
-		r.font = "11px Consolas,monospace";
-		for (let e = Math.max(12, Math.floor((o - 180) / 30) * 30 + 12); e < Math.min(i, o + 180); e += 30) if (!(e > i * .14 && e < i * .86)) for (let n = Math.max(20, Math.floor((s - 180) / 32) * 32 + 20); n < Math.min(a, s + 180); n += 32) {
-			let i = Math.max(0, 1 - Math.hypot(e - o, n - s) / 180) * .35;
-			i < .02 || (r.fillStyle = `rgba(${t},${i})`, r.fillText(".:+01"[(e + n) % 5], e, n));
-		}
-		n.style.opacity = "1", clearTimeout(l), l = setTimeout(d, 450);
+		n.style.opacity = "1", clearTimeout(s), s = setTimeout(c, 300);
 	}
 	addEventListener("pointermove", (t) => {
-		o = t.clientX, s = t.clientY, !c && e() && (c = requestAnimationFrame(f));
-	}, { passive: !0 }), document.addEventListener("mouseleave", d), document.addEventListener("visibilitychange", () => {
-		document.hidden && d();
+		if (!(!e() || document.hidden || t.pointerType === "touch")) {
+			if (i = t.clientX, a = t.clientY, i > innerWidth * .14 + 160 && i < innerWidth * .86 - 160) {
+				(o || n.style.opacity === "1") && c();
+				return;
+			}
+			o ||= requestAnimationFrame(l);
+		}
+	}, { passive: !0 }), document.addEventListener("mouseleave", c), document.addEventListener("visibilitychange", () => {
+		document.hidden && c();
 	}), document.addEventListener("portfolio:motion", () => {
-		e() || d();
+		e() || c();
 	});
 }
 //#endregion
 //#region interactions.js
-function Oa(e) {
+function Da(e) {
 	let t = [
 		.16,
 		1,
 		.3,
 		1
 	], n = matchMedia("(hover:hover) and (pointer:fine)").matches;
-	if (document.querySelectorAll("[data-copy-email]").forEach((e) => {
+	document.querySelectorAll("[data-copy-email]").forEach((e) => {
 		let t = e.querySelector("[role=\"status\"]"), n;
 		e.addEventListener("click", async () => {
 			clearTimeout(n);
@@ -3134,19 +3095,8 @@ function Oa(e) {
 		r.className = "nav-face", r.textContent = t;
 		let i = r.cloneNode(!0);
 		i.className = "nav-echo", i.setAttribute("aria-hidden", "true"), n.append(r, i), e.replaceChildren(n);
-	}), e()) {
-		let e = document.querySelector(".hero");
-		e && Z(e.querySelectorAll(".hero-status,.hero-lower>p,.hero-actions>a,.hero-portrait .profile-wrap,.hero-email,.profile-links>a,.profile-links>button"), {
-			opacity: [0, 1],
-			y: [22, 0]
-		}, {
-			duration: .95,
-			delay: (e) => .12 + e * .065,
-			ease: t
-		});
-	}
-	document.querySelectorAll(".compact-facts article,.compact-preview,.resume-pages figure,.screenshot-card").forEach((n, r) => {
-		Ta(n, () => {
+	}), document.querySelectorAll(".compact-facts article,.compact-preview,.resume-pages figure,.screenshot-card").forEach((n, r) => {
+		Q(n, () => {
 			e() && Z(n, n.matches(".compact-preview,.resume-pages figure") ? { opacity: [0, 1] } : {
 				opacity: [0, 1],
 				y: [30, 0],
@@ -3157,43 +3107,24 @@ function Oa(e) {
 				ease: t
 			});
 		}, { amount: .15 });
+	}), [...document.querySelectorAll(".cert")].forEach((n, r) => {
+		Q(n, () => {
+			if (!e()) return;
+			let i = n.querySelector(".cert-image");
+			i && Z(i, {
+				opacity: [.3, 1],
+				scale: [.88, 1],
+				rotate: [-6, 0]
+			}, {
+				duration: .48,
+				delay: r % 2 * .06,
+				ease: t
+			});
+		}, { amount: .35 });
 	});
-	let r = [...document.querySelectorAll(".cert")], i = /* @__PURE__ */ new Map();
-	function a(e, n, r = 0) {
-		i.get(e)?.forEach((e) => e.stop());
-		let a = e.querySelector(".cert-image"), o = e.querySelector(":scope > div"), s = e.querySelector(":scope > span:last-child"), c = [];
-		a && c.push(Z(a, n ? {
-			opacity: [.1, 1],
-			scale: [.55, 1],
-			rotate: [-14, 0]
-		} : { opacity: [.15, 1] }, {
-			duration: n ? 1 : .65,
-			delay: r,
-			ease: t
-		})), o && c.push(Z(o, n ? {
-			opacity: [0, 1],
-			x: [24, 0]
-		} : { opacity: [.15, 1] }, {
-			duration: .75,
-			delay: r + .12,
-			ease: t
-		})), s && c.push(Z(s, n ? {
-			opacity: [0, 1],
-			y: [10, 0]
-		} : { opacity: [.15, 1] }, {
-			duration: .65,
-			delay: r + .25,
-			ease: t
-		})), i.set(e, c);
-	}
-	r.forEach((t, n) => {
-		Ta(t, () => {
-			a(t, e(), n % 2 * .12);
-		}, { amount: .4 });
-	});
-	let o = document.querySelector(".footer");
-	o && Ta(o, () => {
-		e() && Z(o.children, {
+	let r = document.querySelector(".footer");
+	r && Q(r, () => {
+		e() && Z(r.children, {
 			opacity: [0, 1],
 			y: [12, 0]
 		}, {
@@ -3235,1731 +3166,51 @@ function Oa(e) {
 	});
 }
 //#endregion
-//#region cat-game.js
-var ka = "<svg viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\"><ellipse cx=\"16\" cy=\"22\" rx=\"8\" ry=\"6\"/><ellipse cx=\"7\" cy=\"13\" rx=\"3\" ry=\"4\" transform=\"rotate(-25 7 13)\"/><ellipse cx=\"14\" cy=\"8\" rx=\"3\" ry=\"4\"/><ellipse cx=\"22\" cy=\"9\" rx=\"3\" ry=\"4\"/><ellipse cx=\"27\" cy=\"15\" rx=\"3\" ry=\"4\" transform=\"rotate(25 27 15)\"/></svg>", Aa = "<svg class=\"cat-box-art\" viewBox=\"0 0 200 160\" fill=\"none\" aria-hidden=\"true\"><path class=\"cat-box-shadow\" d=\"M25 143q75-14 150 0-75 20-150 0\"/><g class=\"cat-box-body\"><path d=\"m30 70 70-22 70 22v61l-70 23-70-23Z\"/><path d=\"m30 70 70 23 70-23M100 93v61\"/><path class=\"cat-box-tape\" d=\"m82 55 35 11v24l-17 5-18-6V55Z\"/><path d=\"m44 108 18 6m-18 5 12 4\"/></g><g class=\"cat-box-lid\"><path d=\"m30 70 70-23 70 23-70 24Z\"/><path d=\"m30 70-15-21 69-21 16 19m0 0 17-19 68 21-15 21\"/><path d=\"m84 28 33 0\"/></g></svg>";
-function ja(e) {
-	let t = document.querySelector(".hero .profile-wrap");
-	if (!t) return;
-	let n = document.createElement("button");
-	n.type = "button", n.className = "cat-secret-trigger", n.setAttribute("aria-label", "Play hide and seek with the hidden cat"), t.append(n);
-	let r = document.createElement("section");
-	r.className = "cat-game", r.id = "cat-game", r.hidden = !0, r.setAttribute("aria-labelledby", "cat-game-title"), n.setAttribute("aria-controls", r.id), n.setAttribute("aria-expanded", "false"), r.innerHTML = `<header class="cat-game-header"><div><h2 id="cat-game-title">Hide N Seek</h2><p>Kitty's hiding. Think you can keep up?</p></div><div class="cat-game-score" role="img" aria-label="0 of 3 rounds complete">${[
-		0,
-		1,
-		2
-	].map((e) => `<span data-cat-score="${e}">${ka}</span>`).join("")}</div><button type="button" class="cat-game-close" aria-label="Close cat game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></header><div class="cat-game-board" role="group" aria-label="Three hiding boxes">${[
-		0,
-		1,
-		2
-	].map((e) => `<button type="button" class="cat-box" data-cat-box="${e}"><span class="cat-box-head" aria-hidden="true"><img src="/public/assets/profile/profile2.webp" alt="" draggable="false"></span>${Aa}<span class="cat-box-empty" aria-hidden="true">${ka}</span></button>`).join("")}</div><footer class="cat-game-footer"><p class="cat-game-status" role="status"></p><button type="button" class="cat-game-action">Let's hide! <span aria-hidden="true">↝</span></button></footer>`, t.closest(".hero").append(r);
-	let i = document.createElement("p");
-	i.className = "cat-discovery", i.innerHTML = `${ka}<span>Secret discovered</span>`, r.prepend(i);
-	let a = document.createElement("span");
-	a.className = "sr-only", a.setAttribute("role", "status"), t.after(a);
-	let o = [...r.querySelectorAll(".cat-box")], s = r.querySelector(".cat-game-action"), c = r.querySelector(".cat-game-status"), l = "closed", u = 0, d = 0, f = [
-		0,
-		1,
-		2
-	], p = [], m = /* @__PURE__ */ new Set(), h = /* @__PURE__ */ new Set(), g = /* @__PURE__ */ new Set();
-	function _() {
-		h.forEach((e) => e.cancel()), h.clear(), g.forEach((e) => e.remove()), g.clear();
-	}
-	function v(e, t, n, r = !1) {
-		r && g.add(e);
-		let i = e.animate(t, n);
-		h.add(i);
-		let a = () => {
-			h.delete(i), r && (e.remove(), g.delete(e));
-		};
-		i.finished.then(a, a);
-	}
-	function y() {
-		if (_(), a.textContent = "Secret discovered. You found the hidden cat game.", !e()) {
-			let e = document.createElement("div");
-			e.className = "cat-secret-note", e.setAttribute("aria-hidden", "true"), e.innerHTML = `${ka}<span><strong>Secret unlocked.</strong><small>You found my hiding spot. Let's play.</small></span>`, document.body.append(e), v(e, [
-				{ opacity: 0 },
-				{
-					opacity: 1,
-					offset: .15
-				},
-				{
-					opacity: 1,
-					offset: .8
-				},
-				{ opacity: 0 }
-			], { duration: 2400 }, !0);
-			return;
-		}
-		let t = n.getBoundingClientRect(), i = document.createElement("div");
-		i.className = "cat-secret-effects", i.setAttribute("aria-hidden", "true"), i.style.left = `${t.left + t.width / 2}px`, i.style.top = `${t.top + t.height / 2}px`;
-		let o = document.createElement("span");
-		o.className = "cat-secret-ring", i.append(o);
-		for (let e = 0; e < 7; e++) {
-			let t = document.createElement("span");
-			t.className = "cat-secret-paw", t.innerHTML = ka, i.append(t);
-			let n = -Math.PI + e / 6 * Math.PI, r = 65 + e % 3 * 24;
-			v(t, [
-				{
-					opacity: 0,
-					transform: "translate(-50%,-50%) scale(.4)"
-				},
-				{
-					opacity: .8,
-					offset: .16
-				},
-				{
-					opacity: 0,
-					transform: `translate(calc(-50% + ${Math.cos(n) * r}px),calc(-50% + ${Math.sin(n) * r - 30}px)) rotate(${(e - 3) * 15}deg) scale(1)`
-				}
-			], {
-				duration: 1050,
-				delay: e * 45,
-				easing: "cubic-bezier(.16,1,.3,1)"
-			});
-		}
-		document.body.append(i), v(o, [
-			{
-				opacity: 0,
-				transform: "translate(-50%,-50%) scale(.25)"
-			},
-			{
-				opacity: .7,
-				offset: .15
-			},
-			{
-				opacity: 0,
-				transform: "translate(-50%,-50%) scale(1.5)"
-			}
-		], {
-			duration: 1400,
-			easing: "ease-out"
-		}), v(i, [{ opacity: 1 }, { opacity: 0 }], { duration: 1700 }, !0);
-		let s = document.createElement("div");
-		s.className = "cat-secret-note", s.setAttribute("aria-hidden", "true"), s.innerHTML = `${ka}<span><strong>Psst… you found me.</strong><small>You found my hiding spot. Let's play.</small></span>`, document.body.append(s), v(s, [
-			{
-				opacity: 0,
-				transform: "translate(-50%,-40%) scale(.8) rotate(-4deg)"
-			},
-			{
-				opacity: 1,
-				transform: "translate(-50%,-50%) scale(1)",
-				offset: .14
-			},
-			{
-				opacity: 1,
-				transform: "translate(-50%,-50%) scale(1)",
-				offset: .82
-			},
-			{
-				opacity: 0,
-				transform: "translate(-50%,-60%) scale(1.05)"
-			}
-		], {
-			duration: 3e3,
-			easing: "cubic-bezier(.16,1,.3,1)"
-		}, !0), v(r, [{
-			opacity: 0,
-			transform: "translateY(16px) scale(.985)"
-		}, {
-			opacity: 1,
-			transform: "translateY(0) scale(1)"
-		}], {
-			duration: 550,
-			easing: "cubic-bezier(.16,1,.3,1)"
-		});
-	}
-	function b() {
-		m.forEach((e) => e.cancel()), m.clear();
-	}
-	let x = (e, t) => {
-		let n = setTimeout(e, t);
-		p.push(n);
-	};
-	function S() {
-		p.forEach(clearTimeout), p = [];
-	}
-	function C() {
-		o.forEach((e, t) => {
-			e.style.setProperty("--cat-slot", f[t]), e.setAttribute("aria-label", `Open the ${[
-				"left",
-				"middle",
-				"right"
-			][f[t]]} box`);
-		});
-	}
-	function w() {
-		r.querySelectorAll("[data-cat-score]").forEach((e, t) => e.classList.toggle("is-earned", t < u)), r.querySelector(".cat-game-score").setAttribute("aria-label", `${u} of 3 rounds complete`);
-	}
-	function T() {
-		S(), b(), l = "preview", d = Math.floor(Math.random() * 3), f = [
-			0,
-			1,
-			2
-		], r.classList.remove("is-complete"), o.forEach((e, t) => {
-			e.disabled = !1, e.classList.remove("is-open", "is-correct", "is-empty"), e.classList.toggle("is-peeking", t === d);
-		}), C(), w(), s.hidden = !1, s.innerHTML = "Let's hide! <span aria-hidden=\"true\">↝</span>", c.textContent = `Round ${u + 1} of 3. Ready or not…`;
-	}
-	function E() {
-		if (!r.hidden) {
-			r.querySelector(".cat-game-close").focus({ preventScroll: !0 });
-			return;
-		}
-		r.hidden = !1, n.setAttribute("aria-expanded", "true"), u = 0, T(), y(), r.scrollIntoView({
-			block: "nearest",
-			behavior: e() ? "smooth" : "instant"
-		}), s.focus({ preventScroll: !0 });
-	}
-	function D() {
-		S(), l = "hiding", s.hidden = !0, o.forEach((e) => e.classList.remove("is-peeking")), c.textContent = "Shhh… hiding!";
-		let t = e(), n = t ? 520 : 360, r = n + 100, i = t ? 560 : 180, a = 3 + u;
-		for (let e = 0; e < a; e++) x(() => {
-			l = "shuffle", c.textContent = "Keep your eyes on the boxes…";
-			let e = o.map((e) => e.getBoundingClientRect());
-			b();
-			let r = Math.floor(Math.random() * 3), i = (r + 1 + Math.floor(Math.random() * 2)) % 3;
-			[f[r], f[i]] = [f[i], f[r]], C();
-			let a = o.map((e) => e.getBoundingClientRect());
-			[r, i].forEach((i) => {
-				let s = e[i].left - a[i].left, c = t ? i === r ? -18 : 18 : 0, l = t ? [
-					{ transform: `translate(${s}px,0)` },
-					{
-						transform: `translate(${s / 2}px,${c}px)`,
-						offset: .5
-					},
-					{ transform: "translate(0,0)" }
-				] : [{ transform: `translate(${s}px,0)` }, { transform: "translate(0,0)" }], u = o[i].animate(l, {
-					duration: n,
-					easing: "cubic-bezier(.4,0,.2,1)"
-				});
-				m.add(u), u.finished.then(() => m.delete(u), () => m.delete(u));
-			});
-		}, i + e * r);
-		x(() => {
-			l = "pick", c.textContent = "Pick a box. No peeking!";
-		}, i + a * r);
-	}
-	function ee() {
-		if (!e()) return;
-		let t = r.querySelector(".cat-game-board");
-		for (let e = 0; e < 9; e++) {
-			let n = document.createElement("span");
-			n.className = "cat-win-paw", n.innerHTML = ka, t.append(n), n.animate([
-				{
-					opacity: 0,
-					transform: "translate(0,0) scale(.5)"
-				},
-				{
-					opacity: .6,
-					offset: .2
-				},
-				{
-					opacity: 0,
-					transform: `translate(${(e - 4) * 35}px,${-60 - Math.sin(e) * 35}px) scale(1)`
-				}
-			], {
-				duration: 950,
-				delay: e * 35,
-				easing: "ease-out"
-			}).finished.finally(() => n.remove());
-		}
-	}
-	function te(e) {
-		if (l === "preview") {
-			D();
-			return;
-		}
-		if (l === "pick" || l === "shuffle") {
-			if (S(), l = "pick", o[e].classList.add("is-open"), e !== d) {
-				o[e].classList.add("is-empty"), o[e].disabled = !0, c.textContent = "Nope! Kitty's not in there.", o.find((e) => !e.disabled)?.focus({ preventScroll: !0 });
-				return;
-			}
-			l = "found", o[e].classList.add("is-correct"), o.forEach((e) => e.disabled = !0), u++, w(), ee(), s.hidden = !1, u === 3 ? (l = "complete", r.classList.add("is-complete"), c.textContent = "You found me three times!", s.textContent = "Play again") : (c.textContent = "Peekaboo! You found me.", s.innerHTML = "Next round <span aria-hidden=\"true\">→</span>"), s.focus({ preventScroll: !0 });
-		}
-	}
-	s.addEventListener("click", () => {
-		l === "preview" ? D() : l === "found" ? T() : l === "complete" && (u = 0, T());
-	}), o.forEach((e, t) => {
-		e.addEventListener("click", () => te(t)), e.addEventListener("keydown", (t) => {
-			if (t.key !== "ArrowLeft" && t.key !== "ArrowRight") return;
-			t.preventDefault();
-			let n = o.filter((e) => !e.disabled).sort((e, t) => f[Number(e.dataset.catBox)] - f[Number(t.dataset.catBox)]);
-			n[(n.indexOf(e) + (t.key === "ArrowRight" ? 1 : n.length - 1)) % n.length]?.focus();
-		});
-	});
-	function O() {
-		S(), b(), _(), l = "closed", r.hidden = !0, a.textContent = "", n.setAttribute("aria-expanded", "false"), n.focus({ preventScroll: !0 }), t.classList.remove("cat-peek"), t.querySelectorAll(".profile-mosaic i").forEach((e) => {
-			e.style.setProperty("--tile-opacity", "0"), e.style.setProperty("--tile-scale", ".72"), e.dataset.visible = "false";
-		});
-	}
-	r.querySelector(".cat-game-close").addEventListener("click", O), r.addEventListener("keydown", (e) => {
-		e.key === "Escape" && (e.preventDefault(), O());
-	}), n.addEventListener("focus", () => t.classList.add("cat-peek")), n.addEventListener("blur", () => t.classList.remove("cat-peek")), n.addEventListener("click", (e) => {
-		e.stopPropagation(), E();
-	}), t.addEventListener("click", (e) => {
-		e.pointerType === "touch" && t.classList.add("cat-peek");
-	}), document.addEventListener("pointerdown", (e) => {
-		t.contains(e.target) || t.classList.remove("cat-peek");
-	}, { passive: !0 }), document.addEventListener("portfolio:motion", () => {
-		e() || _();
-	});
-	function k() {
-		(l === "shuffle" || l === "hiding") && (S(), b(), l = "pick", c.textContent = "Pick a box. No peeking!");
-	}
-	document.addEventListener("visibilitychange", () => {
-		document.hidden && k();
-	}), new IntersectionObserver((e) => {
-		e[0].isIntersecting || k();
-	}, { threshold: .05 }).observe(r);
-}
-//#endregion
-//#region lab-captures.js
-var Ma = {
-	dns: {
-		name: "DNS resolver",
-		destination: "10.10.0.53",
-		protocol: "DNS",
-		path: "M130 150 Q240 15 390 50",
-		x: 390,
-		y: 50
-	},
-	web: {
-		name: "Web server",
-		destination: "198.51.100.20",
-		protocol: "HTTPS",
-		path: "M135 150 L385 150",
-		x: 385,
-		y: 150
-	},
-	external: {
-		name: "External host",
-		destination: "203.0.113.42",
-		protocol: "TLS :8443",
-		path: "M130 150 Q240 285 390 250",
-		x: 390,
-		y: 250
-	}
-}, Na = [
-	[
-		0,
-		"dns",
-		74,
-		"Query: assets.example.test. A routine hostname lookup."
-	],
-	[
-		3,
-		"web",
-		1240,
-		"An HTTPS response fragment during a page load."
-	],
-	[
-		5,
-		"external",
-		96,
-		"Outbound TLS connection on port 8443. Encrypted payload is not available."
-	],
-	[
-		10,
-		"web",
-		812,
-		"Another response fragment. Variable sizes and irregular timing."
-	],
-	[
-		25,
-		"external",
-		96,
-		"Same destination, port and size. Twenty seconds after the previous connection."
-	],
-	[
-		30,
-		"dns",
-		81,
-		"Query: api.example.test. A second routine lookup."
-	],
-	[
-		45,
-		"external",
-		96,
-		"Third connection with the same size and another twenty-second interval."
-	],
-	[
-		49,
-		"web",
-		1460,
-		"A larger HTTPS response fragment, forty-nine seconds into the capture."
-	],
-	[
-		65,
-		"external",
-		96,
-		"Fourth 96-byte connection. The twenty-second interval repeats again."
-	],
-	[
-		70,
-		"dns",
-		76,
-		"Query: static.example.test. No unusual query length in this scenario."
-	],
-	[
-		75,
-		"web",
-		602,
-		"Final HTTPS response fragment."
-	]
-].map(([e, t, n, r], i) => ({
-	id: i,
-	time: e,
-	flow: t,
-	size: n,
-	detail: r
-})), Pa = [
-	[
-		0,
-		"dns",
-		74,
-		"Query: assets.example.test. A short hostname lookup."
-	],
-	[
-		4,
-		"web",
-		1240,
-		"An HTTPS response fragment from the web server."
-	],
-	[
-		9,
-		"external",
-		620,
-		"A TLS response. Its timing and size differ from the later response."
-	],
-	[
-		12,
-		"dns",
-		188,
-		"Query: a81f02c9b7d04e6f338a9d42.c917fe0ad4b73c865e24a1bf.telemetry.example.test. Long, encoded-looking labels."
-	],
-	[
-		22,
-		"dns",
-		192,
-		"Another long query to telemetry.example.test, with a different encoded-looking subdomain."
-	],
-	[
-		32,
-		"dns",
-		190,
-		"A third long subdomain query to the same parent domain. Compare its size with the first lookup."
-	],
-	[
-		43,
-		"web",
-		900,
-		"An HTTPS response fragment during ordinary web traffic."
-	],
-	[
-		49,
-		"dns",
-		196,
-		"A fourth long query to telemetry.example.test. Repeated encoded-looking labels warrant a closer look."
-	],
-	[
-		59,
-		"external",
-		432,
-		"A second TLS response, fifty seconds after the previous one, with a different size."
-	],
-	[
-		65,
-		"dns",
-		194,
-		"A fifth long query to the same parent domain. Inspect resolver and process logs for context."
-	],
-	[
-		75,
-		"web",
-		602,
-		"Final HTTPS response fragment."
-	]
-].map(([e, t, n, r], i) => ({
-	id: i,
-	time: e,
-	flow: t,
-	size: n,
-	detail: r
-})), Fa = "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"m20 3 17 17-17 17L3 20Z\"/><path d=\"M14 16h3m6 0h3m-12 9 6-3 6 3\"/></svg>", Ia = "<svg viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"20\" r=\"15\"/><path d=\"M13 23q7 8 14 0M13 15h3m8 0h3\"/></svg>", La = "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M19 9h26v18c0 11-7 17-13 17s-13-6-13-17V9Zm0 6H9v8c0 8 5 13 13 13m23-21h10v8c0 8-5 13-13 13M32 44v10m-12 3h24M32 15l3 6 6 1-5 5 1 6-5-3-5 3 1-6-5-5 6-1Z\"/></svg>";
-function Ra(e) {
-	let t = document.querySelector("#skills");
-	if (!t) return;
-	let n = document.createElement("section");
-	n.id = "security-lab", n.className = "security-lab signal-arcade page-width", n.setAttribute("aria-labelledby", "signal-arcade-title"), n.innerHTML = `<header class="arcade-heading"><div><h2 id="signal-arcade-title">Signal Chase</h2><p>Catch diamonds, dodge decoys, and survive an ever-faster signal storm.</p></div><div class="arcade-scoreboard"><span><small>Score</small><strong data-arcade-score>0</strong></span><span><small>Best</small><strong data-arcade-best>0</strong></span><span class="arcade-combo"><small>Combo</small><strong data-arcade-combo>×1</strong></span></div></header>
-    <div class="arcade-shell"><div class="arcade-toolbar"><span class="arcade-round">Level <strong data-arcade-round>1</strong><span class="arcade-lives" data-arcade-lives>3 lives</span></span><div class="arcade-catch-meter" role="img" aria-label="0 of 6 signals caught">${Array.from({ length: 6 }, () => "<i></i>").join("")}</div><button type="button" class="arcade-motion" aria-pressed="${e()}" title="Switch mode and start a fresh run">${e() ? "Flow mode" : "Pop-up mode"}</button><button type="button" class="arcade-pause" disabled>Pause</button></div>
-    <div class="arcade-field" tabindex="0" role="group" aria-label="Signal field. Catch diamonds and leave circles. Up and down choose a lane; Space catches a rogue signal in that lane."><div class="arcade-grid" aria-hidden="true"></div>${[
-		0,
-		1,
-		2
-	].map((e) => `<div class="arcade-lane" data-arcade-lane="${e}"><span class="arcade-lane-label">0${e + 1}</span><span class="arcade-lane-wire" aria-hidden="true"></span><span class="arcade-lane-end" aria-hidden="true">⊕</span></div>`).join("")}<div class="arcade-tokens"></div><div class="arcade-fx" aria-hidden="true"></div><div class="arcade-overlay"></div></div>
-    <footer class="arcade-footer"><div class="arcade-legend"><span>${Fa}Catch</span><span>${Ia}Leave alone</span></div><span class="arcade-controls-help">Tap targets · ↑ ↓ + Space</span><span class="arcade-status sr-only" role="status"></span></footer></div>
-    <details class="arcade-behind"><summary>Behind the signals <span>Packet examples</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary><div class="arcade-behind-content"><p>Explore the network patterns that inspired the game.</p><div class="arcade-samples" role="group" aria-label="Packet examples"><button type="button" data-arcade-sample="timing" aria-pressed="true">Repeating connections</button><button type="button" data-arcade-sample="dns" aria-pressed="false">Long DNS queries</button></div><div class="arcade-sample-note"></div><div class="arcade-sample-scroll"><table><caption class="sr-only">Browser-only sample packet records</caption><thead><tr><th scope="col">Time</th><th scope="col">Destination</th><th scope="col">Protocol</th><th scope="col">Bytes</th></tr></thead><tbody></tbody></table></div></div></details>`;
-	let r = document.createElement("div");
-	r.className = "arcade-game", r.id = "signal-arcade-game", r.hidden = !0, r.append(...n.childNodes);
-	let i = document.createElement("div");
-	i.className = "arcade-invitation", i.innerHTML = `<span class="arcade-invitation-icon" aria-hidden="true">${Fa}</span><div><h2 id="arcade-invitation-title">Wanna play a game?</h2><p>How long can you survive? Each level gets faster.</p></div><div class="arcade-invitation-actions"><button type="button" class="arcade-primary" data-arcade-open aria-controls="signal-arcade-game" aria-expanded="false">I'm in</button><button type="button" class="arcade-maybe-later" data-arcade-decline>Maybe later</button></div>`;
-	let a = document.createElement("div");
-	a.className = "arcade-dismissed", a.hidden = !0, a.innerHTML = "<button type=\"button\" data-arcade-open aria-controls=\"signal-arcade-game\" aria-expanded=\"false\" id=\"arcade-quiet-title\">Play Signal Chase</button>";
-	let o = document.createElement("button");
-	o.type = "button", o.className = "arcade-close", o.setAttribute("aria-label", "Close Signal Chase"), o.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m7 7 10 10M17 7 7 17\"/></svg>", r.querySelector(".arcade-heading").append(o), n.append(i, a, r), n.setAttribute("aria-labelledby", "arcade-invitation-title"), t.before(n);
-	let s = n.querySelector(".arcade-field"), c = n.querySelector(".arcade-overlay"), l = n.querySelector(".arcade-tokens"), u = n.querySelector(".arcade-fx"), d = n.querySelector(".arcade-pause"), f = n.querySelector(".arcade-motion"), p = n.querySelector(".arcade-status"), m = "ready", h = 0, g = 0, _ = 0, v = 0, y = 0, b = 0, x = 3, S = 1, C = e(), w = !1, T, E = 0, D = 0, ee = !1, te = 0, O = !1, k = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Set();
-	try {
-		D = Math.max(0, Math.min(1e6, Number(localStorage.getItem("portfolio-signal-best")) || 0));
-	} catch {}
-	function ne() {
-		if (_ > D) {
-			D = _;
-			try {
-				localStorage.setItem("portfolio-signal-best", String(D));
-			} catch {}
-		}
-	}
-	function j() {
-		clearTimeout(T), T = void 0;
-	}
-	function M() {
-		k.forEach((e) => {
-			e.animation?.cancel(), e.node.remove();
-		}), k.clear();
-	}
-	function N() {
-		A.forEach((e) => e.cancel()), A.clear(), u.replaceChildren();
-	}
-	function P() {
-		n.querySelector("[data-arcade-score]").textContent = String(_), n.querySelector("[data-arcade-best]").textContent = String(D), n.querySelector("[data-arcade-combo]").textContent = `×${Math.min(3, 1 + Math.floor(v / 3))}`, n.querySelector(".arcade-combo").classList.toggle("is-hot", v >= 3), n.querySelector("[data-arcade-round]").textContent = String(h + 1), n.querySelector("[data-arcade-lives]").textContent = `${x} ${x === 1 ? "life" : "lives"}`, n.querySelectorAll(".arcade-catch-meter i").forEach((e, t) => e.classList.toggle("is-caught", t < g)), n.querySelector(".arcade-catch-meter").setAttribute("aria-label", `${g} of 6 signals caught`), n.querySelectorAll("[data-arcade-lane]").forEach((e) => e.classList.toggle("is-keyboard-lane", ee && Number(e.dataset.arcadeLane) === S && s === document.activeElement)), d.disabled = m !== "playing" && m !== "paused", d.textContent = m === "paused" ? "Resume" : "Pause", f.setAttribute("aria-pressed", String(C)), f.textContent = C ? "Flow mode" : "Pop-up mode", n.classList.toggle("is-playing", m === "playing");
-	}
-	function F() {
-		c.hidden = m === "playing", m !== "playing" && (m === "ready" ? c.innerHTML = `<div class="arcade-intro-icons" aria-hidden="true">${Fa}<span>vs</span>${Ia}</div><h3>Catch me if you can.</h3><p>Catch 6 diamonds to level up. Every level gets faster.<br>Miss a diamond or hit a circle and lose a life. You have 3.</p><button type="button" class="arcade-primary" data-arcade-start>Let's play <span aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button><small>No final level. See how far you get.</small>` : m === "paused" ? c.innerHTML = "<span class=\"arcade-pause-symbol\" aria-hidden=\"true\">Ⅱ</span><h3>Taking a breather?</h3><button type=\"button\" class=\"arcade-primary\" data-arcade-resume>Jump back in <span aria-hidden=\"true\">→</span></button>" : c.innerHTML = `<span class="arcade-trophy" aria-hidden="true">${La}</span><span class="arcade-round-clear">Level ${h + 1} reached</span><h3>The storm won. Rematch?</h3><div class="arcade-result-stats"><span><strong>${_}</strong>points</span><span><strong>${y}</strong>best streak</span></div><button type="button" class="arcade-primary" data-arcade-restart>One more run</button>${_ > 0 && _ === D ? "<small>New personal best!</small>" : "<small>Three lives. Endless levels. Faster every time.</small>"}`);
-	}
-	function re(t, n, r = !1) {
-		if (document.hidden || !w) return;
-		let i = e(), a = r ? 42 : 8;
-		for (let e = 0; e < a; e++) {
-			let a = document.createElement("i");
-			a.className = r ? "arcade-confetti" : "arcade-spark", a.style.left = `${t}px`, a.style.top = `${n}px`, a.style.background = r ? [
-				"#f2c75c",
-				"#9d8df1",
-				"#67cdb6",
-				"var(--ink)"
-			][e % 4] : "var(--ink)", u.append(a);
-			let o = (Math.random() - .5) * (r ? Math.min(550, s.clientWidth) : 90), c = r ? 50 + Math.random() * 210 : (Math.random() - .5) * 90;
-			i || (a.style.left = `${t + o}px`, a.style.top = `${Math.max(12, n + c)}px`);
-			let l = i ? [
-				{
-					opacity: 0,
-					transform: "translate(0,0) rotate(0deg)"
-				},
-				{
-					opacity: 1,
-					offset: .15
-				},
-				{
-					opacity: 0,
-					transform: `translate(${o}px,${c}px) rotate(${e * 37}deg)`
-				}
-			] : [
-				{ opacity: 0 },
-				{
-					opacity: 1,
-					offset: .25
-				},
-				{ opacity: 0 }
-			], d = a.animate(l, {
-				duration: r ? i ? 1350 : 650 : 420,
-				easing: "ease-out"
-			});
-			A.add(d), d.finished.then(() => {
-				a.remove(), A.delete(d);
-			}, () => a.remove());
-		}
-	}
-	function ie(t, n, r) {
-		let i = document.createElement("span");
-		i.className = "arcade-pop-score", i.textContent = t, i.style.left = `${Math.max(25, Math.min(s.clientWidth - 75, n))}px`, i.style.top = `${Math.max(10, r - 30)}px`, u.append(i);
-		let a = i.animate(e() ? [{
-			opacity: 1,
-			translate: "0 0"
-		}, {
-			opacity: 0,
-			translate: "0 -28px"
-		}] : [{ opacity: 1 }, { opacity: 0 }], {
-			duration: 700,
-			easing: "ease-out"
-		});
-		A.add(a), a.finished.then(() => {
-			i.remove(), A.delete(a);
-		}, () => i.remove());
-	}
-	function ae(e) {
-		k.has(e.id) && (k.delete(e.id), e.animation?.cancel(), e.node.remove());
-	}
-	function oe() {
-		let e = .79 ** h;
-		return {
-			rogues: Math.min(3, 1 + Math.floor((h + 1) / 2)),
-			flow: Math.max(120, 6500 * e),
-			popup: Math.max(120, 7e3 * e),
-			friendly: Math.max(180, 7500 * e),
-			interval: Math.max(110, 1200 * .86 ** h)
-		};
-	}
-	function I(e) {
-		if (m === "playing") {
-			if (x--, b++, v = 0, x <= 0) {
-				m = "complete", j(), M(), ne(), P(), F(), c.querySelector(".arcade-primary")?.focus({ preventScroll: !0 }), p.textContent = `Run over. Level ${h + 1}. ${_} points.`;
-				return;
-			}
-			P(), p.textContent = `${e} ${x} lives left.`, ie(`Life lost! ${x} left`, s.clientWidth / 2, 45);
-		}
-	}
-	function L() {
-		if (m !== "playing") return;
-		let e = oe().rogues;
-		for (let t = [...k.values()].filter((e) => e.rogue).length; t < e; t++) R(!0);
-	}
-	function R(e) {
-		if (m !== "playing" || k.size >= 8) return;
-		let t = ++E, n = document.createElement("button"), r = [...k.values()], i = [
-			0,
-			1,
-			2
-		].map((e) => r.filter((t) => t.row === e).length), a = [
-			0,
-			1,
-			2
-		].filter((t) => e ? !r.some((e) => e.rogue && e.row === t) : i[t] === Math.min(...i));
-		if (!a.length) return;
-		let o = C ? a.filter((e) => !r.some((t) => t.row === e && t.node.getBoundingClientRect().left < s.getBoundingClientRect().left + 90)) : a;
-		if (!o.length) return;
-		let c = o[Math.floor(Math.random() * o.length)], u;
-		if (!C) {
-			let e = [[12, Math.max(12, s.clientWidth - 76)]];
-			r.filter((e) => e.row === c).forEach((t) => {
-				let n = parseFloat(t.node.style.left);
-				e = e.flatMap(([e, t]) => [[e, Math.min(t, n - 76)], [Math.max(e, n + 76), t]].filter(([e, t]) => t > e));
-			});
-			let t = e.reduce((e, [t, n]) => e + n - t, 0);
-			if (!t) return;
-			let n = Math.random() * t;
-			for (let [t, r] of e) {
-				if (n <= r - t) {
-					u = t + n;
-					break;
-				}
-				n -= r - t;
-			}
-		}
-		n.type = "button", n.className = `arcade-token ${e ? "is-rogue" : "is-friendly"}`, n.dataset.arcadeToken = String(t), n.innerHTML = e ? Fa : Ia, n.setAttribute("aria-label", `${e ? "Catch rogue" : "Leave friendly"} signal in lane ${c + 1}`);
-		let d = s.clientHeight / 3, f = s.clientWidth, p = {
-			id: t,
-			node: n,
-			rogue: e,
-			row: c,
-			animation: null
-		};
-		k.set(t, p), l.append(n), n.style.top = `${c * d + d / 2 - 32}px`, C ? (n.style.left = "-70px", p.animation = n.animate([{ transform: "translateX(0)" }, { transform: `translateX(${f + 140}px)` }], {
-			duration: oe().flow,
-			easing: "linear",
-			fill: "forwards"
-		})) : (n.style.left = `${u}px`, p.animation = n.animate([
-			{ opacity: 0 },
-			{
-				opacity: 1,
-				offset: .08
-			},
-			{
-				opacity: 1,
-				offset: .87
-			},
-			{ opacity: 0 }
-		], {
-			duration: e ? oe().popup : oe().friendly,
-			fill: "forwards"
-		})), p.animation.finished.then(() => {
-			k.has(t) && (k.delete(t), n.remove(), e && I("A diamond slipped by."), L());
-		}, () => {});
-	}
-	function se() {
-		j(), m === "playing" && (T = setTimeout(() => {
-			k.size < 7 && R(!1), L(), se();
-		}, oe().interval));
-	}
-	function ce() {
-		L();
-		for (let e = 0; e < 3; e++) R(!1);
-	}
-	function le() {
-		j(), M(), N(), g = 0, m = "playing", F(), P(), ce(), se(), s.focus({ preventScroll: !0 }), p.textContent = `Level ${h + 1}. Catch diamonds and leave circles.`;
-	}
-	function z() {
-		h++, ne(), le(), re(s.clientWidth / 2, 65, !0), ie(`Level ${h + 1} - faster!`, s.clientWidth / 2, 80), p.textContent = `Level ${h + 1}. Faster signals. ${x} lives left.`;
-	}
-	function ue(e) {
-		if (m !== "playing" || !e) return;
-		let t = e.node.getBoundingClientRect(), n = s.getBoundingClientRect(), r = t.x + t.width / 2 - n.x, i = t.y + t.height / 2 - n.y, a = Number(e.animation?.currentTime) < 1500, o = document.activeElement === e.node;
-		if (ae(e), e.rogue) {
-			v++, y = Math.max(y, v);
-			let e = 10 * Math.min(3, 1 + Math.floor(v / 3)) + (a ? 5 : 0);
-			if (_ += e, g++, re(r, i), ie(`+${e}${a ? " quick" : ""}${v > 1 ? " · " + v + " streak" : ""}`, r, i), p.textContent = `Caught. ${g} of 6. ${_} points.`, g === 6) {
-				z();
-				return;
-			}
-			L();
-		} else _ = Math.max(0, _ - 5), I("That was a friendly circle.");
-		P(), o && m === "playing" && s.focus({ preventScroll: !0 });
-	}
-	function B() {
-		m === "playing" && (m = "paused", j(), k.forEach((e) => {
-			e.animation?.pause(), e.node.disabled = !0;
-		}), N(), F(), P());
-	}
-	function de() {
-		if (m !== "paused" || document.hidden) return;
-		m = "playing";
-		let e = k.size === 0;
-		k.forEach((e) => {
-			e.node.disabled = !1, e.animation?.play();
-		}), F(), P(), e ? ce() : L(), se(), s.focus({ preventScroll: !0 });
-	}
-	function fe() {
-		if (!r.hidden) return;
-		let e = ++te;
-		i.hidden = !0, a.hidden = !0, r.hidden = !1, c.hidden = !0, n.classList.remove("is-dismissed"), n.classList.add("is-open"), n.setAttribute("aria-labelledby", "signal-arcade-title"), n.querySelectorAll("[data-arcade-open]").forEach((e) => e.setAttribute("aria-expanded", "true"));
-		try {
-			sessionStorage.removeItem("portfolio-arcade-dismissed");
-		} catch {}
-		r.scrollIntoView({
-			block: "start",
-			behavior: "instant"
-		}), requestAnimationFrame(() => requestAnimationFrame(() => {
-			e !== te || r.hidden || (m === "ready" || m === "complete" ? (h = 0, _ = 0, v = 0, y = 0, b = 0, x = 3, le()) : m === "paused" ? de() : (F(), P(), c.querySelector(".arcade-primary")?.focus({ preventScroll: !0 })));
-		}));
-	}
-	function pe(e = !1) {
-		if (te++, ne(), B(), j(), M(), N(), r.hidden = !0, n.classList.remove("is-open"), n.classList.toggle("is-dismissed", e), i.hidden = e, a.hidden = !e, n.querySelectorAll("[data-arcade-open]").forEach((e) => e.setAttribute("aria-expanded", "false")), n.setAttribute("aria-labelledby", e ? "arcade-quiet-title" : "arcade-invitation-title"), i.querySelector("[data-arcade-open]").textContent = m === "ready" ? "I'm in" : m === "complete" ? "Play again" : "Keep playing", e) {
-			try {
-				sessionStorage.setItem("portfolio-arcade-dismissed", "yes");
-			} catch {}
-			a.querySelector("button").focus({ preventScroll: !0 });
-		} else i.querySelector("[data-arcade-open]").focus();
-	}
-	function me(e = "timing") {
-		let t = e === "dns" ? Pa : Na;
-		n.querySelector(".arcade-sample-note").textContent = e === "dns" ? "Repeated long queries under the same parent domain." : "Four 96-byte connections, spaced 20 seconds apart.", n.querySelectorAll("[data-arcade-sample]").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.arcadeSample === e))), n.querySelector("tbody").innerHTML = t.map((e) => `<tr><td>${e.time}s</td><td>${Ma[e.flow].destination}</td><td>${Ma[e.flow].protocol}</td><td>${e.size}</td></tr>`).join("");
-	}
-	n.addEventListener("click", (e) => {
-		if (O && e.detail > 0) {
-			e.preventDefault();
-			return;
-		}
-		let t = e.target.closest("button");
-		if (t) {
-			if (t.hasAttribute("data-arcade-open")) fe();
-			else if (t.hasAttribute("data-arcade-decline")) pe(!0);
-			else if (t.matches(".arcade-close")) pe();
-			else if (t.hasAttribute("data-arcade-start") || t.hasAttribute("data-arcade-restart")) h = 0, _ = 0, v = 0, y = 0, b = 0, x = 3, le();
-			else if (t.dataset.arcadeToken && e.detail === 0) ue(k.get(Number(t.dataset.arcadeToken)));
-			else if (t.hasAttribute("data-arcade-next")) h++, le();
-			else if (t.hasAttribute("data-arcade-resume")) de();
-			else if (t.matches(".arcade-pause")) m === "playing" ? B() : de();
-			else if (t.matches(".arcade-motion")) {
-				ne(), C = !C;
-				let e = m === "paused";
-				j(), M(), N(), h = 0, g = 0, _ = 0, v = 0, y = 0, b = 0, x = 3, m === "ready" ? (F(), P()) : (le(), e ? B() : ie("New mode. Fresh run!", s.clientWidth / 2, 65));
-			} else t.hasAttribute("data-arcade-confetti") ? re(s.clientWidth / 2, 65, !0) : t.dataset.arcadeSample && me(t.dataset.arcadeSample);
-		}
-	}), n.addEventListener("pointerdown", (e) => {
-		if (O = !1, e.button !== 0 || !e.isPrimary) return;
-		let t = e.target.closest("[data-arcade-token]");
-		!t || m !== "playing" || (e.preventDefault(), O = !0, ue(k.get(Number(t.dataset.arcadeToken))), m === "playing" && s.focus({ preventScroll: !0 }));
-	}), document.addEventListener("pointerup", () => {
-		O && setTimeout(() => {
-			O = !1;
-		}, 0);
-	}, { passive: !0 }), document.addEventListener("pointercancel", () => {
-		O = !1;
-	}, { passive: !0 }), s.addEventListener("keydown", (e) => {
-		if (m === "playing" && e.key === "Escape") {
-			e.preventDefault(), B(), c.querySelector("button")?.focus();
-			return;
-		}
-		if (e.target === s && m === "playing") {
-			if (ee = !0, e.key === "ArrowUp" || e.key === "ArrowDown") e.preventDefault(), S = (S + (e.key === "ArrowDown" ? 1 : 2)) % 3, P();
-			else if (e.key === " " || e.key === "Enter") {
-				e.preventDefault();
-				let t = s.getBoundingClientRect(), n = [...k.values()].find((e) => {
-					if (!e.rogue || e.row !== S) return !1;
-					let n = e.node.getBoundingClientRect();
-					return n.right > t.left + 15 && n.left < t.right - 15 && Number(getComputedStyle(e.node).opacity) > .1;
-				});
-				n ? ue(n) : ie("Try another lane", s.clientWidth / 2, s.clientHeight / 2);
-			}
-		}
-	}), n.querySelector(".arcade-behind").addEventListener("toggle", (e) => {
-		e.currentTarget.open && B();
-	}), s.addEventListener("pointerdown", () => {
-		ee = !1, P();
-	}), s.addEventListener("focus", P), s.addEventListener("blur", P), new ResizeObserver(() => {
-		m === "playing" && B(), m === "paused" && M();
-	}).observe(s), new IntersectionObserver((e) => {
-		w = e[0].isIntersecting, w || (B(), N());
-	}, { threshold: .1 }).observe(s), document.addEventListener("visibilitychange", () => {
-		document.hidden && B();
-	}), addEventListener("pagehide", () => {
-		ne(), B(), j(), M(), N();
-	});
-	try {
-		sessionStorage.getItem("portfolio-arcade-dismissed") === "yes" && (i.hidden = !0, a.hidden = !1, n.classList.add("is-dismissed"), n.setAttribute("aria-labelledby", "arcade-quiet-title"));
-	} catch {}
-	me(), F(), P();
-}
-//#endregion
-//#region project-metadata.js
-var Q = [
-	{
-		id: "codex-pulse",
-		name: "Codex Pulse",
-		summary: "Tracks five-hour and weekly usage alongside local session activity, token history, and optional reset alerts.",
-		url: "/projects/codex-pulse/",
-		repo: "https://github.com/bonkval/Codex-Pulse",
-		skills: [
-			"Electron",
-			"JavaScript",
-			"Windows",
-			"VS Code",
-			"Local sessions",
-			"CSS",
-			"HTML",
-			"PowerShell",
-			"NSIS"
-		]
-	},
-	{
-		id: "secure-me-pls",
-		name: "Secure me, pls?",
-		summary: "Checks eight documented weak-password patterns entirely in the browser, with lessons and a locally saved security checklist.",
-		url: "/projects/secure-me-pls/",
-		repo: "https://github.com/bonkval/secure-me-pls",
-		skills: [
-			"Next.js",
-			"TypeScript",
-			"React 19",
-			"Tailwind CSS",
-			"Local storage",
-			"CSS",
-			"JavaScript"
-		]
-	},
-	{
-		id: "canvas-copy-pasta",
-		name: "CanvasCopyPasta",
-		summary: "Uses Manifest V3 and Shadow DOM to copy question text, selected answers, and images without mixing with Canvas styles.",
-		url: "/projects/canvas-copy-pasta/",
-		repo: "https://github.com/bonkval/CanvasCopyPasta",
-		skills: [
-			"JavaScript",
-			"Browser extension",
-			"Shadow DOM",
-			"Clipboard API",
-			"AutoHotkey",
-			"CSS",
-			"PowerShell",
-			"HTML"
-		]
-	},
-	{
-		id: "sentiflow-network-lab",
-		name: "SentiFlow Network Lab",
-		summary: "Runs eight labeled traffic scenarios through seven detection families, with local SQLite storage and a validation script.",
-		url: "/projects/sentiflow-network-lab/",
-		repo: "https://github.com/bonkval/SentiFlow-Network-Lab",
-		skills: [
-			"Python",
-			"SQLite",
-			"PCAP",
-			"TShark",
-			"HTML",
-			"Batchfile"
-		]
-	},
-	{
-		id: "project-chameleon",
-		name: "Project Chameleon",
-		summary: "Records input only inside project-owned training windows. Includes visible consent, buffered local logs, and no global hooks.",
-		url: "/projects/project-chameleon/",
-		repo: "https://github.com/bonkval/Project-Chameleon",
-		skills: [
-			"Python 3.10+",
-			"CustomTkinter",
-			"Threading",
-			"JSON",
-			"SHA-256",
-			"Python"
-		]
-	},
-	{
-		id: "phishhook",
-		name: "PhishHook",
-		summary: "Limits authorized campaigns to 25 recipients, requires final review, and separates scanner activity from anonymous interaction signals.",
-		url: "/projects/phishhook/",
-		repo: "https://github.com/bonkval/phishhook",
-		skills: [
-			"Python 3.12+",
-			"CustomTkinter",
-			"Cloudflare Workers",
-			"D1",
-			"SQLite",
-			"SMTP",
-			"Python",
-			"TypeScript",
-			"PowerShell"
-		]
-	},
-	{
-		id: "huli-na-honeypot",
-		name: "Huli na!",
-		summary: "Scores SSH and HTTP activity into five severity levels without storing submitted passwords or request bodies.",
-		url: "/projects/huli-na-honeypot/",
-		repo: "https://github.com/bonkval/huli-na-honeypot",
-		skills: [
-			"Python",
-			"AsyncSSH",
-			"SQLite",
-			"Windows",
-			"Analytics",
-			"Batchfile",
-			"Inno Setup"
-		]
-	},
-	{
-		id: "trustwho",
-		name: "TrustWho",
-		summary: "Analyzes 34 lexical URL features across three detection layers without opening or resolving the submitted address.",
-		url: "/projects/trustwho/",
-		repo: "https://github.com/bonkval/TrustWho",
-		skills: [
-			"Python",
-			"FastAPI",
-			"scikit-learn",
-			"Pandas",
-			"Uvicorn",
-			"CSS",
-			"JavaScript",
-			"HTML",
-			"Dockerfile"
-		]
-	},
-	{
-		id: "network-security-lab",
-		name: "NetworkSecLab",
-		summary: "Combines three guided labs, five credential-attack detection patterns, and inventory-bound SSH configuration previews.",
-		url: "/projects/network-security-lab/",
-		repo: "https://github.com/bonkval/NetworkSecLab",
-		skills: [
-			"Python",
-			"Flask",
-			"SQLite",
-			"SNMP",
-			"Docker",
-			"HTML",
-			"JavaScript",
-			"Dockerfile"
-		]
-	},
-	{
-		id: "live-screen-view",
-		name: "LiveScreenView",
-		summary: "Shares on-demand desktop captures over a local network with mobile zoom, OCR extraction, and copy-all text.",
-		url: "/projects/live-screen-view/",
-		repo: "https://github.com/bonkval/LiveScreenView",
-		skills: [
-			"Python",
-			"MSS",
-			"Pillow",
-			"Tesseract OCR",
-			"LAN HTTP"
-		]
-	},
-	{
-		id: "starlium",
-		name: "Starlium",
-		summary: "Connects PHP account, cart, and checkout flows to inventory, user administration, and reporting.",
-		url: "/projects/starlium/",
-		repo: "https://github.com/bonkval/Starlium",
-		skills: [
-			"PHP",
-			"MySQL",
-			"JavaScript",
-			"HTML",
-			"CSS"
-		]
-	}
-], za = [
-	[17, 15],
-	[50, 11],
-	[83, 15],
-	[17, 38],
-	[50, 36],
-	[83, 38],
-	[17, 61],
-	[50, 63],
-	[83, 61],
-	[32, 86],
-	[70, 86]
-], Ba = [
-	"Python",
-	"JavaScript",
-	"TypeScript",
-	"SQL",
-	"Electron"
-], Va = (e, t) => t === "All" || e.skills.some((e) => e.toLowerCase() === t.toLowerCase() || t === "SQL" && /^(sqlite|sql)$/i.test(e));
-function Ha(e) {
-	let t = document.querySelector("#work [data-project-rail]");
-	if (!t) return;
-	let n = t.closest("section"), r = document.createElement("div");
-	r.className = "project-explorer-tools", r.innerHTML = `<div class="project-view-switch" role="group" aria-label="Project view"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="map" aria-pressed="false">Map <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 5 11-2-5 12L4 5l12 7"/><circle cx="4" cy="5" r="2"/><circle cx="15" cy="3" r="2"/><circle cx="10" cy="15" r="2"/></svg></button></div><div class="project-skill-filters" role="group" aria-label="Highlight projects by skill">${["All", ...Ba].map((e) => `<button type="button" data-skill="${e}" aria-pressed="${e === "All"}">${e}</button>`).join("")}</div><span class="project-filter-status" role="status"></span>`, t.before(r);
-	let i = document.createElement("div");
-	i.className = "project-map", i.hidden = !0, i.innerHTML = "<p class=\"project-map-help\">Shared skills connect the projects. Select a node to inspect it; use arrow keys to move between nodes.</p><div class=\"project-map-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Project constellation. On small screens, scroll horizontally to explore the map.\"><div class=\"project-map-stage\"><svg class=\"project-map-wires\" viewBox=\"0 0 1000 440\" preserveAspectRatio=\"none\" aria-hidden=\"true\"></svg></div></div><div class=\"project-map-preview\" aria-live=\"polite\"></div>", t.after(i);
-	let a = i.querySelector(".project-map-stage"), o = i.querySelector("svg"), s = i.querySelector(".project-map-preview"), c = "All", l = "cards", u = Q[0].id, d = /* @__PURE__ */ new Map(), f = [...t.querySelectorAll(".project-card")], p = [];
-	Q.forEach((e, t) => {
-		let n = 0;
-		for (let r = t + 1; r < Q.length && n < 2; r++) {
-			let t = Ba.filter((t) => Va(e, t) && Va(Q[r], t));
-			t.length && (p.push({
-				from: e.id,
-				to: Q[r].id,
-				shared: t
-			}), n++);
-		}
-		let r = document.createElement("button");
-		r.type = "button", r.className = "project-map-node", r.dataset.mapProject = e.id, r.innerHTML = `<span class="map-node-pin" aria-hidden="true"></span><strong>${e.name}</strong><small>${e.skills.slice(0, 2).join(" / ")}</small>`, r.setAttribute("aria-pressed", String(u === e.id)), a.append(r), d.set(e.id, r), r.addEventListener("click", () => {
-			u = e.id, m(e), h(!1, !0);
-		}), r.addEventListener("focus", () => m(e)), r.addEventListener("pointerenter", () => m(e)), r.addEventListener("keydown", (e) => {
-			let n = {
-				ArrowRight: 1,
-				ArrowLeft: -1,
-				ArrowDown: 3,
-				ArrowUp: -3,
-				Home: -t,
-				End: Q.length - 1 - t
-			};
-			if (!(e.key in n)) return;
-			e.preventDefault();
-			let r = Math.max(0, Math.min(Q.length - 1, t + n[e.key]));
-			d.get(Q[r].id).focus();
-		});
-	});
-	function m(e) {
-		s.innerHTML = `<div><p class="interaction-label">Project details</p><h3>${e.name}</h3><p>${e.summary}</p></div><div class="map-preview-links"><span>${e.skills.slice(0, 5).join(" · ")}</span><a href="${e.url}" class="text-link">Read documentation <span aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a></div>`;
-	}
-	function h(t = !1, n = !1) {
-		let r = /* @__PURE__ */ new Map();
-		t && e() && !i.hidden && d.forEach((e, t) => {
-			let n = e.getBoundingClientRect();
-			e.getAnimations().forEach((e) => e.cancel()), r.set(t, n);
-		});
-		let a = [...Q].sort((e, t) => Number(Va(t, c)) - Number(Va(e, c))), s = /* @__PURE__ */ new Map();
-		a.forEach((e, t) => {
-			let [n, r] = za[t], i = d.get(e.id);
-			s.set(e.id, [n * 10, r * 4.4]), i.style.left = `calc(${n}% - 90px)`, i.style.top = `calc(${r}% - 31px)`, i.classList.toggle("is-skill-muted", !Va(e, c)), i.setAttribute("aria-pressed", String(u === e.id));
-		});
-		let l = [];
-		r.forEach((e, t) => {
-			let n = d.get(t), r = n.getBoundingClientRect();
-			l.push([
-				n,
-				e.left - r.left,
-				e.top - r.top
-			]);
-		}), l.forEach(([e, t, n]) => {
-			(t || n) && e.animate([{ transform: `translate(${t}px,${n}px)` }, { transform: "translate(0,0)" }], {
-				duration: 550,
-				easing: "cubic-bezier(.16,1,.3,1)"
-			});
-		}), o.innerHTML = p.map((e) => {
-			let t = s.get(e.from), n = s.get(e.to), r = e.from === u || e.to === u, i = c !== "All" && !e.shared.includes(c);
-			return `<path d="M${t[0]} ${t[1]} Q${(t[0] + n[0]) / 2 + 30} ${(t[1] + n[1]) / 2 - 25} ${n[0]} ${n[1]}" class="${r ? "is-related " : ""}${i ? "is-muted" : ""}"/>`;
-		}).join(""), n && e() && o.querySelectorAll(".is-related").forEach((e) => e.animate([{
-			strokeDasharray: "4 8",
-			strokeDashoffset: 100,
-			opacity: 1
-		}, {
-			strokeDasharray: "4 8",
-			strokeDashoffset: 0,
-			opacity: .7
-		}], {
-			duration: 800,
-			easing: "ease-out"
-		}));
-	}
-	function g(n) {
-		c = n, r.querySelectorAll("[data-skill]").forEach((e) => e.setAttribute("aria-pressed", String(e.dataset.skill === c))), f.forEach((e) => {
-			let t = Q.find((t) => e.getAttribute("href") === t.url);
-			e.classList.toggle("is-skill-muted", t && !Va(t, c));
-		});
-		let i = Q.filter((e) => Va(e, c));
-		if (r.querySelector(".project-filter-status").textContent = c === "All" ? "" : `${i.length} projects use ${c}`, i.some((e) => e.id === u) || (u = i[0].id), m(Q.find((e) => e.id === u)), h(!0), l === "cards" && c !== "All") {
-			let n = f.find((e) => !e.classList.contains("is-skill-muted"));
-			n && t.scrollTo({
-				left: n.offsetLeft - t.offsetLeft,
-				behavior: e() ? "smooth" : "instant"
-			});
-		}
-	}
-	r.querySelectorAll("[data-skill]").forEach((e) => e.addEventListener("click", () => g(e.dataset.skill))), r.querySelectorAll("[data-view]").forEach((e) => e.addEventListener("click", () => {
-		l = e.dataset.view, r.querySelectorAll("[data-view]").forEach((t) => t.setAttribute("aria-pressed", String(t === e))), t.hidden = l !== "cards", i.hidden = l !== "map";
-		let a = n.querySelector(".gallery-scrubber");
-		a && (a.hidden = l !== "cards"), l === "map" && h();
-	})), m(Q[0]), h();
-}
-//#endregion
-//#region project-history.js
-var Ua = {
-	"canvas-copy-pasta": {
-		mode: "Selected public commits",
-		pipeline: [
-			"Question content",
-			"Answers + images",
-			"Isolated toolbar",
-			"Clipboard"
-		],
-		stages: [
-			{
-				title: "Extension release",
-				text: "Released Canvas Copy Assistant v5.0.0, with the extension source, manifest, popup and project documentation.",
-				date: "2026-09-08",
-				sha: "180d5d0",
-				source: "https://github.com/bonkval/CanvasCopyPasta/commit/180d5d0d2ca5bc8031caca5ee351a6702567a764",
-				kind: "Public commit",
-				flowStep: 2
-			},
-			{
-				title: "Image copying",
-				text: "Added question-image copying. The change includes extension content logic and a service worker.",
-				date: "2026-09-08",
-				sha: "2f99c25",
-				source: "https://github.com/bonkval/CanvasCopyPasta/commit/2f99c2567ae4130df77a8ceda3a4bd974883b872",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Multiple answers",
-				text: "Added multiple-answer support in v5.4.0 and updated the core tests.",
-				date: "2026-09-10",
-				sha: "98b6a03",
-				source: "https://github.com/bonkval/CanvasCopyPasta/commit/98b6a03cba429b2f3b145dc3eec0081e7bbfc51d",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Review indicators",
-				text: "Clarified failed-review indicators in v5.4.5, with changes to content extraction and core tests.",
-				date: "2026-09-16",
-				sha: "d251d46",
-				source: "https://github.com/bonkval/CanvasCopyPasta/commit/d251d46eb52350c73e532c0897bf4b5f7f351769",
-				kind: "Public commit",
-				flowStep: 0
-			}
-		],
-		repo: "https://github.com/bonkval/CanvasCopyPasta"
-	},
-	"codex-pulse": {
-		mode: "Selected public commits",
-		pipeline: [
-			"Usage windows",
-			"Local sessions",
-			"Dashboard",
-			"Reset alerts"
-		],
-		stages: [
-			{
-				title: "Initial release",
-				text: "Published the initial AI Tray release with Electron main, preload and renderer code.",
-				date: "2026-09-11",
-				sha: "e476fcf",
-				source: "https://github.com/bonkval/Codex-Pulse/commit/e476fcf9bbc9a34ef5e6d98a8a7d2b79eb1844c0",
-				kind: "Public commit",
-				flowStep: 2
-			},
-			{
-				title: "Activity bridge",
-				text: "Added a live VS Code Codex activity bridge and a dedicated activity-bridge test.",
-				date: "2026-09-11",
-				sha: "7435fbd",
-				source: "https://github.com/bonkval/Codex-Pulse/commit/7435fbd8059f5375ea886a9d674394b551daab22",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Drag refinement",
-				text: "Smoothed minimized-logo dragging through changes to the main process, preload bridge and renderer.",
-				date: "2026-09-12",
-				sha: "f56ea13",
-				source: "https://github.com/bonkval/Codex-Pulse/commit/f56ea13663af787ad571a4e60925af308574a78c",
-				kind: "Public commit",
-				flowStep: 2
-			},
-			{
-				title: "Dashboard release",
-				text: "Released v1.5.9 with dashboard and taskbar improvements, analytics changes and runtime regression tests.",
-				date: "2026-10-28",
-				sha: "9fea3ac",
-				source: "https://github.com/bonkval/Codex-Pulse/commit/9fea3ac0a7947165e2c55f35f0fa30a619a0c879",
-				kind: "Public commit",
-				flowStep: 2
-			}
-		],
-		repo: "https://github.com/bonkval/Codex-Pulse"
-	},
-	"huli-na-honeypot": {
-		mode: "Selected public commits",
-		pipeline: [
-			"SSH / HTTP",
-			"Risk scoring",
-			"Local storage",
-			"Incident report"
-		],
-		stages: [
-			{
-				title: "Repository setup",
-				text: "Established the public repository guardrails with a license and ignored local artifacts.",
-				date: "2026-08-11",
-				sha: "d7a1f67",
-				source: "https://github.com/bonkval/huli-na-honeypot/commit/d7a1f671980b484f9248db1678dca88b6cb1fe60",
-				kind: "Public commit",
-				flowStep: null
-			},
-			{
-				title: "Decoy engine",
-				text: "Added the asynchronous SSH and HTTP decoy engine, storage, analysis and report-export modules.",
-				date: "2026-08-11",
-				sha: "5005e15",
-				source: "https://github.com/bonkval/huli-na-honeypot/commit/5005e158ca090dfe8c39109074cd924748686e75",
-				kind: "Public commit",
-				flowStep: 0
-			},
-			{
-				title: "Control center",
-				text: "Added the desktop control center and tripwire branding.",
-				date: "2026-08-11",
-				sha: "98f629a",
-				source: "https://github.com/bonkval/huli-na-honeypot/commit/98f629abec37a9d2bcf318b66e61e60f23fa7524",
-				kind: "Public commit",
-				flowStep: 3
-			},
-			{
-				title: "Coverage",
-				text: "Added security, storage, protocol, network-integration and report-export tests.",
-				date: "2026-08-11",
-				sha: "b20e3bb",
-				source: "https://github.com/bonkval/huli-na-honeypot/commit/b20e3bbe47dd35dbf91fadbed7bb834818535d34",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Windows packaging",
-				text: "Added executable packaging, an installer definition and release-signing scripts.",
-				date: "2026-08-11",
-				sha: "4310d03",
-				source: "https://github.com/bonkval/huli-na-honeypot/commit/4310d0387f41241dc515b227cc508ab85a9d8a73",
-				kind: "Public commit",
-				flowStep: null
-			}
-		],
-		repo: "https://github.com/bonkval/huli-na-honeypot"
-	},
-	"live-screen-view": {
-		mode: "Implementation walkthrough ? 1 public commit",
-		pipeline: [
-			"Capture shortcut",
-			"Local viewer",
-			"OCR extraction",
-			"Copy text"
-		],
-		stages: [
-			{
-				title: "Problem",
-				text: "Moving visible computer-screen information to a phone usually depends on cloud sync, remote desktop software, or manual retyping.",
-				sha: "78692ce",
-				source: "https://github.com/bonkval/LiveScreenView/tree/78692ce20b913bf49f88f950b0c7d26997b969a0",
-				kind: "Documented implementation",
-				flowStep: null
-			},
-			{
-				title: "Implementation",
-				text: "Built an on-demand capture shortcut, local HTTP viewer, responsive zoom controls, OCR extraction, and copy-all workflow.",
-				sha: "78692ce",
-				source: "https://github.com/bonkval/LiveScreenView/tree/78692ce20b913bf49f88f950b0c7d26997b969a0",
-				kind: "Documented implementation",
-				flowStep: null
-			},
-			{
-				title: "Documented behavior",
-				text: "Delivers on-demand primary-screen capture, fit-to-screen and actual-size viewing, touch zoom, selectable OCR output, and one-action text copying.",
-				sha: "78692ce",
-				source: "https://github.com/bonkval/LiveScreenView/tree/78692ce20b913bf49f88f950b0c7d26997b969a0",
-				kind: "Documented implementation",
-				flowStep: null
-			},
-			{
-				title: "Run locally",
-				text: "Install Tesseract and requirements, run python screen_streamer.py, press the apostrophe key to capture, then open the displayed local address on your phone.",
-				sha: "78692ce",
-				source: "https://github.com/bonkval/LiveScreenView/tree/78692ce20b913bf49f88f950b0c7d26997b969a0",
-				kind: "Documented implementation",
-				flowStep: null
-			}
-		],
-		repo: "https://github.com/bonkval/LiveScreenView"
-	},
-	"network-security-lab": {
-		mode: "Selected public commits",
-		pipeline: [
-			"Lab traffic",
-			"Detection patterns",
-			"Incidents",
-			"Dashboard"
-		],
-		stages: [
-			{
-				title: "Initial application",
-				text: "The initial commit contains the Flask application, dashboard and login templates, and learning guides.",
-				date: "2026-08-05",
-				sha: "38b7664",
-				source: "https://github.com/bonkval/NetworkSecLab/commit/38b7664a26f873460337d1ea9221b0a34cc29ca1",
-				kind: "Public commit",
-				flowStep: 3
-			},
-			{
-				title: "Network lab",
-				text: "Transformed the log demonstration into a network security lab, adding service, alert and incident-related application files.",
-				date: "2026-08-06",
-				sha: "a2daa1a",
-				source: "https://github.com/bonkval/NetworkSecLab/commit/a2daa1a2d837b5c8a2d7afb151f4a8bf4897a5b3",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Operational dashboard",
-				text: "Added adaptive themes and operational-dashboard changes, with dashboard tests.",
-				date: "2026-08-07",
-				sha: "01c36ff",
-				source: "https://github.com/bonkval/NetworkSecLab/commit/01c36ff3203c16fa05a99b2598081b8f8a6df6c7",
-				kind: "Public commit",
-				flowStep: 3
-			},
-			{
-				title: "Documentation",
-				text: "Added a screenshots section to the README so the interface can be reviewed before setup.",
-				date: "2026-08-07",
-				sha: "bbba35f",
-				source: "https://github.com/bonkval/NetworkSecLab/commit/bbba35f64f9f327669848a030ea7350b83ad1711",
-				kind: "Public commit",
-				flowStep: 3
-			}
-		],
-		repo: "https://github.com/bonkval/NetworkSecLab"
-	},
-	phishhook: {
-		mode: "Implementation walkthrough ? 2 public commits",
-		pipeline: [
-			"Final review",
-			"SMTP delivery",
-			"Anonymous signals",
-			"Local history"
-		],
-		stages: [
-			{
-				title: "Problem",
-				text: "Phishing-awareness demonstrations need measurable signals without collecting credentials or encouraging uncontrolled bulk campaigns.",
-				sha: "ae737c5",
-				source: "https://github.com/bonkval/phishhook/tree/ae737c5a4a71b4cd0a8b317541ad89ee67768c24",
-				kind: "Documented implementation",
-				flowStep: null
-			},
-			{
-				title: "Implementation",
-				text: "Built the desktop campaign workflow, review gates, SMTP integration, SQLite history, dashboard, and companion Cloudflare Worker with anonymous interaction events.",
-				sha: "ae737c5",
-				source: "https://github.com/bonkval/phishhook/tree/ae737c5a4a71b4cd0a8b317541ad89ee67768c24",
-				kind: "Documented implementation",
-				flowStep: null
-			},
-			{
-				title: "Documented behavior",
-				text: "Enforces a 25-recipient cap, final review, no-credential education page, anonymous tracking signals, send-failure summaries, and demo mode without external services.",
-				sha: "ae737c5",
-				source: "https://github.com/bonkval/phishhook/tree/ae737c5a4a71b4cd0a8b317541ad89ee67768c24",
-				kind: "Documented implementation",
-				flowStep: null
-			},
-			{
-				title: "Run locally",
-				text: "Install the desktop package and run python -m antiphish in demo mode. Real sending requires documented authorization and separately supplied services.",
-				sha: "ae737c5",
-				source: "https://github.com/bonkval/phishhook/tree/ae737c5a4a71b4cd0a8b317541ad89ee67768c24",
-				kind: "Documented implementation",
-				flowStep: null
-			}
-		],
-		repo: "https://github.com/bonkval/phishhook"
-	},
-	"project-chameleon": {
-		mode: "Selected public commits",
-		pipeline: [
-			"Consent",
-			"Training window",
-			"Buffered events",
-			"Local logs"
-		],
-		stages: [
-			{
-				title: "Initial release",
-				text: "Published the training application, controller, event-log modules, security documentation and tests.",
-				date: "2026-09-04",
-				sha: "bb7a356",
-				source: "https://github.com/bonkval/Project-Chameleon/commit/bb7a3569bbb1d48cfb93dae4c38dcdc4883e733a",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Interface redesign",
-				text: "Redesigned the controller and client using a modern CustomTkinter interface.",
-				date: "2026-09-04",
-				sha: "bd5d08b",
-				source: "https://github.com/bonkval/Project-Chameleon/commit/bd5d08b072b83cce9991c64166447931b9a4ca7c",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Visual refinement",
-				text: "Refined the header and added a custom chameleon mark through a shared widgets module.",
-				date: "2026-09-04",
-				sha: "9b946e3",
-				source: "https://github.com/bonkval/Project-Chameleon/commit/9b946e37927852982fabf295bdcf707abd9e6b50",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Training-only scope",
-				text: "The documented application records inside project-owned training windows, with visible consent and buffered local logs. It does not use global hooks. This is current scope, not a fourth historical release.",
-				sha: "9b946e3",
-				source: "https://github.com/bonkval/Project-Chameleon/tree/9b946e37927852982fabf295bdcf707abd9e6b50",
-				kind: "Current documented scope",
-				flowStep: 0
-			}
-		],
-		repo: "https://github.com/bonkval/Project-Chameleon"
-	},
-	"secure-me-pls": {
-		mode: "Selected public commits",
-		pipeline: [
-			"Local input",
-			"Pattern checks",
-			"Explanation",
-			"Checklist"
-		],
-		stages: [
-			{
-				title: "Application launch",
-				text: "Launched the password checker, guide, shared components and Next.js application pages.",
-				date: "2026-09-04",
-				sha: "34dc72d",
-				source: "https://github.com/bonkval/secure-me-pls/commit/34dc72de16443fd6b220b7ad26e01e438badf828",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Project README",
-				text: "Added the project README. This is a documentation milestone, not a separate application release.",
-				date: "2026-09-04",
-				sha: "c717772",
-				source: "https://github.com/bonkval/secure-me-pls/commit/c717772e256f85f5cbef70a3c0150b9bb7e31088",
-				kind: "Public commit",
-				flowStep: null
-			},
-			{
-				title: "Deployment guide",
-				text: "Revised the Vercel deployment instructions in the README.",
-				date: "2026-09-04",
-				sha: "6ed125f",
-				source: "https://github.com/bonkval/secure-me-pls/commit/6ed125f1a36e7dd3d77c24042752b525f0abcf77",
-				kind: "Public commit",
-				flowStep: null
-			},
-			{
-				title: "Usage guide",
-				text: "Rewrote the README as a project guide. Later documentation explains the application rather than implying new checker behavior.",
-				date: "2026-09-04",
-				sha: "3cd2322",
-				source: "https://github.com/bonkval/secure-me-pls/commit/3cd23221da8ccf4cf6cde53b75dd3fd0876ebf3b",
-				kind: "Public commit",
-				flowStep: null
-			}
-		],
-		repo: "https://github.com/bonkval/secure-me-pls"
-	},
-	"sentiflow-network-lab": {
-		mode: "Selected public commits",
-		pipeline: [
-			"Traffic scenarios",
-			"Detection rules",
-			"SQLite incidents",
-			"Dashboard"
-		],
-		stages: [
-			{
-				title: "Event model",
-				text: "Defined normalized security events in the event-model module.",
-				date: "2026-08-08",
-				sha: "a1cd7fd",
-				source: "https://github.com/bonkval/SentiFlow-Network-Lab/commit/a1cd7fd61a610366508ac06d939d639e30e7fc8d",
-				kind: "Public commit",
-				flowStep: 0
-			},
-			{
-				title: "Detection rules",
-				text: "Added explainable detection rules to the detector.",
-				date: "2026-08-08",
-				sha: "a21a028",
-				source: "https://github.com/bonkval/SentiFlow-Network-Lab/commit/a21a028ac0276c9b62bdba64b3d6c80eb714bf16",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Traffic Lab",
-				text: "Added the interactive Traffic Lab workflow in the web application.",
-				date: "2026-08-08",
-				sha: "1479664",
-				source: "https://github.com/bonkval/SentiFlow-Network-Lab/commit/1479664d14e84fa35345728cf6e0fad8a13be9d3",
-				kind: "Public commit",
-				flowStep: 0
-			},
-			{
-				title: "Validation",
-				text: "Added a validation-metrics script alongside the previously committed detection-scenario tests.",
-				date: "2026-08-08",
-				sha: "67d94b4",
-				source: "https://github.com/bonkval/SentiFlow-Network-Lab/commit/67d94b4b4b48aa9c3d25bb144c1460cf71455fc4",
-				kind: "Public commit",
-				flowStep: 1
-			}
-		],
-		repo: "https://github.com/bonkval/SentiFlow-Network-Lab"
-	},
-	starlium: {
-		mode: "Selected public commits",
-		pipeline: [
-			"Account",
-			"Store + cart",
-			"Checkout",
-			"Inventory"
-		],
-		stages: [
-			{
-				title: "Initial storefront",
-				text: "Uploaded the initial storefront assets and PHP application files, including administration pages.",
-				date: "2026-07-02",
-				sha: "50c9928",
-				source: "https://github.com/bonkval/Starlium/commit/50c9928f3712973fe1fe66f75df2dfcaf0b2b97f",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Store entry",
-				text: "Changed the index entry point to redirect to the store page.",
-				date: "2026-07-02",
-				sha: "bda3571",
-				source: "https://github.com/bonkval/Starlium/commit/bda35718f1efe3e274038cfd2c968879eb410133",
-				kind: "Public commit",
-				flowStep: 1
-			},
-			{
-				title: "Inventory action",
-				text: "Added product-deletion functionality to inventory administration.",
-				date: "2026-07-09",
-				sha: "80880f8",
-				source: "https://github.com/bonkval/Starlium/commit/80880f8486f8d1ded4199eabb9375df8d6da9ee2",
-				kind: "Public commit",
-				flowStep: 3
-			},
-			{
-				title: "Navigation styles",
-				text: "Refactored navigation and header styling in the main stylesheet.",
-				date: "2026-07-09",
-				sha: "be57eb9",
-				source: "https://github.com/bonkval/Starlium/commit/be57eb94f445490cee113b6fe1723c0f395756f2",
-				kind: "Public commit",
-				flowStep: 1
-			}
-		],
-		repo: "https://github.com/bonkval/Starlium"
-	},
-	trustwho: {
-		mode: "Selected public commits",
-		pipeline: [
-			"URL input",
-			"Lexical features",
-			"Detection layers",
-			"Security report"
-		],
-		stages: [
-			{
-				title: "Project foundation",
-				text: "Established the package configuration, container definition, license and example environment file.",
-				date: "2026-08-08",
-				sha: "b3ef54c",
-				source: "https://github.com/bonkval/TrustWho/commit/b3ef54c8ea569fdbf0be2631a2e94aa25dfd7b31",
-				kind: "Public commit",
-				flowStep: null
-			},
-			{
-				title: "Detection engine",
-				text: "Added the local-first URL detection engine, feature extraction, training, URL utilities and API modules.",
-				date: "2026-08-08",
-				sha: "e32c577",
-				source: "https://github.com/bonkval/TrustWho/commit/e32c577393cefbfdb3a75cdea2916f823f80b3b0",
-				kind: "Public commit",
-				flowStep: 2
-			},
-			{
-				title: "Security report",
-				text: "Built the web security-report interface using HTML, CSS and JavaScript.",
-				date: "2026-08-08",
-				sha: "bd56531",
-				source: "https://github.com/bonkval/TrustWho/commit/bd5653110bf23f496f84c672d3b57685ffb68e6f",
-				kind: "Public commit",
-				flowStep: 3
-			},
-			{
-				title: "Detection tests",
-				text: "Added API, detector, feature-extraction and threat-feed update tests.",
-				date: "2026-08-08",
-				sha: "0631336",
-				source: "https://github.com/bonkval/TrustWho/commit/0631336ecf8bdd40fbb2dcd67f72c867f591658e",
-				kind: "Public commit",
-				flowStep: 2
-			},
-			{
-				title: "Local configuration",
-				text: "Updated ignored files and the example configuration to keep environment settings local.",
-				date: "2026-08-08",
-				sha: "fcde255",
-				source: "https://github.com/bonkval/TrustWho/commit/fcde2551fba19ff37a580d0bb7688247884f769f",
-				kind: "Public commit",
-				flowStep: null
-			}
-		],
-		repo: "https://github.com/bonkval/TrustWho"
-	}
-};
-//#endregion
-//#region project-timeline.js
-function Wa(e) {
-	let t = document.querySelector(".compact-case-layout");
-	if (!t) return;
-	let n = Ua[location.pathname.split("/").filter(Boolean)[1]];
-	if (!n) return;
-	let r = n.stages.length, i = document.createElement("details");
-	i.className = "project-timeline", i.open = !0;
-	let a = [
-		[85, 35],
-		[235, 35],
-		[235, 105],
-		[85, 105]
-	];
-	i.innerHTML = `<summary><span class="timeline-title">Development timeline</span><span class="timeline-mode">${n.mode}</span><span class="timeline-chevron" aria-hidden="true">⌄</span></summary><div class="timeline-body"><div class="timeline-stage-row"><article class="timeline-stage" aria-live="polite" aria-atomic="true"></article><figure class="timeline-diagram"><figcaption>Current project workflow</figcaption><svg viewBox="0 0 320 140" role="img" aria-label="${n.pipeline.join(" to ")}"><path class="timeline-flow-path" d="M145 35h30 M235 60v20 M175 105h-30"/>${n.pipeline.map((e, t) => `<g data-flow-step="${t}"><rect x="${a[t][0] - 60}" y="${a[t][1] - 21}" width="120" height="42" rx="6"/><text x="${a[t][0]}" y="${a[t][1] + 4}" text-anchor="middle">${e}</text></g>`).join("")}</svg></figure></div><label class="timeline-range-label" for="project-time">Drag through the stages <output></output></label><input id="project-time" class="timeline-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Project development stage"><div class="timeline-milestones" role="group" aria-label="Development milestones">${n.stages.map((e, t) => `<button type="button" data-stage="${t}" aria-pressed="${t === 0}"><span aria-hidden="true">${String(t + 1).padStart(2, "0")}</span>${e.title}</button>`).join("")}</div></div>`, t.after(i);
-	let o = i.querySelector("input"), s = i.querySelector("article"), c = -1, l;
-	function u(t, a = !0) {
-		a && (o.value = String(t / (r - 1) * 1e3)), i.style.setProperty("--timeline-progress", `${Number(o.value) / 10}%`);
-		let u = n.stages[t];
-		if (o.setAttribute("aria-valuetext", `Stage ${t + 1} of ${r}: ${u.title}`), i.querySelector("output").textContent = `${String(t + 1).padStart(2, "0")} / ${String(r).padStart(2, "0")}`, i.querySelectorAll("[data-stage]").forEach((e) => e.setAttribute("aria-pressed", String(Number(e.dataset.stage) === t))), t === c) return;
-		c = t;
-		let d = u.date ? ` · ${(/* @__PURE__ */ new Date(u.date + "T00:00:00Z")).toLocaleDateString("en", {
-			day: "numeric",
-			month: "short",
-			year: "numeric",
-			timeZone: "UTC"
-		})}` : "";
-		s.innerHTML = `<p class="interaction-label">${u.kind}${d}</p><h3>${u.title}</h3><p>${u.text}</p><a class="timeline-source" href="${u.source}" target="_blank" rel="noopener noreferrer">${u.kind === "Public commit" ? "View commit" : "Source snapshot"} <code>${u.sha}</code> <span aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a>`, i.querySelectorAll("[data-flow-step]").forEach((e) => e.classList.toggle("is-active", u.flowStep !== null && Number(e.dataset.flowStep) === u.flowStep)), l?.cancel();
-		let f = i.getBoundingClientRect();
-		e() && i.open && !document.hidden && f.top < innerHeight && f.bottom > 0 && (l = s.animate([{ opacity: .45 }, { opacity: 1 }], {
-			duration: 220,
-			easing: "ease-out"
-		}));
-	}
-	o.addEventListener("input", () => u(Math.round(Number(o.value) / 1e3 * (r - 1)), !1)), o.addEventListener("change", () => u(c)), o.addEventListener("keydown", (e) => {
-		let t = {
-			ArrowRight: 1,
-			ArrowUp: 1,
-			ArrowLeft: -1,
-			ArrowDown: -1
-		};
-		e.key in t ? (e.preventDefault(), u(Math.max(0, Math.min(r - 1, c + t[e.key])))) : (e.key === "Home" || e.key === "End") && (e.preventDefault(), u(e.key === "Home" ? 0 : r - 1));
-	}), i.querySelectorAll("[data-stage]").forEach((e) => {
-		e.addEventListener("click", () => u(Number(e.dataset.stage))), e.addEventListener("keydown", (t) => {
-			if (t.key !== "ArrowLeft" && t.key !== "ArrowRight") return;
-			t.preventDefault();
-			let n = Math.max(0, Math.min(r - 1, Number(e.dataset.stage) + (t.key === "ArrowRight" ? 1 : -1)));
-			u(n), i.querySelector(`[data-stage="${n}"]`).focus({ preventScroll: !0 });
-		});
-	}), i.addEventListener("toggle", () => {
-		i.open || l?.cancel();
-	}), u(0);
-}
-//#endregion
 //#region enhancements.js
-var Ga = document.documentElement, Ka = matchMedia("(prefers-reduced-motion: reduce)"), $ = () => Ga.dataset.motion !== "paused";
-$() && Ga.classList.add("js-motion");
-var qa = document.querySelector(".theme-toggle");
-if (qa) {
+var Oa = document.documentElement, ka = matchMedia("(prefers-reduced-motion: reduce)"), $ = () => Oa.dataset.motion !== "paused";
+$() && Oa.classList.add("js-motion");
+var Aa = document.querySelector(".theme-toggle");
+if (Aa) {
 	let e = document.createElement("div");
-	e.className = "header-actions", qa.before(e), e.append(qa);
+	e.className = "header-actions", Aa.before(e), e.append(Aa);
 }
-Ka.addEventListener("change", () => {
-	Ga.dataset.motion = Ka.matches ? "paused" : "full", Ga.classList.toggle("js-motion", !Ka.matches), document.dispatchEvent(new Event("portfolio:motion"));
-}), Ea($), Da($), Oa($), ja($), Ra($), Ha($), Wa($), document.querySelectorAll("[data-project-rail]").forEach((e, t) => {
+ka.addEventListener("change", () => {
+	Oa.dataset.motion = ka.matches ? "paused" : "full", Oa.classList.toggle("js-motion", !ka.matches), document.dispatchEvent(new Event("portfolio:motion"));
+}), Ta($), Ea($), Da($), document.querySelector(".hero-portrait") && import("./home-features-CsCXbF86.js").then(({ initHomeFeatures: e }) => e($)), document.querySelector(".compact-case-layout") && import("./project-timeline-yGob3Q-9.js").then(({ initProjectTimeline: e }) => e($)), document.querySelectorAll("[data-project-rail]").forEach((e, t) => {
 	let n = [...e.querySelectorAll(":scope > a")];
 	if (n.length < 2) return;
 	e.id ||= `project-rail-${t + 1}`, e.tabIndex = 0, e.setAttribute("role", "region"), e.setAttribute("aria-roledescription", "carousel");
 	let r = document.createElement("div");
-	r.className = "project-rail-controls", r.hidden = !0, r.innerHTML = `<span class="project-rail-hint">Drag or swipe to explore</span><button type="button" class="project-rail-button" aria-label="Previous project" aria-controls="${e.id}">←</button><span class="project-rail-status" aria-live="polite" aria-atomic="true"></span><button type="button" class="project-rail-button" aria-label="Next project" aria-controls="${e.id}">→</button>`;
-	let i = document.createElement("div");
-	i.className = "gallery-scrubber", i.innerHTML = `<span aria-hidden="true">01</span><input type="range" min="0" max="1000" step="1" value="0" aria-label="Browse projects" aria-controls="${e.id}"><span aria-hidden="true">${String(n.length).padStart(2, "0")}</span>`;
-	let a = i.querySelector("input");
-	e.before(r), e.after(i);
-	let [o, s] = r.querySelectorAll("button");
-	o.hidden = !0, s.hidden = !0, r.querySelector(".project-rail-hint").textContent = `${n.length} projects · Scroll, drag, or swipe`;
-	let c = document.createElement("span");
+	r.className = "gallery-scrubber", r.innerHTML = `<button type="button" class="project-rail-button" aria-label="Previous project" aria-controls="${e.id}">&#8592;</button>
+    <span class="project-rail-status" aria-live="polite" aria-atomic="true"></span>
+    <input type="range" min="0" max="1000" step="1" value="0" aria-label="Browse projects" aria-controls="${e.id}">
+    <button type="button" class="project-rail-button" aria-label="Next project" aria-controls="${e.id}">&#8594;</button>`, e.after(r);
+	let i = r.querySelector("input"), [a, o] = r.querySelectorAll("button"), s = r.querySelector(".project-rail-status"), c = document.createElement("span");
 	c.id = `${e.id}-help`, c.className = "sr-only", c.textContent = "Use the left and right arrow keys to browse projects. Home and End jump to the first and last project.", r.append(c), e.setAttribute("aria-describedby", c.id);
-	let l = r.querySelector(".project-rail-status"), u = 0, d, f = 0, p, m = !1, h = () => Math.max(0, e.scrollWidth - e.clientWidth), g = [], _ = () => {
-		let t = h();
-		g = n.map((n) => Math.min(t, n.offsetLeft - e.offsetLeft));
+	let l = 0, u, d = 0, f, p = !1, m = () => Math.max(0, e.scrollWidth - e.clientWidth), h = [], g = () => {
+		let t = m();
+		h = n.map((n) => Math.min(t, n.offsetLeft - e.offsetLeft));
 	};
-	_();
-	let v = (e) => g[e] || 0, y = () => {
+	g();
+	let _ = (e) => h[e] || 0, v = () => {
 		let t = e.scrollLeft;
-		u = n.reduce((e, n, r) => Math.abs(v(r) - t) < Math.abs(v(e) - t) ? r : e, 0), t >= h() - 3 && (u = n.length - 1);
-		let r = `${String(u + 1).padStart(2, "0")} / ${String(n.length).padStart(2, "0")}`;
-		l.textContent !== r && (l.textContent = r), o.disabled = t <= 3, s.disabled = t >= h() - 3, i.style.setProperty("--rail-progress", String((t + e.clientWidth) / e.scrollWidth)), a.value = String(Math.round(h() ? t / h() * 1e3 : 0)), a.setAttribute("aria-valuetext", `Project ${u + 1} of ${n.length}`), i.style.setProperty("--scrub-progress", `${a.value / 10}%`);
-	}, b = () => {
-		d?.stop(), d = void 0;
+		l = n.reduce((e, n, r) => Math.abs(_(r) - t) < Math.abs(_(e) - t) ? r : e, 0), t >= m() - 3 && (l = n.length - 1);
+		let c = `${String(l + 1).padStart(2, "0")} / ${String(n.length).padStart(2, "0")}`;
+		s.textContent !== c && (s.textContent = c), a.disabled = t <= 3, o.disabled = t >= m() - 3, r.style.setProperty("--rail-progress", String((t + e.clientWidth) / e.scrollWidth)), i.value = String(Math.round(m() ? t / m() * 1e3 : 0)), i.setAttribute("aria-valuetext", `Project ${l + 1} of ${n.length}`), r.style.setProperty("--scrub-progress", `${i.value / 10}%`);
+	}, y = () => {
+		u?.stop(), u = void 0;
 	};
-	a.addEventListener("input", () => {
-		b(), e.classList.remove("is-dragging"), e.scrollLeft = h() * Number(a.value) / 1e3, C = e.scrollLeft;
+	i.addEventListener("input", () => {
+		y(), e.classList.remove("is-dragging"), e.scrollLeft = m() * Number(i.value) / 1e3, S = e.scrollLeft;
 	});
-	let x = (t, r = 0) => {
-		b();
-		let i = v(Math.max(0, Math.min(n.length - 1, t)));
+	let b = (t, r = 0) => {
+		y();
+		let i = _(Math.max(0, Math.min(n.length - 1, t)));
 		if (!$()) {
-			e.scrollLeft = i, e.classList.remove("is-dragging"), y();
+			e.scrollLeft = i, e.classList.remove("is-dragging"), v();
 			return;
 		}
-		e.classList.add("is-dragging"), d = Z(e.scrollLeft, i, {
+		e.classList.add("is-dragging"), u = Z(e.scrollLeft, i, {
 			type: "spring",
 			stiffness: 155,
 			damping: 26,
@@ -4968,33 +3219,33 @@ Ka.addEventListener("change", () => {
 				e.scrollLeft = t;
 			},
 			onComplete: () => {
-				e.classList.remove("is-dragging"), y();
+				u = void 0, e.classList.remove("is-dragging"), v();
 			}
 		});
-	}, S = (t) => {
+	}, x = (t) => {
 		let r = e.scrollLeft, i = n.map((e, t) => t);
 		t < 0 && i.reverse();
-		let a = i.find((e) => t > 0 ? v(e) > r + 4 : v(e) < r - 4);
-		a !== void 0 && x(a);
+		let a = i.find((e) => t > 0 ? _(e) > r + 4 : _(e) < r - 4);
+		a !== void 0 && b(a);
 	};
-	o.addEventListener("click", () => S(-1)), s.addEventListener("click", () => S(1)), e.addEventListener("keydown", (e) => {
+	a.addEventListener("click", () => x(-1)), o.addEventListener("click", () => x(1)), e.addEventListener("keydown", (e) => {
 		[
 			"ArrowLeft",
 			"ArrowRight",
 			"Home",
 			"End"
-		].includes(e.key) && (e.preventDefault(), e.key === "Home" ? x(0) : e.key === "End" ? x(n.length - 1) : S(e.key === "ArrowRight" ? 1 : -1));
+		].includes(e.key) && (e.preventDefault(), e.key === "Home" ? b(0) : e.key === "End" ? b(n.length - 1) : x(e.key === "ArrowRight" ? 1 : -1));
 	});
-	let C = e.scrollLeft;
+	let S = e.scrollLeft;
 	e.addEventListener("wheel", (t) => {
 		if (t.ctrlKey) return;
 		let n = Math.abs(t.deltaX) > Math.abs(t.deltaY) ? t.deltaX : t.deltaY;
-		if (!(n < 0 && e.scrollLeft <= 1 || n > 0 && e.scrollLeft >= h() - 1)) {
-			if (t.preventDefault(), d || (C = e.scrollLeft), b(), !$()) {
-				e.scrollLeft = Math.max(0, Math.min(h(), e.scrollLeft + n));
+		if (!(n < 0 && e.scrollLeft <= 1 || n > 0 && e.scrollLeft >= m() - 1)) {
+			if (t.preventDefault(), u || (S = e.scrollLeft), y(), !$()) {
+				e.scrollLeft = Math.max(0, Math.min(m(), e.scrollLeft + n));
 				return;
 			}
-			e.classList.add("is-dragging"), C = Math.max(0, Math.min(h(), C + n * (t.deltaMode === 1 ? 30 : 1))), d = Z(e.scrollLeft, C, {
+			e.classList.add("is-dragging"), S = Math.max(0, Math.min(m(), S + n * (t.deltaMode === 1 ? 30 : 1))), u = Z(e.scrollLeft, S, {
 				type: "spring",
 				stiffness: 110,
 				damping: 28,
@@ -5002,12 +3253,12 @@ Ka.addEventListener("change", () => {
 					e.scrollLeft = t;
 				},
 				onComplete: () => {
-					d = void 0, e.classList.remove("is-dragging");
+					u = void 0, e.classList.remove("is-dragging");
 				}
 			});
 		}
 	}, { passive: !1 }), e.addEventListener("dragstart", (e) => e.preventDefault()), e.addEventListener("pointerdown", (t) => {
-		b(), C = e.scrollLeft, e.classList.remove("is-dragging"), t.pointerType === "mouse" && t.button === 0 && (m = !1, p = {
+		y(), S = e.scrollLeft, e.classList.remove("is-dragging"), t.pointerType === "mouse" && t.button === 0 && (p = !1, f = {
 			startX: t.clientX,
 			startY: t.clientY,
 			startScroll: e.scrollLeft,
@@ -5017,55 +3268,44 @@ Ka.addEventListener("change", () => {
 			moved: !1
 		});
 	}), e.addEventListener("pointermove", (t) => {
-		if (!p) return;
-		let n = t.clientX - p.startX;
-		if (!p.moved && Math.abs(n) < 7) return;
-		if (!p.moved && Math.abs(t.clientY - p.startY) > Math.abs(n)) {
-			p = void 0;
+		if (!f) return;
+		let n = t.clientX - f.startX;
+		if (!f.moved && Math.abs(n) < 7) return;
+		if (!f.moved && Math.abs(t.clientY - f.startY) > Math.abs(n)) {
+			f = void 0;
 			return;
 		}
-		p.moved || (p.moved = !0, e.setPointerCapture(t.pointerId), e.classList.add("is-dragging"));
+		f.moved || (f.moved = !0, e.setPointerCapture(t.pointerId), e.classList.add("is-dragging"));
 		let r = performance.now();
-		p.velocity = (p.lastX - t.clientX) / Math.max(1, r - p.lastTime) * 1e3, p.lastX = t.clientX, p.lastTime = r, e.scrollLeft = p.startScroll - n;
+		f.velocity = (f.lastX - t.clientX) / Math.max(1, r - f.lastTime) * 1e3, f.lastX = t.clientX, f.lastTime = r, e.scrollLeft = f.startScroll - n;
 	});
-	let w = (t) => {
-		if (!p) return;
-		let r = p;
-		if (p = void 0, !r.moved) return;
-		e.hasPointerCapture(t.pointerId) && e.releasePointerCapture(t.pointerId), m = !0;
-		let i = performance.now() - r.lastTime < 100 ? Math.max(-2500, Math.min(2500, r.velocity)) : 0, a = Math.max(0, Math.min(h(), e.scrollLeft + i * .18));
-		n.reduce((e, t, n) => Math.abs(v(n) - a) < Math.abs(v(e) - a) ? n : e, 0), b(), $() ? d = Z(e.scrollLeft, a, {
-			type: "spring",
-			stiffness: 80,
-			damping: 22,
-			velocity: i,
-			onUpdate: (t) => {
-				e.scrollLeft = t;
-			},
-			onComplete: () => {
-				d = void 0, e.classList.remove("is-dragging");
-			}
-		}) : (e.scrollLeft = a, e.classList.remove("is-dragging")), C = a;
+	let C = (t) => {
+		if (!f) return;
+		let r = f;
+		if (f = void 0, !r.moved) return;
+		e.hasPointerCapture(t.pointerId) && e.releasePointerCapture(t.pointerId), p = !0;
+		let i = performance.now() - r.lastTime < 100 ? Math.max(-2500, Math.min(2500, r.velocity)) : 0, a = Math.max(0, Math.min(m(), e.scrollLeft + i * .18)), o = n.reduce((e, t, n) => Math.abs(_(n) - a) < Math.abs(_(e) - a) ? n : e, 0);
+		b(o, i), S = _(o);
 	};
-	e.addEventListener("pointerup", w), e.addEventListener("pointercancel", (e) => {
-		w(e), m = !1;
+	e.addEventListener("pointerup", C), e.addEventListener("pointercancel", (e) => {
+		C(e), p = !1;
 	}), e.addEventListener("lostpointercapture", () => {
-		p = void 0;
+		f = void 0;
 	}), e.addEventListener("click", (e) => {
-		m &&= (e.preventDefault(), e.stopImmediatePropagation(), !1);
+		p &&= (e.preventDefault(), e.stopImmediatePropagation(), !1);
 	}, !0), e.addEventListener("scroll", () => {
-		f ||= requestAnimationFrame(() => {
-			f = 0, y();
+		d ||= requestAnimationFrame(() => {
+			d = 0, v();
 		});
 	}, { passive: !0 }), document.addEventListener("portfolio:motion", () => {
-		$() || (b(), e.classList.remove("is-dragging"));
+		$() || (y(), e.classList.remove("is-dragging"));
 	}), new ResizeObserver(() => {
-		_(), y();
-	}).observe(e), y();
+		g(), v();
+	}).observe(e), v();
 });
-var Ja = [...document.querySelectorAll(".site-nav a[href^=\"#\"]")], Ya = Ja.map((e) => document.querySelector(e.hash)).filter(Boolean), Xa = new IntersectionObserver((e) => {
+var ja = [...document.querySelectorAll(".site-nav a[href^=\"#\"]")], Ma = ja.map((e) => document.querySelector(e.hash)).filter(Boolean), Na = new IntersectionObserver((e) => {
 	e.forEach((e) => {
-		e.isIntersecting && Ja.forEach((t) => {
+		e.isIntersecting && ja.forEach((t) => {
 			t.hash === `#${e.target.id}` ? t.setAttribute("aria-current", "location") : t.removeAttribute("aria-current");
 		});
 	});
@@ -5073,11 +3313,11 @@ var Ja = [...document.querySelectorAll(".site-nav a[href^=\"#\"]")], Ya = Ja.map
 	rootMargin: "-15% 0px -60% 0px",
 	threshold: 0
 });
-Ya.forEach((e) => Xa.observe(e)), document.addEventListener("keydown", (e) => {
+Ma.forEach((e) => Na.observe(e)), document.addEventListener("keydown", (e) => {
 	if (e.key !== "Escape") return;
 	let t = document.querySelector(".menu-button");
 	t?.getAttribute("aria-expanded") === "true" && (t.click(), t.focus());
-}), $() && Ta(".project-card", (e) => {
+}), $() && Q(".project-card", (e) => {
 	let t = e.querySelector(".project-image img");
 	t && $() && Z(t, {
 		opacity: [0, 1],

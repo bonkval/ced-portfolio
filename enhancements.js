@@ -2,10 +2,6 @@ import { animate, inView } from 'motion';
 import { initAscii } from './ascii.js';
 import { initCinematic } from './cinematic.js';
 import { initInteractions } from './interactions.js';
-import { initCatInvestigation } from './cat-game.js';
-import { initSecurityLab } from './signal-arcade.js';
-import { initProjectConstellation } from './project-constellation.js';
-import { initProjectTimeline } from './project-timeline.js';
 
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,10 +24,12 @@ reducedMotion.addEventListener('change', () => {
 initAscii(motionEnabled);
 initCinematic(motionEnabled);
 initInteractions(motionEnabled);
-initCatInvestigation(motionEnabled);
-initSecurityLab(motionEnabled);
-initProjectConstellation(motionEnabled);
-initProjectTimeline(motionEnabled);
+if (document.querySelector('.hero-portrait')) {
+  import('./home-features.js').then(({ initHomeFeatures }) => initHomeFeatures(motionEnabled));
+}
+if (document.querySelector('.compact-case-layout')) {
+  import('./project-timeline.js').then(({ initProjectTimeline }) => initProjectTimeline(motionEnabled));
+}
 
 // Native scrolling remains available for trackpads, touch and the scrollbar.
 document.querySelectorAll('[data-project-rail]').forEach((rail, railIndex) => {
@@ -41,27 +39,22 @@ document.querySelectorAll('[data-project-rail]').forEach((rail, railIndex) => {
   rail.tabIndex = 0;
   rail.setAttribute('role', 'region');
   rail.setAttribute('aria-roledescription', 'carousel');
-  const controls = document.createElement('div');
-  controls.className = 'project-rail-controls';
-  controls.hidden = true;
-  controls.innerHTML = `<span class="project-rail-hint">Drag or swipe to explore</span><button type="button" class="project-rail-button" aria-label="Previous project" aria-controls="${rail.id}">←</button><span class="project-rail-status" aria-live="polite" aria-atomic="true"></span><button type="button" class="project-rail-button" aria-label="Next project" aria-controls="${rail.id}">→</button>`;
   const progress = document.createElement('div');
   progress.className = 'gallery-scrubber';
-  progress.innerHTML = `<span aria-hidden="true">01</span><input type="range" min="0" max="1000" step="1" value="0" aria-label="Browse projects" aria-controls="${rail.id}"><span aria-hidden="true">${String(cards.length).padStart(2,'0')}</span>`;
-  const scrubber = progress.querySelector('input');
-  rail.before(controls);
+  progress.innerHTML = `<button type="button" class="project-rail-button" aria-label="Previous project" aria-controls="${rail.id}">&#8592;</button>
+    <span class="project-rail-status" aria-live="polite" aria-atomic="true"></span>
+    <input type="range" min="0" max="1000" step="1" value="0" aria-label="Browse projects" aria-controls="${rail.id}">
+    <button type="button" class="project-rail-button" aria-label="Next project" aria-controls="${rail.id}">&#8594;</button>`;
   rail.after(progress);
-  const [previous, next] = controls.querySelectorAll('button');
-  previous.hidden = true;
-  next.hidden = true;
-  controls.querySelector('.project-rail-hint').textContent = `${cards.length} projects · Scroll, drag, or swipe`;
+  const scrubber = progress.querySelector('input');
+  const [previous, next] = progress.querySelectorAll('button');
+  const status = progress.querySelector('.project-rail-status');
   const help = document.createElement('span');
   help.id = `${rail.id}-help`;
   help.className = 'sr-only';
   help.textContent = 'Use the left and right arrow keys to browse projects. Home and End jump to the first and last project.';
-  controls.append(help);
+  progress.append(help);
   rail.setAttribute('aria-describedby', help.id);
-  const status = controls.querySelector('.project-rail-status');
   let active = 0, animation, frame = 0, drag, suppressClick = false;
   const maxScroll = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
   let positions = [];
@@ -101,7 +94,7 @@ document.querySelectorAll('[data-project-rail]').forEach((rail, railIndex) => {
     animation = animate(rail.scrollLeft, target, {
       type: 'spring', stiffness: 155, damping: 26, velocity,
       onUpdate: value => { rail.scrollLeft = value; },
-      onComplete: () => { rail.classList.remove('is-dragging'); update(); }
+      onComplete: () => { animation = undefined; rail.classList.remove('is-dragging'); update(); }
     });
   };
   const step = direction => {
@@ -164,10 +157,8 @@ document.querySelectorAll('[data-project-rail]').forEach((rail, railIndex) => {
     const velocity = performance.now() - state.lastTime < 100 ? Math.max(-2500, Math.min(2500, state.velocity)) : 0;
     const projected = Math.max(0, Math.min(maxScroll(), rail.scrollLeft + velocity * .18));
     const nearest = cards.reduce((best, card, index) => Math.abs(position(index) - projected) < Math.abs(position(best) - projected) ? index : best, 0);
-    cancel();
-    if (!motionEnabled()) { rail.scrollLeft=projected;rail.classList.remove('is-dragging'); }
-    else animation = animate(rail.scrollLeft, projected, {type:'spring', stiffness:80, damping:22, velocity, onUpdate:value=>{rail.scrollLeft=value;},onComplete:()=>{animation=undefined;rail.classList.remove('is-dragging');}});
-    wheelTarget = projected;
+    goTo(nearest, velocity);
+    wheelTarget = position(nearest);
   };
   rail.addEventListener('pointerup', finishDrag);
   rail.addEventListener('pointercancel', event => { finishDrag(event); suppressClick = false; });
