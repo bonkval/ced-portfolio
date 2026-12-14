@@ -1,27 +1,39 @@
-import { inView, springValue } from 'motion';
+import { animate, inView, springValue } from 'motion';
 
 export function initCinematic(enabled) {
   const fine = matchMedia('(pointer:fine)').matches;
-  // Keep words together as the heading resolves, including long project names.
+  // Headings resolve in a wave while keeping the accessible name intact.
   document.querySelectorAll('.section-header h2,.resume-heading h1,.compact-case-heading h1').forEach(heading => {
-    const words = heading.textContent.trim().split(/\s+/);
-    const fragment = document.createDocumentFragment();
-    words.forEach((word, index) => {
-      if (index) fragment.append(' ');
+    const text = heading.textContent;
+    heading.setAttribute('aria-label', text);
+    heading.replaceChildren(...[...text].map((letter, index) => {
       const span = document.createElement('span');
-      span.className = 'kinetic-word';
-      span.textContent = word;
-      span.style.setProperty('--word-delay', index * 55 + 'ms');
-      fragment.append(span);
-    });
-    heading.replaceChildren(fragment);
-    inView(heading, () => { heading.classList.add('words-visible'); }, { amount: .35 });
+      span.className = 'kinetic-letter';
+      span.textContent = letter === ' ' ? '\u00a0' : letter;
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--letter', index);
+      return span;
+    }));
+    inView(heading, () => {
+      if (!enabled()) return;
+      animate(heading.children, { opacity: [0, 1], y: [28, 0], rotateX: [-65, 0] }, {
+        duration: .8, delay: index => index * .025, ease: [.16, 1, .3, 1]
+      });
+    }, { amount: .6 });
   });
 
-  document.querySelectorAll('.skill-group').forEach(group => {
-    group.querySelectorAll('li').forEach((chip, index) =>
-      chip.style.setProperty('--chip-delay', index * 38 + 'ms'));
-    inView(group, () => { group.classList.add('skills-visible'); }, { amount: .2 });
+  // Each skill group unfolds in reading order, then its chips follow.
+  document.querySelectorAll('.skill-group').forEach((element, index) => {
+    inView(element, () => {
+      if (!enabled()) return;
+      animate(element, { opacity: [0, 1], y: [35, 0], rotateX: [7, 0] }, {
+        duration: .85, delay: index % 3 * .07, ease: [.16, 1, .3, 1]
+      });
+      const chips = element.querySelectorAll('li');
+      if (chips.length) animate(chips, { opacity: [0, 1], y: [12, 0] }, {
+        duration: .5, delay: i => .15 + i * .035, ease: [.16, 1, .3, 1]
+      });
+    }, { amount: .2 });
   });
 
   if (fine) {
@@ -74,48 +86,31 @@ export function initCinematic(enabled) {
   document.body.prepend(canvas);
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const diameter = 320;
-  canvas.width = canvas.height = diameter;
-  canvas.style.width = canvas.style.height = diameter + 'px';
-  let px = 0, py = 0, frame = 0, fadeTimer;
-  function clear() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    clearTimeout(fadeTimer);
-    canvas.style.opacity = '0';
-  }
+  let width, height, px = -1000, py = -1000, frame = 0, fadeTimer;
+  const resize = () => { width = canvas.width = innerWidth; height = canvas.height = innerHeight; };
+  resize(); addEventListener('resize',resize,{passive:true});
+  const clear = () => { canvas.style.opacity='0'; };
   function draw() {
-    frame = 0;
-    const left = Math.floor(px - diameter / 2);
-    const top = Math.floor(py - diameter / 2);
-    canvas.style.transform = `translate3d(${left}px,${top}px,0)`;
-    ctx.clearRect(0, 0, diameter, diameter);
-    ctx.font = '11px Consolas,monospace';
-    const ink = document.documentElement.dataset.theme === 'dark' ? '255,255,255' : '0,0,0';
-    for (let x = Math.ceil(left / 30) * 30; x < left + diameter; x += 30) {
-      if (x > innerWidth * .14 && x < innerWidth * .86) continue;
-      for (let y = Math.ceil(top / 32) * 32; y < top + diameter; y += 32) {
-        const alpha = (1 - Math.hypot(x - px, y - py) / (diameter / 2)) * .35;
-        if (alpha <= .02) continue;
-        ctx.fillStyle = `rgba(${ink},${alpha})`;
-        ctx.fillText('.:+01'[Math.abs(x + y) % 5], x - left, y - top);
+    frame=0;
+    if (document.hidden || !enabled()) { clear(); return; }
+    ctx.clearRect(0,0,width,height);
+    const ink = document.documentElement.dataset.theme === 'dark' ? '255,255,255':'0,0,0';
+    ctx.font='11px Consolas,monospace';
+    // Restrict work to the small region that can actually be visible.
+    for(let x=Math.max(12,Math.floor((px-180)/30)*30+12);x<Math.min(width,px+180);x+=30) {
+      if(x>width*.14 && x<width*.86) continue;
+      for(let y=Math.max(20,Math.floor((py-180)/32)*32+20);y<Math.min(height,py+180);y+=32){
+        const alpha=Math.max(0,1-Math.hypot(x-px,y-py)/180)*.35;
+        if(alpha<.02)continue;
+        ctx.fillStyle=`rgba(${ink},${alpha})`;
+        ctx.fillText('.:+01'[(x+y)%5],x,y);
       }
     }
-    canvas.style.opacity = '1';
-    clearTimeout(fadeTimer);
-    fadeTimer = setTimeout(clear, 300);
+    canvas.style.opacity='1';
+    clearTimeout(fadeTimer);fadeTimer=setTimeout(clear,450);
   }
-  addEventListener('pointermove', event => {
-    if (!enabled() || document.hidden || event.pointerType === 'touch') return;
-    px = event.clientX;
-    py = event.clientY;
-    if (px > innerWidth * .14 + diameter / 2 && px < innerWidth * .86 - diameter / 2) {
-      if (frame || canvas.style.opacity === '1') clear();
-      return;
-    }
-    if (!frame) frame = requestAnimationFrame(draw);
-  }, { passive: true });
-  document.addEventListener('mouseleave', clear);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); });
-  document.addEventListener('portfolio:motion', () => { if (!enabled()) clear(); });
+  addEventListener('pointermove',event=>{px=event.clientX;py=event.clientY;if(!frame && enabled())frame=requestAnimationFrame(draw);},{passive:true});
+  document.addEventListener('mouseleave',clear);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
+  document.addEventListener('portfolio:motion',()=>{if(!enabled())clear();});
 }
